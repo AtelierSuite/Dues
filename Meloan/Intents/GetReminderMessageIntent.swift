@@ -9,6 +9,8 @@ struct GetReminderMessageIntent: AppIntent {
         categoryName: "Sharing"
     )
 
+    static var authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+
     @Parameter(title: "Person")
     var person: PersonEntity
 

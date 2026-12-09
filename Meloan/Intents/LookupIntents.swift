@@ -10,6 +10,8 @@ struct GetPersonIntent: AppIntent {
         categoryName: "People"
     )
 
+    static var authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+
     @Parameter(title: "Person")
     var person: PersonEntity
 
@@ -44,6 +46,8 @@ struct SearchPeopleIntent: AppIntent {
         "Finds people by name, optionally only those you still have money to settle with.",
         categoryName: "People"
     )
+
+    static var authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @Parameter(title: "Name", description: "Leave empty to include everyone.")
     var name: String?
