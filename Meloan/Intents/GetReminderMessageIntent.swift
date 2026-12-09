@@ -5,13 +5,13 @@ struct GetReminderMessageIntent: AppIntent {
 
     static var title: LocalizedStringResource = "Get Reminder Message"
     static var description = IntentDescription(
-        "Gets a friendly message reminding someone what they owe you, the same one the IOU tab shares.",
+        "Gets a friendly reminder of what someone owes you, the one the IOU tab shares, to send by Messages or Mail.",
         categoryName: "Sharing"
     )
 
     static var authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Person")
+    @Parameter(title: "Person", description: "Someone who owes you money.")
     var person: PersonEntity
 
     static var parameterSummary: some ParameterSummary {

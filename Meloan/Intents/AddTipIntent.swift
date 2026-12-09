@@ -20,7 +20,7 @@ struct AddTipIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to add the tip to.")
     var receipt: ReceiptEntity
 
     @Parameter(title: "Method", default: .percentage)

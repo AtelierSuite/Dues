@@ -10,7 +10,8 @@ struct CreateReceiptIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Name", requestValueDialog: "What should the receipt be called?")
+    @Parameter(title: "Name", description: "A short name for the bill, such as the restaurant or occasion.",
+               requestValueDialog: "What should the receipt be called?")
     var name: String
 
     @Parameter(title: "Paid By", description: "The person who paid the bill.")
@@ -56,7 +57,7 @@ struct AddReceiptItemIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to add the item to.")
     var receipt: ReceiptEntity
 
     @Parameter(title: "Item Name", requestValueDialog: "What's the item called?")

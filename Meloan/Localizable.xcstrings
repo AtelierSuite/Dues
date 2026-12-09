@@ -11,6 +11,16 @@
         }
       }
     },
+    "A short name for the bill, such as the restaurant or occasion.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お店の名前や集まりの名前など、会計の短い名前です。"
+          }
+        }
+      }
+    },
     "Alert.DeleteAll.Text": {
       "extractionState": "manual",
       "localizations": {
@@ -760,6 +770,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ベトナムドン（VND）"
+          }
+        }
+      }
+    },
+    "Gets a friendly reminder of what someone owes you, the one the IOU tab shares, to send by Messages or Mail.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたへの借りを知らせる、やさしい催促メッセージを取得します。貸し借りタブで共有するものと同じで、「メッセージ」や「メール」で送信できます。"
           }
         }
       }
@@ -3844,6 +3864,16 @@
         }
       }
     },
+    "Someone who owes you money.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたにお金を借りている人です。"
+          }
+        }
+      }
+    },
     "State.(countryCode)": {
       "extractionState": "manual",
       "localizations": {
@@ -5654,6 +5684,26 @@
         }
       }
     },
+    "The receipt to add the item to.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目を追加するレシートです。"
+          }
+        }
+      }
+    },
+    "The receipt to add the tip to.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チップを追加するレシートです。"
+          }
+        }
+      }
+    },
     "Toast.PersonDeleted": {
       "extractionState": "manual",
       "localizations": {
@@ -7350,16 +7400,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "催促メッセージを取得"
-          }
-        }
-      }
-    },
-    "Gets a friendly message reminding someone what they owe you, the same one the IOU tab shares.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あなたへの借りを知らせる、やさしい催促メッセージを取得します。貸し借りタブで共有するものと同じです。"
           }
         }
       }
