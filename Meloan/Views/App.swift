@@ -9,6 +9,7 @@ struct DuesApp: App {
     @StateObject var tabManager: TabManager
     @StateObject var navigationManager: NavigationManager
     @StateObject var toastManager = ToastManager()
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         // Shared with intents, so Open Receipt can switch tabs and push the receipt.
@@ -30,6 +31,12 @@ struct DuesApp: App {
                 .environmentObject(tabManager)
                 .environmentObject(navigationManager)
                 .environmentObject(toastManager)
+                .task { EntityIndexer.reindex() }
+        }
+        .onChange(of: scenePhase) { _, newValue in
+            if newValue == .background {
+                EntityIndexer.reindex()
+            }
         }
         .modelContainer(ScreenshotScreen.current?.modelContainer ?? sharedModelContainer)
     }

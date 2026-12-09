@@ -59,6 +59,7 @@ enum IntentStore {
             throw error
         }
         WidgetCenter.shared.reloadAllTimelines()
+        EntityIndexer.reindex()
     }
 }
 
