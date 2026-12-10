@@ -26,6 +26,20 @@ extension ReceiptEntity: IndexedEntity {
     }
 }
 
+// Items are only indexed so Siri can find them; they'd clutter Spotlight's own results.
+extension ReceiptItemEntity: IndexedEntity {
+    var attributeSet: CSSearchableItemAttributeSet {
+        let attributes = CSSearchableItemAttributeSet(contentType: .text)
+        attributes.displayName = name
+        attributes.title = name
+        attributes.containerTitle = receiptName
+        attributes.keywords = [personName].compactMap { $0 }
+        return attributes
+    }
+
+    var hideInSpotlight: Bool { true }
+}
+
 extension PersonEntity: Transferable {
     static var transferRepresentation: some TransferRepresentation {
         DataRepresentation(exportedContentType: .utf8PlainText) { entity in
@@ -67,12 +81,15 @@ enum EntityIndexer {
             guard !Task.isCancelled else { return }
             let people = PersonQuery().all()
             let receipts = ReceiptQuery().all()
+            let items = receipts.flatMap { $0.items }
             let index = CSSearchableIndex.default()
             do {
                 try await index.deleteAppEntities(ofType: PersonEntity.self)
                 try await index.deleteAppEntities(ofType: ReceiptEntity.self)
+                try await index.deleteAppEntities(ofType: ReceiptItemEntity.self)
                 try await index.indexAppEntities(people)
                 try await index.indexAppEntities(receipts)
+                try await index.indexAppEntities(items)
             } catch {
                 debugPrint(error.localizedDescription)
             }
