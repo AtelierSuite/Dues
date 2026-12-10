@@ -28,8 +28,8 @@ extension ReceiptEntity: IndexedEntity {
 
 extension PersonEntity: Transferable {
     static var transferRepresentation: some TransferRepresentation {
-        ProxyRepresentation { entity in
-            await entity.reminderOrName()
+        DataRepresentation(exportedContentType: .utf8PlainText) { entity in
+            Data(await entity.reminderOrName().utf8)
         }
     }
 
@@ -42,8 +42,8 @@ extension PersonEntity: Transferable {
 
 extension ReceiptEntity: Transferable {
     static var transferRepresentation: some TransferRepresentation {
-        ProxyRepresentation { entity in
-            await entity.shareText()
+        DataRepresentation(exportedContentType: .utf8PlainText) { entity in
+            Data(await entity.shareText().utf8)
         }
     }
 
