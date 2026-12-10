@@ -37,7 +37,8 @@ struct ReceiptEntity: AppEntity {
     static var defaultQuery = ReceiptQuery()
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(name)", subtitle: "\(format(total))")
+        DisplayRepresentation(title: "\(name)",
+                              subtitle: "\(dateAdded.formatted(date: .abbreviated, time: .omitted)) · \(format(total))")
     }
 
     init(id: String, name: String) {
