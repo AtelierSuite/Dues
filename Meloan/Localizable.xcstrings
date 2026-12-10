@@ -5819,7 +5819,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duesで表示する名前です（例：名前のみ）。"
+            "value": "Duesで表示する名前です（例：下の名前）。"
           }
         }
       }
