@@ -1,6 +1,6 @@
 ---
 name: split-bill
-description: Split a bill, receipt or meal with other people in Dues, from one request that can name the people, what was ordered, prices and a tip. Use when the user asks to split, share, go halves on or divide a dinner, bill, check, tab or receipt, or to work out who owes what for it (割り勘, 折半). Not for checking existing balances or reminding someone about money they already owe.
+description: Split a bill, receipt or meal with other people in Dues, from one request that can name the people, what was ordered, prices and a tip. Use when the user asks to split, share, go halves on or divide a dinner, bill, check, tab or receipt, or to work out who owes what for it (割り勘, ワリカン, 折半, 分けて, 精算). Not for checking existing balances or reminding someone about money they already owe.
 ---
 
 # Splitting a Bill
