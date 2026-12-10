@@ -23,6 +23,10 @@ struct ReceiptEntity: AppEntity {
     @Property(title: "Participants")
     var participantNames: [String]
 
+    /// Each person's share of what's still owed to the payer, as "Name: amount", with rounding applied.
+    @Property(title: "Amount Each Person Owes the Payer")
+    var shares: [String]
+
     @Property(title: "Date Added")
     var dateAdded: Date
 
@@ -44,6 +48,7 @@ struct ReceiptEntity: AppEntity {
         self.isPaid = false
         self.payerName = nil
         self.participantNames = []
+        self.shares = []
         self.dateAdded = .now
         self.items = []
     }
@@ -56,6 +61,13 @@ struct ReceiptEntity: AppEntity {
         self.isPaid = receipt.isPaid()
         self.payerName = receipt.personWhoPaid?.name
         self.participantNames = receipt.participants().map { $0.name }
+        if let payer = receipt.personWhoPaid {
+            self.shares = receipt.borrowers().map {
+                "\($0.name): \(format(receipt.roundedSumOwed(to: payer, for: $0)))"
+            }
+        } else {
+            self.shares = []
+        }
         self.dateAdded = receipt.dateAdded
         self.items = receipt.items().map { ReceiptItemEntity(from: $0) }
     }
