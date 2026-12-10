@@ -5774,6 +5774,16 @@
         }
       }
     },
+    "The person who paid the bill. Leave empty if you paid.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会計を支払った人です。自分が支払った場合は空欄にします。"
+          }
+        }
+      }
+    },
     "The person whose balances to get.": {
       "localizations": {
         "ja": {
@@ -6268,16 +6278,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "レシートの名前は何にしますか？"
-          }
-        }
-      }
-    },
-    "The person who paid the bill.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "会計を支払った人です。"
           }
         }
       }

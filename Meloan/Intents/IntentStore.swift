@@ -32,6 +32,13 @@ enum IntentStore {
         return person
     }
 
+    /// The device owner, who pays when a receipt doesn't say who did.
+    static func mePerson() -> Person? {
+        var descriptor = FetchDescriptor<Person>(predicate: #Predicate { $0.id == "ME" })
+        descriptor.fetchLimit = 1
+        return try? context.fetch(descriptor).first
+    }
+
     static func people(_ entities: [PersonEntity]) throws -> [Person] {
         try entities.map { try person($0) }
     }

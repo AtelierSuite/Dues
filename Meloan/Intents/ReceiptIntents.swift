@@ -14,7 +14,7 @@ struct CreateReceiptIntent: AppIntent {
                requestValueDialog: "What should the receipt be called?")
     var name: String
 
-    @Parameter(title: "Paid By", description: "The person who paid the bill.")
+    @Parameter(title: "Paid By", description: "The person who paid the bill. Leave empty if you paid.")
     var payer: PersonEntity?
 
     @Parameter(title: "Participants", description: "Everyone splitting the receipt, besides the person who paid.")
@@ -34,7 +34,7 @@ struct CreateReceiptIntent: AppIntent {
 
         let receipt = Receipt(name: trimmedName)
         IntentStore.context.insert(receipt)
-        let payer = try payer.map { try IntentStore.person($0) }
+        let payer = try payer.map { try IntentStore.person($0) } ?? IntentStore.mePerson()
         receipt.setPersonWhoPaid(to: payer)
         var people = try IntentStore.people(participants ?? [])
         if let payer, !people.contains(where: { $0.id == payer.id }) {
