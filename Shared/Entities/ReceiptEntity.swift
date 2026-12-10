@@ -32,6 +32,9 @@ struct ReceiptEntity: AppEntity {
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Receipt")
     static var defaultQuery = ReceiptQuery()
 
+    @available(iOS 27.3, *)
+    static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
+
     var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(title: "\(name)", subtitle: "\(format(total))")
     }
