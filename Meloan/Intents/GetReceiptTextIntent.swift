@@ -9,7 +9,7 @@ struct GetReceiptTextIntent: AppIntent {
         categoryName: "Sharing"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to turn into text.")
     var receipt: ReceiptEntity
 
     static var parameterSummary: some ParameterSummary {

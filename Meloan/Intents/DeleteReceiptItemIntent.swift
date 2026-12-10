@@ -9,7 +9,7 @@ struct DeleteReceiptItemIntent: DeleteIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Items")
+    @Parameter(title: "Items", description: "The items to delete.")
     var entities: [ReceiptItemEntity]
 
     static var parameterSummary: some ParameterSummary {
@@ -21,7 +21,12 @@ struct DeleteReceiptItemIntent: DeleteIntent {
         let items = try entities.map { try IntentStore.item($0) }
         let names = ListFormatter.localizedString(byJoining: items.map { $0.name })
         try await requestConfirmation(dialog: "Delete \(names)? This can't be undone.")
+        try Self.delete(items)
+        return .result(dialog: "Deleted \(names).")
+    }
 
+    @MainActor
+    static func delete(_ items: [ReceiptItem]) throws {
         var receipts: [Receipt] = []
         for item in items {
             if let receipt = item.receipts?.first {
@@ -37,6 +42,5 @@ struct DeleteReceiptItemIntent: DeleteIntent {
             receipt.applyAutoCharges(in: IntentStore.context)
         }
         try IntentStore.save()
-        return .result(dialog: "Deleted \(names).")
     }
 }

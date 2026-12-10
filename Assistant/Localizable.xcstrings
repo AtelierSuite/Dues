@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Amount Each Person Owes the Payer" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各自が支払った人に払う金額"
+          }
+        }
+      }
+    },
     "IOU.ShareText" : {
 
     },

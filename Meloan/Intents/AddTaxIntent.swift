@@ -29,13 +29,17 @@ struct AddTaxIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to add the tax to.")
     var receipt: ReceiptEntity
 
-    @Parameter(title: "Value", requestValueDialog: "How much is the tax?")
+    @Parameter(title: "Value",
+               description: "The tax in Dues's currency, or a percentage if Calculation is Percentage, such as 10.",
+               requestValueDialog: "How much is the tax?")
     var value: Double
 
-    @Parameter(title: "Calculation", default: .amount)
+    @Parameter(title: "Calculation",
+               description: "Amount if Value is money, or Percentage if it is a percentage of the items' total.",
+               default: .amount)
     var calculation: ChargeCalculation
 
     @Parameter(title: "Name", description: "Leave empty to call it Tax.")

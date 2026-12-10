@@ -10,10 +10,11 @@ struct CreateReceiptIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Name", requestValueDialog: "What should the receipt be called?")
+    @Parameter(title: "Name", description: "A short name for the bill, such as the restaurant or occasion.",
+               requestValueDialog: "What should the receipt be called?")
     var name: String
 
-    @Parameter(title: "Paid By", description: "The person who paid the bill.")
+    @Parameter(title: "Paid By", description: "The person who paid the bill. Leave empty if you paid.")
     var payer: PersonEntity?
 
     @Parameter(title: "Participants", description: "Everyone splitting the receipt, besides the person who paid.")
@@ -33,7 +34,7 @@ struct CreateReceiptIntent: AppIntent {
 
         let receipt = Receipt(name: trimmedName)
         IntentStore.context.insert(receipt)
-        let payer = try payer.map { try IntentStore.person($0) }
+        let payer = try payer.map { try IntentStore.person($0) } ?? IntentStore.mePerson()
         receipt.setPersonWhoPaid(to: payer)
         var people = try IntentStore.people(participants ?? [])
         if let payer, !people.contains(where: { $0.id == payer.id }) {
@@ -56,13 +57,15 @@ struct AddReceiptItemIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to add the item to.")
     var receipt: ReceiptEntity
 
-    @Parameter(title: "Item Name", requestValueDialog: "What's the item called?")
+    @Parameter(title: "Item Name",
+               description: "What was bought, as written on the receipt, such as Pad Thai.",
+               requestValueDialog: "What's the item called?")
     var name: String
 
-    @Parameter(title: "Price", description: "The total price for the item, for all of the quantity.",
+    @Parameter(title: "Price", description: "The total price for all of the quantity, in the currency Dues is set to.",
                requestValueDialog: "How much was it?")
     var price: Double
 
@@ -126,10 +129,10 @@ struct MarkReceiptItemPaidIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Item")
+    @Parameter(title: "Item", description: "The item to mark as paid or unpaid.")
     var item: ReceiptItemEntity
 
-    @Parameter(title: "Status", default: true,
+    @Parameter(title: "Status", description: "True to mark as paid, false to mark as unpaid.", default: true,
                displayName: Bool.IntentDisplayName(true: "paid", false: "unpaid"))
     var paid: Bool
 
@@ -168,10 +171,10 @@ struct MarkReceiptPaidIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to mark as paid or unpaid.")
     var receipt: ReceiptEntity
 
-    @Parameter(title: "Status", default: true,
+    @Parameter(title: "Status", description: "True to mark as paid, false to mark as unpaid.", default: true,
                displayName: Bool.IntentDisplayName(true: "paid", false: "unpaid"))
     var paid: Bool
 
@@ -214,7 +217,9 @@ struct AddPersonIntent: AppIntent {
         categoryName: "People"
     )
 
-    @Parameter(title: "Name", requestValueDialog: "What's their name?")
+    @Parameter(title: "Name",
+               description: "The person's name as it should appear in Dues, such as a first name.",
+               requestValueDialog: "What's their name?")
     var name: String
 
     static var parameterSummary: some ParameterSummary {

@@ -22,6 +22,7 @@ struct DuesApp: App {
         if ScreenshotScreen.current == .widgets {
             defaults.set(false, forKey: "EnableCloudSync")
         }
+        EntityIndexer.start()
     }
 
     var body: some Scene {

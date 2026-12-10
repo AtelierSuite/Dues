@@ -21,10 +21,12 @@ struct ExportReceiptIntent: AppIntent {
         categoryName: "Sharing"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to export.")
     var receipt: ReceiptEntity
 
-    @Parameter(title: "Format", default: .image)
+    @Parameter(title: "Format",
+               description: "Image for a picture to send in a chat, or PDF for a document to print or save.",
+               default: .image)
     var format: ReceiptExportFormat
 
     static var parameterSummary: some ParameterSummary {
