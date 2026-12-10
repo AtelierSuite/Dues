@@ -9,8 +9,6 @@ struct GetIOUSummaryIntent: AppIntent {
         categoryName: "People"
     )
 
-    static var authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
-
     static var parameterSummary: some ParameterSummary {
         Summary("Get the IOU summary")
     }

@@ -22,9 +22,6 @@ struct PersonEntity: AppEntity {
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Person")
     static var defaultQuery = PersonQuery()
 
-    @available(iOS 27.3, *)
-    static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
-
     var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(title: "\(name)")
     }
