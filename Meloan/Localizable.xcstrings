@@ -5734,12 +5734,12 @@
         }
       }
     },
-    "The discount in money, or a percentage when Calculation is Percentage, such as 5.": {
+    "The discount in Dues's currency, or a percentage if Calculation is Percentage, such as 5.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "割引の金額です。「計算方法」が「割合（%）」の場合は割合になります（例：5）。"
+            "value": "Duesで設定した通貨での割引額です。「計算方法」が「割合（%）」の場合は割合になります（例：5）。"
           }
         }
       }
@@ -5924,12 +5924,32 @@
         }
       }
     },
-    "The tax in money, or a percentage when Calculation is Percentage, such as 10.": {
+    "The tax in Dues's currency, or a percentage if Calculation is Percentage, such as 10.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "税金の金額です。「計算方法」が「割合（%）」の場合は割合になります（例：10）。"
+            "value": "Duesで設定した通貨での税額です。「計算方法」が「割合（%）」の場合は割合になります（例：10）。"
+          }
+        }
+      }
+    },
+    "The total price for all of the quantity, in the currency Dues is set to.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duesで設定した通貨での、数量分をすべて含めたこの項目の合計金額です。"
+          }
+        }
+      }
+    },
+    "The total to round up to, in Dues's currency. Leave empty for the next whole amount.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duesで設定した通貨での、切り上げ後の合計金額です。空欄にすると、次のきりのいい金額に切り上げます。"
           }
         }
       }
@@ -6368,16 +6388,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "項目の名前は何ですか？"
-          }
-        }
-      }
-    },
-    "The total price for the item, for all of the quantity.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "数量分をすべて含めた、この項目の合計金額です。"
           }
         }
       }
@@ -7286,16 +7296,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "切り上げ後の合計"
-          }
-        }
-      }
-    },
-    "The total to round up to. Leave empty to round up to the next whole amount.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切り上げ後の合計金額です。空欄にすると、次のきりのいい金額に切り上げます。"
           }
         }
       }

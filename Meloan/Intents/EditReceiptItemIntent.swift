@@ -15,7 +15,8 @@ struct EditReceiptItemIntent: AppIntent {
     @Parameter(title: "New Name", description: "The item's new name. Leave empty to keep it.")
     var newName: String?
 
-    @Parameter(title: "New Price", description: "The total price for the item, for all of the quantity.")
+    @Parameter(title: "New Price",
+               description: "The total price for all of the quantity, in the currency Dues is set to.")
     var newPrice: Double?
 
     @Parameter(title: "New Quantity", inclusiveRange: (1, 999))

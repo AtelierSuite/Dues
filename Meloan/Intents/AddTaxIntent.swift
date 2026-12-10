@@ -33,7 +33,7 @@ struct AddTaxIntent: AppIntent {
     var receipt: ReceiptEntity
 
     @Parameter(title: "Value",
-               description: "The tax in money, or a percentage when Calculation is Percentage, such as 10.",
+               description: "The tax in Dues's currency, or a percentage if Calculation is Percentage, such as 10.",
                requestValueDialog: "How much is the tax?")
     var value: Double
 

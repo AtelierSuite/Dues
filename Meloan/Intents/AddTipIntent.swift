@@ -33,7 +33,7 @@ struct AddTipIntent: AppIntent {
     var percentage: Double
 
     @Parameter(title: "Round Up To",
-               description: "The total to round up to. Leave empty to round up to the next whole amount.")
+               description: "The total to round up to, in Dues's currency. Leave empty for the next whole amount.")
     var roundUpTarget: Double?
 
     static var parameterSummary: some ParameterSummary {

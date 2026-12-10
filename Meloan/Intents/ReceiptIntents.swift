@@ -65,7 +65,7 @@ struct AddReceiptItemIntent: AppIntent {
                requestValueDialog: "What's the item called?")
     var name: String
 
-    @Parameter(title: "Price", description: "The total price for the item, for all of the quantity.",
+    @Parameter(title: "Price", description: "The total price for all of the quantity, in the currency Dues is set to.",
                requestValueDialog: "How much was it?")
     var price: Double
 

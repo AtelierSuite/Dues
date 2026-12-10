@@ -13,7 +13,7 @@ struct AddDiscountIntent: AppIntent {
     var receipt: ReceiptEntity
 
     @Parameter(title: "Value",
-               description: "The discount in money, or a percentage when Calculation is Percentage, such as 5.",
+               description: "The discount in Dues's currency, or a percentage if Calculation is Percentage, such as 5.",
                requestValueDialog: "How much is the discount?")
     var value: Double
 

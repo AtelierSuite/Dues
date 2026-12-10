@@ -62,7 +62,7 @@ struct AddReceiptItemTool: AppIntent, ToolIntent {
                requestValueDialog: "What's the item called?")
     var name: String
 
-    @Parameter(title: "Price", description: "The total price for the item, for all of the quantity.",
+    @Parameter(title: "Price", description: "The total price for all of the quantity, in the currency Dues is set to.",
                requestValueDialog: "How much was it?")
     var price: Double
 
@@ -108,7 +108,8 @@ struct EditReceiptItemTool: AppIntent, ToolIntent {
     @Parameter(title: "New Name", description: "The item's new name. Leave empty to keep it.")
     var newName: String?
 
-    @Parameter(title: "New Price", description: "The total price for the item, for all of the quantity.")
+    @Parameter(title: "New Price",
+               description: "The total price for all of the quantity, in the currency Dues is set to.")
     var newPrice: Double?
 
     @Parameter(title: "New Quantity", inclusiveRange: (1, 999))
@@ -224,7 +225,7 @@ struct AddTipTool: AppIntent, ToolIntent {
     var percentage: Double
 
     @Parameter(title: "Round Up To",
-               description: "The total to round up to. Leave empty to round up to the next whole amount.")
+               description: "The total to round up to, in Dues's currency. Leave empty for the next whole amount.")
     var roundUpTarget: Double?
 
     static var parameterSummary: some ParameterSummary {
@@ -268,7 +269,7 @@ struct AddTaxTool: AppIntent, ToolIntent {
     var receipt: ReceiptEntity
 
     @Parameter(title: "Value",
-               description: "The tax in money, or a percentage when Calculation is Percentage, such as 10.",
+               description: "The tax in Dues's currency, or a percentage if Calculation is Percentage, such as 10.",
                requestValueDialog: "How much is the tax?")
     var value: Double
 
@@ -313,7 +314,7 @@ struct AddDiscountTool: AppIntent, ToolIntent {
     var receipt: ReceiptEntity
 
     @Parameter(title: "Value",
-               description: "The discount in money, or a percentage when Calculation is Percentage, such as 5.",
+               description: "The discount in Dues's currency, or a percentage if Calculation is Percentage, such as 5.",
                requestValueDialog: "How much is the discount?")
     var value: Double
 
