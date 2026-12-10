@@ -23,7 +23,9 @@ struct AddTipIntent: AppIntent {
     @Parameter(title: "Receipt", description: "The receipt to add the tip to.")
     var receipt: ReceiptEntity
 
-    @Parameter(title: "Method", default: .percentage)
+    @Parameter(title: "Method",
+               description: "Percentage tips a share of the items' total. Round Up rounds the total up.",
+               default: .percentage)
     var method: TipMethod
 
     @Parameter(title: "Percentage", description: "The tip as a percentage of the items, less discounts.",

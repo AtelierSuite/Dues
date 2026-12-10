@@ -9,13 +9,17 @@ struct AddDiscountIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to add the discount to.")
     var receipt: ReceiptEntity
 
-    @Parameter(title: "Value", requestValueDialog: "How much is the discount?")
+    @Parameter(title: "Value",
+               description: "The discount in money, or a percentage when Calculation is Percentage, such as 5.",
+               requestValueDialog: "How much is the discount?")
     var value: Double
 
-    @Parameter(title: "Calculation", default: .amount)
+    @Parameter(title: "Calculation",
+               description: "Amount if Value is money, or Percentage if it is a percentage of the items' total.",
+               default: .amount)
     var calculation: ChargeCalculation
 
     @Parameter(title: "Name", description: "Leave empty to call it Discount.")

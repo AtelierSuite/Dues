@@ -121,6 +121,16 @@
         }
       }
     },
+    "Amount if Value is money, or Percentage if it is a percentage of the items' total.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「値」が金額なら「金額」、項目の合計に対する割合なら「割合（%）」です。"
+          }
+        }
+      }
+    },
     "AtelierSuite/Dues": {},
     "Currency.(currencyCode)": {
       "extractionState": "manual",
@@ -1056,6 +1066,16 @@
         }
       }
     },
+    "Image for a picture to send in a chat, or PDF for a document to print or save.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャットで送る場合は「画像」、印刷や保存する場合は「PDF」です。"
+          }
+        }
+      }
+    },
     "More.Advanced": {
       "extractionState": "manual",
       "localizations": {
@@ -1964,6 +1984,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "まだ誰も登録されていません。割り勘する相手を追加しましょう。"
+          }
+        }
+      }
+    },
+    "Percentage tips a share of the items' total. Round Up rounds the total up.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「割合（%）」は項目の合計に対する割合でチップを追加し、「切り上げ」は合計を切り上げます。"
           }
         }
       }
@@ -5684,6 +5714,96 @@
         }
       }
     },
+    "The discount in money, or a percentage when Calculation is Percentage, such as 5.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割引の金額です。「計算方法」が「割合（%）」の場合は割合になります（例：5）。"
+          }
+        }
+      }
+    },
+    "The item to change.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更する項目です。"
+          }
+        }
+      }
+    },
+    "The item to get details for.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "詳細を取得する項目です。"
+          }
+        }
+      }
+    },
+    "The item to mark as paid or unpaid.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支払済または未払いにする項目です。"
+          }
+        }
+      }
+    },
+    "The item's new name. Leave empty to keep it.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目の新しい名前です。空欄にすると変更しません。"
+          }
+        }
+      }
+    },
+    "The items to delete.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除する項目です。"
+          }
+        }
+      }
+    },
+    "The person whose balances to get.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "貸し借りを確認する人です。"
+          }
+        }
+      }
+    },
+    "The person's name as it should appear in Dues, such as a first name.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duesで表示する名前です（例：名前のみ）。"
+          }
+        }
+      }
+    },
+    "The receipt to add the discount to.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割引を追加するレシートです。"
+          }
+        }
+      }
+    },
     "The receipt to add the item to.": {
       "localizations": {
         "ja": {
@@ -5694,12 +5814,92 @@
         }
       }
     },
+    "The receipt to add the tax to.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "税金を追加するレシートです。"
+          }
+        }
+      }
+    },
     "The receipt to add the tip to.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "チップを追加するレシートです。"
+          }
+        }
+      }
+    },
+    "The receipt to export.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書き出すレシートです。"
+          }
+        }
+      }
+    },
+    "The receipt to mark as paid or unpaid.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支払済または未払いにするレシートです。"
+          }
+        }
+      }
+    },
+    "The receipt to show in Dues.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duesで表示するレシートです。"
+          }
+        }
+      }
+    },
+    "The receipt to summarize.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "概要を取得するレシートです。"
+          }
+        }
+      }
+    },
+    "The receipt to turn into text.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テキストにするレシートです。"
+          }
+        }
+      }
+    },
+    "The receipts to delete.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除するレシートです。"
+          }
+        }
+      }
+    },
+    "The tax in money, or a percentage when Calculation is Percentage, such as 10.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "税金の金額です。「計算方法」が「割合（%）」の場合は割合になります（例：10）。"
           }
         }
       }
@@ -5751,6 +5951,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "元に戻す"
+          }
+        }
+      }
+    },
+    "True to mark as paid, false to mark as unpaid.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支払済にする場合はオン、未払いにする場合はオフです。"
           }
         }
       }
@@ -6118,6 +6328,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "項目名"
+          }
+        }
+      }
+    },
+    "What was bought, as written on the receipt, such as Pad Thai.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入したもので、レシートに書かれている名前です（例：パッタイ）。"
           }
         }
       }

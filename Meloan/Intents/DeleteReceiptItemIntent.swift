@@ -9,7 +9,7 @@ struct DeleteReceiptItemIntent: DeleteIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Items")
+    @Parameter(title: "Items", description: "The items to delete.")
     var entities: [ReceiptItemEntity]
 
     static var parameterSummary: some ParameterSummary {

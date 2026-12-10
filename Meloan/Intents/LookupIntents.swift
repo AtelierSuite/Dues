@@ -12,7 +12,7 @@ struct GetPersonIntent: AppIntent {
 
     static var authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-    @Parameter(title: "Person")
+    @Parameter(title: "Person", description: "The person whose balances to get.")
     var person: PersonEntity
 
     static var parameterSummary: some ParameterSummary {
@@ -87,7 +87,7 @@ struct GetReceiptIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to summarize.")
     var receipt: ReceiptEntity
 
     static var parameterSummary: some ParameterSummary {
@@ -113,7 +113,7 @@ struct GetReceiptItemIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Item")
+    @Parameter(title: "Item", description: "The item to get details for.")
     var item: ReceiptItemEntity
 
     static var parameterSummary: some ParameterSummary {

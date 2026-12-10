@@ -9,7 +9,7 @@ struct OpenReceiptIntent: OpenIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to show in Dues.")
     var target: ReceiptEntity
 
     @Dependency var tabManager: TabManager

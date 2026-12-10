@@ -60,7 +60,9 @@ struct AddReceiptItemIntent: AppIntent {
     @Parameter(title: "Receipt", description: "The receipt to add the item to.")
     var receipt: ReceiptEntity
 
-    @Parameter(title: "Item Name", requestValueDialog: "What's the item called?")
+    @Parameter(title: "Item Name",
+               description: "What was bought, as written on the receipt, such as Pad Thai.",
+               requestValueDialog: "What's the item called?")
     var name: String
 
     @Parameter(title: "Price", description: "The total price for the item, for all of the quantity.",
@@ -127,10 +129,10 @@ struct MarkReceiptItemPaidIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Item")
+    @Parameter(title: "Item", description: "The item to mark as paid or unpaid.")
     var item: ReceiptItemEntity
 
-    @Parameter(title: "Status", default: true,
+    @Parameter(title: "Status", description: "True to mark as paid, false to mark as unpaid.", default: true,
                displayName: Bool.IntentDisplayName(true: "paid", false: "unpaid"))
     var paid: Bool
 
@@ -169,10 +171,10 @@ struct MarkReceiptPaidIntent: AppIntent {
         categoryName: "Receipts"
     )
 
-    @Parameter(title: "Receipt")
+    @Parameter(title: "Receipt", description: "The receipt to mark as paid or unpaid.")
     var receipt: ReceiptEntity
 
-    @Parameter(title: "Status", default: true,
+    @Parameter(title: "Status", description: "True to mark as paid, false to mark as unpaid.", default: true,
                displayName: Bool.IntentDisplayName(true: "paid", false: "unpaid"))
     var paid: Bool
 
@@ -215,7 +217,9 @@ struct AddPersonIntent: AppIntent {
         categoryName: "People"
     )
 
-    @Parameter(title: "Name", requestValueDialog: "What's their name?")
+    @Parameter(title: "Name",
+               description: "The person's name as it should appear in Dues, such as a first name.",
+               requestValueDialog: "What's their name?")
     var name: String
 
     static var parameterSummary: some ParameterSummary {
