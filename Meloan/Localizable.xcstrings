@@ -3894,6 +3894,16 @@
         }
       }
     },
+    "Siri": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri"
+          }
+        }
+      }
+    },
     "Someone who owes you money.": {
       "localizations": {
         "ja": {

@@ -22,10 +22,15 @@ struct DeleteReceiptIntent: DeleteIntent {
         let names = ListFormatter.localizedString(byJoining: receipts.map { $0.name })
         try await requestConfirmation(dialog: "Delete \(names)? This can't be undone.")
 
+        try Self.delete(receipts)
+        return .result(dialog: "Deleted \(names).")
+    }
+
+    @MainActor
+    static func delete(_ receipts: [Receipt]) throws {
         for receipt in receipts {
             IntentStore.context.delete(receipt)
         }
         try IntentStore.save()
-        return .result(dialog: "Deleted \(names).")
     }
 }
