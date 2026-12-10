@@ -40,17 +40,10 @@ extension ReceiptItemEntity: IndexedEntity {
     var hideInSpotlight: Bool { true }
 }
 
+// Only the name: a reminder with the amount owed comes from Get Reminder Message, when asked for.
 extension PersonEntity: Transferable {
     static var transferRepresentation: some TransferRepresentation {
-        DataRepresentation(exportedContentType: .utf8PlainText) { entity in
-            Data(await entity.reminderOrName().utf8)
-        }
-    }
-
-    @MainActor
-    func reminderOrName() -> String {
-        guard !isMe, owesYou > 0, let person = try? IntentStore.person(self) else { return name }
-        return hey(person, youOweMe: owesYou)
+        ProxyRepresentation(exporting: \.name)
     }
 }
 
