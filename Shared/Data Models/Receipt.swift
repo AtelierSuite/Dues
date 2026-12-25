@@ -1,10 +1,47 @@
 import Foundation
 import SwiftData
+import UIKit
 
 extension Receipt {
 
     var effectiveDate: Date {
         transactionDate ?? dateAdded
+    }
+
+    static func compressScannedImages(_ images: [UIImage]) -> Data? {
+        let pages = Array(images.prefix(4))
+        guard !pages.isEmpty else { return nil }
+        let maxWidth: CGFloat = 1200.0
+        let maxSingleHeight: CGFloat = 1600.0
+        let scaledSizes: [CGSize] = pages.map { image in
+            let size = image.size
+            guard size.width > 0, size.height > 0 else { return .zero }
+            let widthScale = min(1.0, maxWidth / size.width)
+            let heightScale = pages.count == 1 ? min(1.0, maxSingleHeight / size.height) : 1.0
+            let scale = min(widthScale, heightScale)
+            return CGSize(width: floor(size.width * scale), height: floor(size.height * scale))
+        }
+        let validPairs = zip(pages, scaledSizes).filter { $0.1.width > 0 && $0.1.height > 0 }
+        guard !validPairs.isEmpty else { return nil }
+        let canvasWidth = validPairs.map(\.1.width).max() ?? 0
+        let canvasHeight = validPairs.reduce(CGFloat(0)) { $0 + $1.1.height }
+        guard canvasWidth > 0, canvasHeight > 0 else { return nil }
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1.0
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: canvasWidth, height: canvasHeight), format: format)
+        let stitched = renderer.image { ctx in
+            UIColor.white.setFill()
+            ctx.fill(CGRect(origin: .zero, size: CGSize(width: canvasWidth, height: canvasHeight)))
+            var yOffset: CGFloat = 0
+            for (image, size) in validPairs {
+                let xOffset = (canvasWidth - size.width) / 2.0
+                image.draw(in: CGRect(x: xOffset, y: yOffset, width: size.width, height: size.height))
+                yOffset += size.height
+            }
+        }
+        return stitched.jpegData(compressionQuality: 0.65)
     }
 
     func items(sorted: Bool = true) -> [ReceiptItem] {

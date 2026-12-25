@@ -1,4 +1,5 @@
 import Komponents
+import PhotosUI
 import SwiftData
 import SwiftUI
 import UIKit
@@ -18,6 +19,8 @@ struct ReceiptEditor: View {
     @State var isSaveConfirmed: Bool = false
     @State private var isSaveErrorPresented: Bool = false
     @State private var saveErrorMessage: String = ""
+    @State private var selectedReceiptPhotoItem: PhotosPickerItem?
+    @State private var isReceiptImagePresented: Bool = false
     @State var draft: ReceiptDraft
     var receipt: Receipt
     var isNewReceipt: Bool = false
@@ -174,6 +177,36 @@ struct ReceiptEditor: View {
                 ListSectionHeader(text: "Receipt.Notes")
                     .font(.body)
             }
+            Section {
+                if let imageData = draft.receiptImageData, let uiImage = UIImage(data: imageData) {
+                    Button {
+                        isReceiptImagePresented = true
+                    } label: {
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 180.0)
+                            .clipShape(RoundedRectangle(cornerRadius: 10.0))
+                    }
+                    .buttonStyle(.plain)
+                    PhotosPicker(selection: $selectedReceiptPhotoItem, matching: .images) {
+                        Label("Receipt.Photo.Replace", systemImage: "photo")
+                    }
+                    Button(role: .destructive) {
+                        draft.receiptImageData = nil
+                    } label: {
+                        Label("Receipt.Photo.Remove", systemImage: "trash")
+                    }
+                } else {
+                    PhotosPicker(selection: $selectedReceiptPhotoItem, matching: .images) {
+                        Label("Receipt.Photo.Attach", systemImage: "photo.badge.plus")
+                    }
+                }
+            } header: {
+                ListSectionHeader(text: "Receipt.Photo")
+                    .font(.body)
+            }
         }
         .navigationTitle(draft.name)
         .navigationBarTitleDisplayMode(.inline)
@@ -218,6 +251,24 @@ struct ReceiptEditor: View {
         }
         .onChange(of: draft.notes) { oldValue, newValue in
             registerUndo(\.notes, from: oldValue, to: newValue)
+        }
+        .onChange(of: selectedReceiptPhotoItem) { _, item in
+            guard let item else { return }
+            selectedReceiptPhotoItem = nil
+            Task {
+                if let data = try? await item.loadTransferable(type: Data.self),
+                   let image = UIImage(data: data),
+                   let compressed = Receipt.compressScannedImages([image]) {
+                    await MainActor.run {
+                        draft.receiptImageData = compressed
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $isReceiptImagePresented) {
+            if let imageData = draft.receiptImageData, let uiImage = UIImage(data: imageData) {
+                ReceiptImageViewer(image: uiImage, title: draft.name)
+            }
         }
         .onChange(of: draft.personWhoPaid) { oldValue, newValue in
             registerUndo(\.personWhoPaid, from: oldValue, to: newValue)
@@ -318,6 +369,7 @@ struct ReceiptEditor: View {
         receipt.name = draft.name
         receipt.transactionDate = draft.transactionDate
         receipt.notes = draft.notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        receipt.receiptImageData = draft.receiptImageData
         receipt.personWhoPaid = draft.personWhoPaid
         receipt.peopleWhoParticipated = draft.peopleWhoParticipated
 

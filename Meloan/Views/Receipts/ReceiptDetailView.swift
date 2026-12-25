@@ -10,6 +10,7 @@ struct ReceiptDetailView: View {
     @State var receipt: Receipt
     @State var confettiCounter: Int = 0
     @State var isSharing: Bool = false
+    @State var isReceiptImagePresented: Bool = false
 
     var body: some View {
         List {
@@ -27,6 +28,11 @@ struct ReceiptDetailView: View {
             PDFExporterView(receipt: receipt)
                 .presentationDragIndicator(.visible)
         })
+        .sheet(isPresented: $isReceiptImagePresented) {
+            if let imageData = receipt.receiptImageData, let uiImage = UIImage(data: imageData) {
+                ReceiptImageViewer(image: uiImage, title: receipt.name)
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -85,6 +91,24 @@ struct ReceiptDetailView: View {
                     Text(receipt.notes)
                         .font(.body)
                 }
+            }
+        }
+        if let imageData = receipt.receiptImageData, let uiImage = UIImage(data: imageData) {
+            Section {
+                Button {
+                    isReceiptImagePresented = true
+                } label: {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 180.0)
+                        .clipShape(RoundedRectangle(cornerRadius: 10.0))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Receipt.Photo.View"))
+            } header: {
+                Text("Receipt.Photo")
             }
         }
         Section {

@@ -33,6 +33,7 @@ struct ReceiptSnapshot {
     let dateAdded: Date
     let transactionDate: Date?
     let notes: String
+    let receiptImageData: Data?
     let payerID: String?
     let participantIDs: [String]
     let items: [Item]
@@ -45,6 +46,7 @@ struct ReceiptSnapshot {
         dateAdded = receipt.dateAdded
         transactionDate = receipt.transactionDate
         notes = receipt.notes
+        receiptImageData = receipt.receiptImageData
         payerID = receipt.personWhoPaid?.id
         participantIDs = (receipt.peopleWhoParticipated ?? []).map { $0.id }
         items = receipt.items(sorted: false).map { item in
@@ -72,6 +74,7 @@ struct ReceiptSnapshot {
         receipt.dateAdded = dateAdded
         receipt.transactionDate = transactionDate
         receipt.notes = notes
+        receipt.receiptImageData = receiptImageData
         receipt.personWhoPaid = person(payerID)
         receipt.peopleWhoParticipated = participantIDs.compactMap { person($0) }
         for snapshot in items {

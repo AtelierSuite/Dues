@@ -27,6 +27,7 @@ struct ReceiptsView: View {
     @State var isScanFailedPresented: Bool = false
     @State var isNoItemsFoundPresented: Bool = false
     @State var isCameraDeniedPresented: Bool = false
+    @State var pendingScannedImageData: Data?
 
     // Filter variables
     @AppStorage(wrappedValue: false, "HidePaidReceipts", store: defaults) var hidePaid: Bool
@@ -178,9 +179,13 @@ struct ReceiptsView: View {
             }
             .alert("Scan.NoText.Title", isPresented: $isNoItemsFoundPresented) {
                 Button("Receipt.Create.Manual") {
-                    createBlankReceipt(named: NSLocalizedString("Receipt.Scan.DefaultName", comment: ""))
+                    createBlankReceipt(named: NSLocalizedString("Receipt.Scan.DefaultName", comment: ""),
+                                       imageData: pendingScannedImageData)
+                    pendingScannedImageData = nil
                 }
-                Button("Shared.Cancel", role: .cancel) { }
+                Button("Shared.Cancel", role: .cancel) {
+                    pendingScannedImageData = nil
+                }
             } message: {
                 Text("Scan.NoText.Message")
             }
@@ -275,10 +280,11 @@ struct ReceiptsView: View {
         .accessibilityElement(children: .combine)
     }
 
-    func createBlankReceipt(named name: String = "") {
+    func createBlankReceipt(named name: String = "", imageData: Data? = nil) {
         let receiptName = name.isEmpty ?
             NSLocalizedString("Receipt.Create.Name.Default", comment: "") : name
         let receipt = Receipt(name: receiptName)
+        receipt.receiptImageData = imageData
         modelContext.insert(receipt)
         isNewReceipt = true
         receiptBeingEdited = receipt
@@ -322,22 +328,25 @@ struct ReceiptsView: View {
         Task {
             let rows = await ReceiptOCRService.recognizeRows(in: images)
             let parsed = ReceiptTextParser.parse(lines: rows)
+            let imageData = Receipt.compressScannedImages(images)
             await MainActor.run {
                 isProcessingScan = false
                 if parsed.isEmpty {
+                    pendingScannedImageData = imageData
                     isNoItemsFoundPresented = true
                 } else {
-                    openEditor(forScanned: parsed)
+                    openEditor(forScanned: parsed, imageData: imageData)
                 }
             }
         }
     }
 
-    func openEditor(forScanned parsed: ParsedReceipt) {
+    func openEditor(forScanned parsed: ParsedReceipt, imageData: Data? = nil) {
         let name = (parsed.merchantName?.isEmpty == false) ? parsed.merchantName! :
             NSLocalizedString("Receipt.Scan.DefaultName", comment: "")
         let receipt = Receipt(name: name)
         receipt.transactionDate = parsed.transactionDate
+        receipt.receiptImageData = imageData
         let items = parsed.items.map { item in
             ReceiptItem(name: item.name, price: item.price, amount: max(item.quantity, 1))
         }
