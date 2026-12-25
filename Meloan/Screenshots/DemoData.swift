@@ -87,7 +87,6 @@ enum DemoData {
     }
 
     // Items are spaced a second apart so that they keep their order.
-    // swiftlint:disable:next function_parameter_count
     private static func makeReceipt(_ id: String, name: String, payer: Person, participants: [Person],
                                     items: [Item], taxes: [(name: String, price: Double)]) -> Receipt {
         let receipt = Receipt(name: name)

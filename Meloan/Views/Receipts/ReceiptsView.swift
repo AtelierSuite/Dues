@@ -7,7 +7,6 @@ import TipKit
 import UIKit
 import VisionKit
 
-// swiftlint:disable type_body_length file_length
 struct ReceiptsView: View {
 
     @Environment(\.modelContext) var modelContext
@@ -355,4 +354,3 @@ struct ReceiptsView: View {
         }
     }
 }
-// swiftlint:enable type_body_length

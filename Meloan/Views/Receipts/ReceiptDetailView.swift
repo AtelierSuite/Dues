@@ -1,8 +1,6 @@
-// swiftlint:disable file_length
 import ConfettiSwiftUI
 import SwiftUI
 
-// swiftlint:disable type_body_length
 struct ReceiptDetailView: View {
 
     @Environment(\.modelContext) var modelContext
@@ -54,7 +52,6 @@ struct ReceiptDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    // swiftlint:disable function_body_length
     @ViewBuilder
     func receiptDetails() -> some View {
         let items = receipt.items()
@@ -255,12 +252,8 @@ struct ReceiptDetailView: View {
         }
     }
 
-    // swiftlint:enable function_body_length
-
     @MainActor
     func createImageToShare() -> Data? {
         ReceiptExportView.renderPNG(of: receipt)
     }
 }
-// swiftlint:enable type_body_length
-// swiftlint:enable file_length

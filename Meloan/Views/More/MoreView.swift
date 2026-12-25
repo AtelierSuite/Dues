@@ -1,6 +1,5 @@
 import SwiftUI
 
-// swiftlint:disable type_body_length
 struct MoreView: View {
 
     @EnvironmentObject var navigationManager: NavigationManager
@@ -239,4 +238,3 @@ struct MoreView: View {
         }
     }
 }
-// swiftlint:enable type_body_length

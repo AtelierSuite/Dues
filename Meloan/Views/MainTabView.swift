@@ -73,11 +73,9 @@ struct MainTabView: View {
         .onReceive(NotificationCenter.default.publisher(
             for: NSPersistentCloudKitContainer.eventChangedNotification
         )) { notification in
-            // swiftlint:disable line_length
             guard let event = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey] as? NSPersistentCloudKitContainer.Event else {
                 return
             }
-            // swiftlint:enable line_length
             if event.endDate != nil && event.type == .import {
                 // @Query views refetch on CloudKit import, but discounts synced from older
                 // versions arrive without an ID.

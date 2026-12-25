@@ -3,7 +3,6 @@ import SwiftData
 import SwiftUI
 import UIKit
 
-// swiftlint:disable type_body_length file_length
 struct ReceiptEditor: View {
 
     @Environment(\.modelContext) var modelContext
@@ -295,7 +294,6 @@ struct ReceiptEditor: View {
         dismiss()
     }
 
-    // swiftlint:disable function_body_length cyclomatic_complexity
     func saveEditing() {
         // Re-insert if a previous failed save rolled the context back.
         if isNewReceipt && receipt.modelContext == nil {
@@ -399,7 +397,6 @@ struct ReceiptEditor: View {
         DuesApp.reloadWidget()
         dismiss()
     }
-    // swiftlint:enable function_body_length cyclomatic_complexity
 
     /// The draft carries at least one user-supplied (non-auto, non-tip) tax/charge line.
     /// When true, `saveEditing()` suppresses the automatic tax and service charge to
@@ -432,4 +429,3 @@ struct ReceiptEditor: View {
         autoChargeSettings.isConfigured
     }
 }
-// swiftlint:enable type_body_length

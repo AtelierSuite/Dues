@@ -9,7 +9,6 @@ enum IOUViewMode: String, CaseIterable {
     case byLender = "IOU.ViewMode.ByLender"
 }
 
-// swiftlint:disable type_body_length
 struct IOUView: View {
 
     @EnvironmentObject var navigationManager: NavigationManager
@@ -302,4 +301,3 @@ struct IOUView: View {
         }
     }
 }
-// swiftlint:enable type_body_length

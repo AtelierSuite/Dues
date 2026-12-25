@@ -20,7 +20,6 @@ struct MoreLicensesView: View {
     }
 }
 
-// swiftlint:disable type_body_length
 private struct Dependency: Identifiable {
     let id: String
     let name: String
@@ -106,4 +105,3 @@ This app uses data from states_hash.json. For more information, visit https://gi
 """)
     ]
 }
-// swiftlint:enable type_body_length

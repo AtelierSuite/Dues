@@ -5,7 +5,6 @@ struct ReceiptPDFRenderer {
 
     var receipt: Receipt
 
-    // swiftlint:disable function_body_length
     func render() -> Data {
         let format = UIGraphicsPDFRendererFormat()
         format.documentInfo = [kCGPDFContextTitle: receipt.name + " " + Date.now.formatted(date: .abbreviated,
@@ -111,7 +110,6 @@ struct ReceiptPDFRenderer {
         }
         return pdfData
     }
-    // swiftlint:enable function_body_length
 
     func startNewPageIfNextItemWillOverflowPage(_ context: UIGraphicsPDFRendererContext,
                                                 estimatedHeight: Double, minY: inout Double) {
@@ -162,7 +160,6 @@ struct ReceiptPDFRenderer {
         minY += max(itemNameSize.height, priceSize.height) + 10.0
     }
 
-    // swiftlint:disable identifier_name
     func drawTitle(_ text: String,
                    x: Double, y: Double) -> CGSize {
         let largeFontAttributes = [NSAttributedString.Key.font: UIFont.boldSystemFont(ofSize: 36.0)]
@@ -243,5 +240,4 @@ struct ReceiptPDFRenderer {
     func drawImage(_ image: UIImage, x: Double, y: Double, width: Double = 16.0, height: Double = 16.0) {
         image.draw(in: CGRect(x: x, y: y, width: width, height: height))
     }
-    // swiftlint:enable identifier_name
 }
