@@ -1717,6 +1717,142 @@
         }
       }
     },
+    "IOU.History.Empty.Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you settle up with someone, the payment record will appear here."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算すると、ここに履歴が表示されます。"
+          }
+        }
+      }
+    },
+    "IOU.History.Empty.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Settlements Yet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算履歴がありません"
+          }
+        }
+      }
+    },
+    "IOU.History.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment History"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算履歴"
+          }
+        }
+      }
+    },
+    "IOU.Net.OwesSelected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 owes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 からの受取"
+          }
+        }
+      }
+    },
+    "IOU.Net.SelectedOwes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owed to %1"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 への支払"
+          }
+        }
+      }
+    },
+    "IOU.Net.Summary.Even": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even (offset)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相殺で同額"
+          }
+        }
+      }
+    },
+    "IOU.Net.Summary.OwesYou": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 owes net"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 からの差額受取"
+          }
+        }
+      }
+    },
+    "IOU.Net.Summary.YouOwe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owed to %1 net"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 への差額支払"
+          }
+        }
+      }
+    },
     "IOU.SelectBorrower": {
       "extractionState": "manual",
       "localizations": {
@@ -1751,6 +1887,23 @@
         }
       }
     },
+    "IOU.SelectPerson": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Person"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人物"
+          }
+        }
+      }
+    },
     "IOU.SelectReceipt": {
       "extractionState": "manual",
       "localizations": {
@@ -1768,6 +1921,91 @@
         }
       }
     },
+    "IOU.SettleUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settle Up"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算する"
+          }
+        }
+      }
+    },
+    "IOU.SettleUp.Confirm.Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark all unpaid items between you and %1 as paid?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 との未払い項目をすべて支払い済みにしますか？"
+          }
+        }
+      }
+    },
+    "IOU.SettleUp.Confirm.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settle Up?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算しますか？"
+          }
+        }
+      }
+    },
+    "IOU.SettleUp.Toast": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settled up with %1"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 と精算しました"
+          }
+        }
+      }
+    },
+    "IOU.Settlement.Offset": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offset"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相殺"
+          }
+        }
+      }
+    },
     "IOU.ShareText": {
       "extractionState": "manual",
       "localizations": {
@@ -1781,6 +2019,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1さん、借りたお金はまだ%2残っていますが、いつまでに返済できそうですか？"
+          }
+        }
+      }
+    },
+    "IOU.Summary.NetBalance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net Balance"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相殺残高"
           }
         }
       }
@@ -1968,6 +2223,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "レシート別"
+          }
+        }
+      }
+    },
+    "IOU.ViewMode.Net": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相殺"
           }
         }
       }
@@ -5851,6 +6123,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "共有"
+          }
+        }
+      }
+    },
+    "Shared.Unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
           }
         }
       }

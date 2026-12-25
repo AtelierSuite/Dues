@@ -41,6 +41,7 @@ enum DemoData {
         try? modelContext.delete(model: ReceiptItem.self)
         try? modelContext.delete(model: DiscountItem.self)
         try? modelContext.delete(model: TaxItem.self)
+        try? modelContext.delete(model: SettlementRecord.self)
         try? modelContext.delete(model: Person.self)
 
         let mePerson = Person(name: NSLocalizedString("People.Me", comment: ""))

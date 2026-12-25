@@ -6,6 +6,7 @@ enum ViewPath: Hashable {
     case personCreator
     case personDetail(person: Person)
     case personEditor(person: Person)
+    case settlementHistory
     case moreData
     case moreTroubleshooting
     case moreLicenses

@@ -74,6 +74,7 @@ struct MoreTroubleshootingView: View {
         for receipt in receipts {
             modelContext.delete(receipt)
         }
+        try? modelContext.delete(model: SettlementRecord.self)
         for person in people where person.id != "ME" {
             modelContext.delete(person)
         }

@@ -4,6 +4,7 @@ import SwiftUI
 import TipKit
 
 enum IOUViewMode: String, CaseIterable {
+    case net = "IOU.ViewMode.Net"
     case byPerson = "IOU.ViewMode.ByPerson"
     case byReceipt = "IOU.ViewMode.ByReceipt"
     case byLender = "IOU.ViewMode.ByLender"
@@ -11,15 +12,17 @@ enum IOUViewMode: String, CaseIterable {
 
 struct IOUView: View {
 
+    @Environment(\.modelContext) var modelContext
     @EnvironmentObject var navigationManager: NavigationManager
+    @EnvironmentObject var toastManager: ToastManager
     @Query(sort: \Person.name) var people: [Person]
     @Query var receipts: [Receipt]
-    // Observed so shares re-render when the rounding or currency setting changes.
     @AppStorage(wrappedValue: 0, "ShareRounding", store: defaults) var shareRounding: Int
     @AppStorage(wrappedValue: "", "CurrencySymbol", store: defaults) var currencySymbol: String
     @State var personWhoPaid: Person?
     @State var isInitialLoadCompleted: Bool = false
-    @State var viewMode: IOUViewMode = .byPerson
+    @State var viewMode: IOUViewMode = .net
+    @State var personToSettle: Person?
     @ScaledMetric var copyIconSize: CGFloat = 20.0
     @ScaledMetric var shareIconSize: CGFloat = 24.0
 
@@ -43,10 +46,16 @@ struct IOUView: View {
                     .pickerStyle(.segmented)
                     .padding(.horizontal, 20.0)
                     .padding(.bottom, 8.0)
-                    summaryBanner(totals: totals, unroundedTotals: unroundedTotals)
+                    if viewMode == .net, let selected = personWhoPaid {
+                        netSummaryBanner(for: selected)
+                    } else {
+                        summaryBanner(totals: totals, unroundedTotals: unroundedTotals)
+                    }
                 }
                 Group {
                     switch viewMode {
+                    case .net:
+                        iouNetView()
                     case .byPerson:
                         iouByPersonView(balances: balances)
                     case .byReceipt:
@@ -74,7 +83,7 @@ struct IOUView: View {
                                 .tag(person as Person?)
                         }
                     } label: {
-                        Text(viewMode == .byLender ? "IOU.SelectBorrower" : "IOU.SelectLender")
+                        Text(selectorTitleKey)
                             .tint(.primary)
                             .bold()
                     }
@@ -84,6 +93,38 @@ struct IOUView: View {
                 }
             }
             .navigationTitle("ViewTitle.IOU")
+            .navigationDestination(for: ViewPath.self) { viewPath in
+                switch viewPath {
+                case .settlementHistory:
+                    SettlementHistoryView()
+                default:
+                    Color.clear
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        navigationManager.push(.settlementHistory, for: .iou)
+                    } label: {
+                        Label("IOU.History.Title", systemImage: "clock.arrow.circlepath")
+                    }
+                }
+            }
+            .alert("IOU.SettleUp.Confirm.Title",
+                   isPresented: Binding(get: { personToSettle != nil },
+                                        set: { if !$0 { personToSettle = nil } }),
+                   presenting: personToSettle) { target in
+                Button("IOU.SettleUp", role: .destructive) {
+                    performSettleUp(with: target)
+                    personToSettle = nil
+                }
+                Button(role: .cancel) {
+                    personToSettle = nil
+                }
+            } message: { target in
+                Text(NSLocalizedString("IOU.SettleUp.Confirm.Message", comment: "")
+                    .replacingOccurrences(of: "%1", with: target.name))
+            }
             .onAppear {
                 if !isInitialLoadCompleted {
                     personWhoPaid = people.first(where: { $0.id == "ME" })
@@ -91,6 +132,71 @@ struct IOUView: View {
                 }
             }
         }
+    }
+
+    private var selectorTitleKey: LocalizedStringKey {
+        switch viewMode {
+        case .net: "IOU.SelectPerson"
+        case .byLender: "IOU.SelectBorrower"
+        case .byPerson, .byReceipt: "IOU.SelectLender"
+        }
+    }
+
+    private func performSettleUp(with other: Person) {
+        guard let selected = personWhoPaid else { return }
+        let records = SettlementEngine.settleUp(between: selected, and: other, in: modelContext)
+        guard !records.isEmpty else { return }
+        DuesApp.reloadWidget()
+        let msg = NSLocalizedString("IOU.SettleUp.Toast", comment: "")
+            .replacingOccurrences(of: "%1", with: other.name)
+        toastManager.show(message: msg)
+    }
+
+    @ViewBuilder
+    func netSummaryBanner(for selected: Person) -> some View {
+        let netByCurrency = overallNetTotals(for: selected)
+        if !netByCurrency.isEmpty {
+            HStack(alignment: .top, spacing: 8.0) {
+                Text("IOU.Summary.NetBalance")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                VStack(alignment: .trailing, spacing: 2.0) {
+                    ForEach(netByCurrency) { entry in
+                        let prefix = entry.amount > 0 ? "+" : ""
+                        Text(verbatim: "\(prefix)\(format(entry.amount, currencyCode: entry.currencyCode))")
+                            .font(.subheadline)
+                            .monospaced()
+                            .bold()
+                            .foregroundStyle(entry.amount > 0 ? Color.green : (entry.amount < 0 ? Color.red : Color.secondary))
+                    }
+                }
+            }
+            .padding(.horizontal, 20.0)
+            .padding(.bottom, 8.0)
+        }
+    }
+
+    private func overallNetTotals(for selected: Person) -> [CurrencyAmount] {
+        var minorByCurrency: [String: Int64] = [:]
+        var placesByCurrency: [String: Int] = [:]
+        for other in people where other.id != selected.id {
+            for balance in selected.netBalances(with: other, rounded: true) {
+                let places = currencyDecimalPlaces(for: balance.currencyCode)
+                placesByCurrency[balance.currencyCode] = places
+                minorByCurrency[balance.currencyCode, default: 0] += Money.minorUnits(balance.net, places: places)
+            }
+        }
+        let globalCode = resolvedCurrencyCode()
+        return minorByCurrency
+            .sorted { lhs, rhs in
+                if lhs.key == globalCode { return true }
+                if rhs.key == globalCode { return false }
+                return lhs.key < rhs.key
+            }
+            .map { code, minor in
+                CurrencyAmount(currencyCode: code, amount: Money.amount(minor, places: placesByCurrency[code] ?? 2))
+            }
     }
 
     @ViewBuilder
@@ -164,6 +270,104 @@ struct IOUView: View {
     }
 
     @ViewBuilder
+    func iouNetView() -> some View {
+        List(people) { person in
+            if let selected = self.personWhoPaid, person.id != selected.id {
+                let netBalances = selected.netBalances(with: person, rounded: true)
+                if !netBalances.isEmpty {
+                    Section {
+                        ForEach(netBalances) { balance in
+                            if balance.owedToSelected > 0 {
+                                HStack {
+                                    Text(NSLocalizedString("IOU.Net.OwesSelected", comment: "")
+                                        .replacingOccurrences(of: "%1", with: person.name))
+                                    Spacer()
+                                    Text(format(balance.owedToSelected, currencyCode: balance.currencyCode))
+                                        .font(.subheadline)
+                                        .monospaced()
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            if balance.selectedOwes > 0 {
+                                HStack {
+                                    Text(NSLocalizedString("IOU.Net.SelectedOwes", comment: "")
+                                        .replacingOccurrences(of: "%1", with: person.name))
+                                    Spacer()
+                                    Text(format(balance.selectedOwes, currencyCode: balance.currencyCode))
+                                        .font(.subheadline)
+                                        .monospaced()
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                        Button {
+                            personToSettle = person
+                        } label: {
+                            Label("IOU.SettleUp", systemImage: "checkmark.circle")
+                                .frame(maxWidth: .infinity)
+                        }
+                    } header: {
+                        HStack(alignment: .center, spacing: 16.0) {
+                            PersonAvatar(person: person, size: 30.0)
+                            Text(verbatim: person.name)
+                                .bold()
+                                .foregroundColor(.primary)
+                                .textCase(nil)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                                .allowsTightening(true)
+                                .font(.body)
+                            Spacer()
+                            let positiveBalances = netBalances
+                                .filter { $0.net > 0 }
+                                .map { CurrencyAmount(currencyCode: $0.currencyCode, amount: $0.net) }
+                            if !positiveBalances.isEmpty {
+                                ShareLink(item: hey(person, balances: positiveBalances)) {
+                                    Image(systemName: "square.and.arrow.up")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: shareIconSize, height: shareIconSize)
+                                }
+                                .accessibilityLabel(Text("Shared.SendReminder"))
+                            }
+                        }
+                        .listRowInsets(EdgeInsets(top: 16.0, leading: 0.0, bottom: 8.0, trailing: 0.0))
+                    } footer: {
+                        VStack(alignment: .leading, spacing: 4.0) {
+                            ForEach(netBalances) { balance in
+                                HStack(alignment: .center, spacing: 8.0) {
+                                    Text(netFooterLabel(for: balance, other: person))
+                                        .font(.body)
+                                    Spacer()
+                                    if balance.net != 0 {
+                                        Text(format(abs(balance.net), currencyCode: balance.currencyCode))
+                                            .font(.subheadline)
+                                            .monospaced()
+                                    }
+                                }
+                            }
+                        }
+                        .bold()
+                        .foregroundStyle(.primary)
+                    }
+                }
+            }
+        }
+    }
+
+    private func netFooterLabel(for balance: PairNetBalance, other: Person) -> String {
+        if balance.net > 0 {
+            return NSLocalizedString("IOU.Net.Summary.OwesYou", comment: "")
+                .replacingOccurrences(of: "%1", with: other.name)
+        } else if balance.net < 0 {
+            return NSLocalizedString("IOU.Net.Summary.YouOwe", comment: "")
+                .replacingOccurrences(of: "%1", with: other.name)
+        } else {
+            return NSLocalizedString("IOU.Net.Summary.Even", comment: "")
+        }
+    }
+
+    @ViewBuilder
     func iouByPersonView(balances: [PersistentIdentifier: [CurrencyAmount]]) -> some View {
         List(people) { person in
             let personBalances = balances[person.persistentModelID] ?? []
@@ -186,6 +390,12 @@ struct IOUView: View {
                         }
                         ForEach(person.roundingDifferencesByCurrency(to: personWhoPaid)) { diff in
                             RoundingRow(difference: diff.amount, currencyCode: diff.currencyCode)
+                        }
+                        Button {
+                            personToSettle = person
+                        } label: {
+                            Label("IOU.SettleUp", systemImage: "checkmark.circle")
+                                .frame(maxWidth: .infinity)
                         }
                     } header: {
                         HStack(alignment: .center, spacing: 16.0) {
@@ -309,6 +519,12 @@ struct IOUView: View {
                         }
                         ForEach(selectedBorrower.roundingDifferencesByCurrency(to: lender)) { diff in
                             RoundingRow(difference: diff.amount, currencyCode: diff.currencyCode)
+                        }
+                        Button {
+                            personToSettle = lender
+                        } label: {
+                            Label("IOU.SettleUp", systemImage: "checkmark.circle")
+                                .frame(maxWidth: .infinity)
                         }
                     } header: {
                         HStack(alignment: .center, spacing: 16.0) {
