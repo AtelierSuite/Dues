@@ -29,12 +29,22 @@ struct ReceiptsView: View {
     @State var isCameraDeniedPresented: Bool = false
     @State var pendingScannedImageData: Data?
 
-    // Filter variables
+    // Filter & sort variables
     @AppStorage(wrappedValue: false, "HidePaidReceipts", store: defaults) var hidePaid: Bool
     @AppStorage(wrappedValue: "", "FilterPayerID", store: defaults) var filterPayerID: String
     @AppStorage(wrappedValue: true, "FilterShowIPaid", store: defaults) var filterShowIPaid: Bool
     @AppStorage(wrappedValue: true, "FilterShowOthersPaid", store: defaults) var filterShowOthersPaid: Bool
+    @AppStorage(wrappedValue: ReceiptSortOption.date.rawValue, "ReceiptsSortOption", store: defaults) var sortOptionRaw: String
+    @AppStorage(wrappedValue: false, "ReceiptsSortAscending", store: defaults) var sortAscending: Bool
     @State var filterPayer: Person?
+
+    var sortOption: ReceiptSortOption {
+        ReceiptSortOption(rawValue: sortOptionRaw) ?? .date
+    }
+
+    var displayedReceipts: [Receipt] {
+        sortOption.sort(receipts.filter { shouldShowReceipt($0) }, ascending: sortAscending)
+    }
 
     var body: some View {
         NavigationStack(path: $navigationManager.receiptsTabPath) {
@@ -46,22 +56,20 @@ struct ReceiptsView: View {
                 }
                 ScrollView(.horizontal) {
                     LazyHStack(alignment: .top, spacing: 20.0) {
-                        ForEach(receipts) { receipt in
-                            if shouldShowReceipt(receipt) {
+                        ForEach(displayedReceipts) { receipt in
+                            VStack(alignment: .center, spacing: 16.0) {
+                                ReceiptColumn(receipt: receipt)
                                 VStack(alignment: .center, spacing: 16.0) {
-                                    ReceiptColumn(receipt: receipt)
-                                    VStack(alignment: .center, spacing: 16.0) {
-                                        ActionButton(text: "Shared.Edit", icon: "Edit", isPrimary: false) {
-                                            isNewReceipt = false
-                                            receiptBeingEdited = receipt
-                                        }
-                                        ActionButton(text: "Shared.Delete", icon: "Delete", isPrimary: true) {
-                                            deleteWithUndo(receipt)
-                                        }
-                                        .tint(.red)
+                                    ActionButton(text: "Shared.Edit", icon: "Edit", isPrimary: false) {
+                                        isNewReceipt = false
+                                        receiptBeingEdited = receipt
                                     }
-                                    .frame(width: 288.0)
+                                    ActionButton(text: "Shared.Delete", icon: "Delete", isPrimary: true) {
+                                        deleteWithUndo(receipt)
+                                    }
+                                    .tint(.red)
                                 }
+                                .frame(width: 288.0)
                             }
                         }
                     }
@@ -112,12 +120,55 @@ struct ReceiptsView: View {
                             Text("Receipt.Payer")
                         }
                         Divider()
+                        Menu {
+                            ForEach(ReceiptSortOption.allCases, id: \.self) { option in
+                                Button {
+                                    withAnimation(.snappy.speed(2)) {
+                                        if sortOption == option {
+                                            sortAscending.toggle()
+                                        } else {
+                                            sortOptionRaw = option.rawValue
+                                            sortAscending = (option == .name)
+                                        }
+                                    }
+                                } label: {
+                                    if sortOption == option {
+                                        Label(LocalizedStringKey(option.localizationKey),
+                                              systemImage: sortAscending ? "arrow.up" : "arrow.down")
+                                    } else {
+                                        Text(LocalizedStringKey(option.localizationKey))
+                                    }
+                                }
+                            }
+                            Divider()
+                            Button {
+                                withAnimation(.snappy.speed(2)) { sortAscending = true }
+                            } label: {
+                                HStack {
+                                    Text("Receipts.Sort.Ascending")
+                                    if sortAscending { Image(systemName: "checkmark") }
+                                }
+                            }
+                            Button {
+                                withAnimation(.snappy.speed(2)) { sortAscending = false }
+                            } label: {
+                                HStack {
+                                    Text("Receipts.Sort.Descending")
+                                    if !sortAscending { Image(systemName: "checkmark") }
+                                }
+                            }
+                        } label: {
+                            Label("Receipts.Sort", systemImage: "arrow.up.arrow.down")
+                        }
+                        Divider()
                         Button(role: .destructive) {
                             withAnimation(.snappy.speed(2)) {
                                 hidePaid = false
                                 filterPayer = nil
                                 filterShowIPaid = true
                                 filterShowOthersPaid = true
+                                sortOptionRaw = ReceiptSortOption.date.rawValue
+                                sortAscending = false
                             }
                         } label: {
                             Text("Shared.Filter.Reset")

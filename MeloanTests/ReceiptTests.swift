@@ -386,4 +386,28 @@ struct ReceiptSetSettledTests {
         #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.alice), 31.5 + 21.0))
         #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob), 10.5))
     }
+
+    @Test func receiptSortOptionsSortByDateNameTotalAndUnpaid() throws {
+        let store = try InMemoryStore()
+        let r1 = Receipt(name: "Beta")
+        r1.transactionDate = Date(timeIntervalSince1970: 2000)
+        r1.addReceiptItems(from: [ReceiptItem(name: "A", price: 50.0, amount: 1)])
+        let r2 = Receipt(name: "Alpha")
+        r2.transactionDate = Date(timeIntervalSince1970: 3000)
+        let paidItem = ReceiptItem(name: "B", price: 100.0, amount: 1)
+        paidItem.paid = true
+        r2.addReceiptItems(from: [paidItem])
+        let r3 = Receipt(name: "Gamma")
+        r3.transactionDate = Date(timeIntervalSince1970: 1000)
+        r3.addReceiptItems(from: [ReceiptItem(name: "C", price: 20.0, amount: 1)])
+        for receipt in [r1, r2, r3] { store.context.insert(receipt) }
+        try store.context.save()
+
+        let list = [r1, r2, r3]
+        #expect(ReceiptSortOption.date.sort(list, ascending: false).map(\.name) == ["Alpha", "Beta", "Gamma"])
+        #expect(ReceiptSortOption.date.sort(list, ascending: true).map(\.name) == ["Gamma", "Beta", "Alpha"])
+        #expect(ReceiptSortOption.name.sort(list, ascending: true).map(\.name) == ["Alpha", "Beta", "Gamma"])
+        #expect(ReceiptSortOption.total.sort(list, ascending: false).map(\.name) == ["Alpha", "Beta", "Gamma"])
+        #expect(ReceiptSortOption.unpaid.sort(list, ascending: false).map(\.name) == ["Beta", "Gamma", "Alpha"])
+    }
 }
