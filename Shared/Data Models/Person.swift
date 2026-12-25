@@ -2,26 +2,7 @@ import Foundation
 import SwiftData
 import UIKit
 
-@Model
-final class Person {
-    var id: String = UUID().uuidString
-    var name: String = ""
-    @Attribute(.externalStorage) var photo: Data?
-    @Relationship(inverse: \Receipt.personWhoPaid) var receiptsPaid: [Receipt]? = []
-    @Relationship(inverse: \Receipt.peopleWhoParticipated) var receiptsParticipated: [Receipt]? = []
-    @Relationship(inverse: \ReceiptItem.person) var receiptItemsOwned: [ReceiptItem]? = []
-    @Relationship(inverse: \ReceiptItem.peopleWhoPaid) var receiptItemsPaid: [ReceiptItem]? = []
-    var dateAdded: Date = Date.now
-
-    init(name: String) {
-        self.name = name
-        self.photo = nil
-    }
-
-    init(name: String, photo: Data?) {
-        self.name = name
-        self.photo = Person.cropPhoto(photo: photo)
-    }
+extension Person {
 
     func setPhoto(photo: Data?) {
         self.photo = Person.cropPhoto(photo: photo)

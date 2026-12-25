@@ -1,20 +1,7 @@
 import Foundation
 import SwiftData
 
-@Model
-final class Receipt: Identifiable {
-    var id: String = UUID().uuidString
-    var name: String = ""
-    @Relationship(deleteRule: .cascade) var receiptItems: [ReceiptItem]? = []
-    @Relationship(deleteRule: .cascade) var discountItems: [DiscountItem]? = []
-    @Relationship(deleteRule: .cascade) var taxItems: [TaxItem]? = []
-    @Relationship(deleteRule: .nullify) var personWhoPaid: Person?
-    @Relationship(deleteRule: .nullify) var peopleWhoParticipated: [Person]? = []
-    var dateAdded: Date = Date.now
-
-    init(name: String) {
-        self.name = name
-    }
+extension Receipt {
 
     func items(sorted: Bool = true) -> [ReceiptItem] {
         if let receiptItems = receiptItems {

@@ -10,13 +10,13 @@ enum DemoData {
     static let teamDinnerID = "demo-team-dinner"
 
     static let inMemoryContainer: ModelContainer = {
-        let schema = Schema([
-            Receipt.self, Person.self, ReceiptItem.self, DiscountItem.self, TaxItem.self
-        ])
+        let schema = Schema(versionedSchema: CurrentSchema.self)
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true,
                                                cloudKitDatabase: .none)
         do {
-            return try ModelContainer(for: schema, configurations: [configuration])
+            return try ModelContainer(for: schema,
+                                      migrationPlan: DuesMigrationPlan.self,
+                                      configurations: [configuration])
         } catch {
             fatalError("Could not create the demo ModelContainer: \(error)")
         }
