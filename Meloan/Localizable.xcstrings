@@ -2780,6 +2780,57 @@
         }
       }
     },
+    "More.Data.Backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup & Export"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップと書き出し"
+          }
+        }
+      }
+    },
+    "More.Data.Backup.Description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export a full JSON backup to restore later, or export a CSV for spreadsheets."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復元可能なJSONバックアップ、または表計算ソフト向けのCSVを書き出せます。"
+          }
+        }
+      }
+    },
+    "More.Data.Backup.Error.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup Error"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップエラー"
+          }
+        }
+      }
+    },
     "More.Data.DeleteAll": {
       "extractionState": "manual",
       "localizations": {
@@ -2793,6 +2844,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべてのデータを消去"
+          }
+        }
+      }
+    },
+    "More.Data.Export.CSV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Spreadsheet (CSV)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スプレッドシートを書き出す (CSV)"
+          }
+        }
+      }
+    },
+    "More.Data.Export.JSON": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Backup (JSON)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを書き出す (JSON)"
+          }
+        }
+      }
+    },
+    "More.Data.Import.JSON": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Backup (JSON)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを読み込む (JSON)"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Merge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge with Existing"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のデータと統合"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Mode.Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Would you like to merge with existing data or replace all data?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のデータと統合しますか？それともすべて置き換えますか？"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Mode.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Backup"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを読み込む"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Replace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace All Data"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて置き換える"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Success": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported %1 receipts"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1件のレシートを読み込みました"
           }
         }
       }
