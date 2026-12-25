@@ -59,8 +59,9 @@ struct DataBackupTests {
         try dinner.store.context.save()
 
         let csvData = try DataBackupService.exportCSV(from: dinner.store.context)
+        #expect(csvData.starts(with: [0xEF, 0xBB, 0xBF]))
         let csv = try #require(String(data: csvData, encoding: .utf8))
-        #expect(csv.hasPrefix("\u{FEFF}Receipt,Date,Currency,Payer,Type,Item,Quantity,Price,AssignedTo,Paid,Notes"))
+        #expect(csv.hasPrefix("Receipt,Date,Currency,Payer,Type,Item,Quantity,Price,AssignedTo,Paid,Notes"))
         #expect(csv.contains("\"Notes, with \"\"quotes\"\"\""))
         #expect(csv.contains("Steak"))
         #expect(csv.contains("Coupon"))
