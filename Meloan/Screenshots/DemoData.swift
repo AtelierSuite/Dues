@@ -10,13 +10,13 @@ enum DemoData {
     static let teamDinnerID = "demo-team-dinner"
 
     static let inMemoryContainer: ModelContainer = {
-        let schema = Schema([
-            Receipt.self, Person.self, ReceiptItem.self, DiscountItem.self, TaxItem.self
-        ])
+        let schema = Schema(versionedSchema: CurrentSchema.self)
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true,
                                                cloudKitDatabase: .none)
         do {
-            return try ModelContainer(for: schema, configurations: [configuration])
+            return try ModelContainer(for: schema,
+                                      migrationPlan: DuesMigrationPlan.self,
+                                      configurations: [configuration])
         } catch {
             fatalError("Could not create the demo ModelContainer: \(error)")
         }
@@ -41,6 +41,7 @@ enum DemoData {
         try? modelContext.delete(model: ReceiptItem.self)
         try? modelContext.delete(model: DiscountItem.self)
         try? modelContext.delete(model: TaxItem.self)
+        try? modelContext.delete(model: SettlementRecord.self)
         try? modelContext.delete(model: Person.self)
 
         let mePerson = Person(name: NSLocalizedString("People.Me", comment: ""))
@@ -87,7 +88,6 @@ enum DemoData {
     }
 
     // Items are spaced a second apart so that they keep their order.
-    // swiftlint:disable:next function_parameter_count
     private static func makeReceipt(_ id: String, name: String, payer: Person, participants: [Person],
                                     items: [Item], taxes: [(name: String, price: Double)]) -> Receipt {
         let receipt = Receipt(name: name)

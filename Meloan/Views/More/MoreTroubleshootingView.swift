@@ -6,8 +6,6 @@ struct MoreTroubleshootingView: View {
 
     @Environment(\.modelContext) var modelContext
     @EnvironmentObject var navigationManager: NavigationManager
-    @Query var people: [Person]
-    @Query var receipts: [Receipt]
     @State var isDeleteConfirming: Bool = false
     @State var isSettingsResetConfirming: Bool = false
 
@@ -71,16 +69,7 @@ struct MoreTroubleshootingView: View {
     }
 
     func deleteAllData() {
-        for receipt in receipts {
-            modelContext.delete(receipt)
-        }
-        for person in people where person.id != "ME" {
-            modelContext.delete(person)
-        }
-        try? modelContext.save()
-        // Return to a clean first-run state.
-        defaults.set(false, forKey: "SampleDataCreated")
-        defaults.removeObject(forKey: "SearchHistory")
+        DataBackupService.deleteAllData(in: modelContext)
         DuesApp.reloadWidget()
     }
 

@@ -1,38 +1,42 @@
 import Foundation
 
-func format(_ price: Double) -> String {
-    let places = currencyDecimalPlaces()
+func resolvedCurrencyCode(for receiptCurrencyCode: String? = nil) -> String {
+    if let receiptCurrencyCode, !receiptCurrencyCode.isEmpty {
+        return receiptCurrencyCode
+    }
+    return defaults.string(forKey: "CurrencySymbol") ?? ""
+}
+
+func format(_ price: Double, currencyCode: String? = nil) -> String {
+    let places = currencyDecimalPlaces(for: currencyCode)
     let amount = decimal(from: price)
-    let currencyCode = defaults.string(forKey: "CurrencySymbol") ?? ""
-    if currencyCode == "" {
+    let effectiveCode = resolvedCurrencyCode(for: currencyCode)
+    if effectiveCode == "" {
         return amount.formatted(.number
             .precision(.fractionLength(places))
             .rounded(rule: .toNearestOrAwayFromZero))
     }
     let presentation: CurrencyFormatStyleConfiguration.Presentation =
         defaults.bool(forKey: "UseCurrencyGlyph") ? .narrow : .isoCode
-    return amount.formatted(.currency(code: currencyCode)
+    return amount.formatted(.currency(code: effectiveCode)
         .presentation(presentation)
         .precision(.fractionLength(places))
         .rounded(rule: .toNearestOrAwayFromZero))
 }
 
-/// Converts via the shortest round-trip representation, so 1.005 becomes exactly 1.005.
 func decimal(from value: Double) -> Decimal {
     return Decimal(string: "\(value)", locale: Locale(identifier: "en_US_POSIX")) ?? Decimal(value)
 }
 
-func priceFormatStyle() -> FloatingPointFormatStyle<Double> {
-    return .number.precision(.fractionLength(0...currencyDecimalPlaces()))
+func priceFormatStyle(currencyCode: String? = nil) -> FloatingPointFormatStyle<Double> {
+    return .number.precision(.fractionLength(0...currencyDecimalPlaces(for: currencyCode)))
 }
 
-/// Whether the currency has a symbol distinct from its ISO code (e.g. ¥ for JPY).
 func currencyHasSymbol(_ currencyCode: String) -> Bool {
     let narrow = Decimal.zero.formatted(.currency(code: currencyCode).presentation(.narrow))
     return !narrow.contains(currencyCode)
 }
 
-/// The DecimalPlaces setting: 0-3, or `automaticDecimalPlaces` to follow the currency.
 let automaticDecimalPlaces = -1
 
 func decimalPlacesSetting() -> Int {
@@ -40,19 +44,22 @@ func decimalPlacesSetting() -> Int {
         let places = defaults.integer(forKey: "DecimalPlaces")
         return places < 0 ? automaticDecimalPlaces : min(places, 3)
     }
-    // Fall back to the legacy show/hide decimals toggle
     if defaults.object(forKey: "ShowDecimals") != nil && !defaults.bool(forKey: "ShowDecimals") {
         return 0
     }
     return automaticDecimalPlaces
 }
 
-func currencyDecimalPlaces() -> Int {
+func currencyDecimalPlaces(for receiptCurrencyCode: String? = nil) -> Int {
+    let globalCode = defaults.string(forKey: "CurrencySymbol") ?? ""
+    if let receiptCurrencyCode, !receiptCurrencyCode.isEmpty, receiptCurrencyCode != globalCode {
+        return minorUnits(of: receiptCurrencyCode)
+    }
     let setting = decimalPlacesSetting()
     if setting != automaticDecimalPlaces {
         return setting
     }
-    let currencyCode = defaults.string(forKey: "CurrencySymbol") ?? ""
+    let currencyCode = resolvedCurrencyCode(for: receiptCurrencyCode)
     if currencyCode != "" {
         return minorUnits(of: currencyCode)
     }
@@ -64,7 +71,6 @@ func currencyDecimalPlaces() -> Int {
 
 private let minorUnitsCache = NSCache<NSString, NSNumber>()
 
-/// The number of decimal places the currency uses (e.g. 2 for USD, 0 for JPY).
 func minorUnits(of currencyCode: String) -> Int {
     if let cached = minorUnitsCache.object(forKey: currencyCode as NSString) {
         return cached.intValue
@@ -77,11 +83,21 @@ func minorUnits(of currencyCode: String) -> Int {
     return places
 }
 
-func hey(_ person: Person, youOweMe price: Double) -> String {
+func hey(_ person: Person, youOweMe price: Double, currencyCode: String? = nil) -> String {
     let localizedText = NSLocalizedString("IOU.ShareText", comment: "")
     return localizedText
         .replacingOccurrences(of: "%1", with: person.name)
-        .replacingOccurrences(of: "%2", with: format(price))
+        .replacingOccurrences(of: "%2", with: format(price, currencyCode: currencyCode))
+}
+
+func hey(_ person: Person, balances: [CurrencyAmount]) -> String {
+    let formatted = ListFormatter.localizedString(byJoining: balances.map {
+        format($0.amount, currencyCode: $0.currencyCode)
+    })
+    let localizedText = NSLocalizedString("IOU.ShareText", comment: "")
+    return localizedText
+        .replacingOccurrences(of: "%1", with: person.name)
+        .replacingOccurrences(of: "%2", with: formatted)
 }
 
 func countryName(for countryCode: String) -> String {
@@ -92,4 +108,11 @@ func countryName(for countryCode: String) -> String {
     } else {
         return current.localizedString(forRegionCode: countryCode) ?? countryCode
     }
+}
+
+struct CurrencyAmount: Equatable, Hashable, Identifiable {
+    let currencyCode: String
+    let amount: Double
+
+    var id: String { currencyCode }
 }

@@ -1,16 +1,28 @@
 import CloudKit
 import CloudKitSyncMonitor
-
 import SwiftData
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct MoreManageDataView: View {
 
     @Environment(\.modelContext) var modelContext
+    @EnvironmentObject var navigationManager: NavigationManager
+    @EnvironmentObject var containerManager: ModelContainerManager
+    @EnvironmentObject var toastManager: ToastManager
     @ObservedObject var syncMonitor = SyncMonitor.shared
     @AppStorage(wrappedValue: true, "EnableCloudSync", store: defaults) var enableCloudSync: Bool
     @AppStorage(wrappedValue: false, "SampleDataCreated", store: defaults) var sampleDataCreated: Bool
-    @State var isRestartAlertPresented: Bool = false
+
+    @State private var exportDocument = ExportFileDocument()
+    @State private var exportContentType: UTType = .json
+    @State private var exportFilename: String = ""
+    @State private var isExporterPresented: Bool = false
+    @State private var isImporterPresented: Bool = false
+    @State private var pendingImportData: Data?
+    @State private var isImportModeDialogPresented: Bool = false
+    @State private var isDeleteConfirming: Bool = false
+    @State private var errorMessage: String?
 
     var body: some View {
         List {
@@ -91,6 +103,30 @@ struct MoreManageDataView: View {
                 Text("More.Data.Sync.Description")
                     .font(.body)
             }
+
+            Section {
+                Button {
+                    prepareExport(asCSV: false)
+                } label: {
+                    Label("More.Data.Export.JSON", systemImage: "square.and.arrow.up")
+                }
+                Button {
+                    prepareExport(asCSV: true)
+                } label: {
+                    Label("More.Data.Export.CSV", systemImage: "tablecells")
+                }
+                Button {
+                    isImporterPresented = true
+                } label: {
+                    Label("More.Data.Import.JSON", systemImage: "square.and.arrow.down")
+                }
+            } header: {
+                Text("More.Data.Backup")
+            } footer: {
+                Text("More.Data.Backup.Description")
+                    .font(.subheadline)
+            }
+
             if !sampleDataCreated {
                 Section {
                     Button {
@@ -105,16 +141,125 @@ struct MoreManageDataView: View {
                         .font(.body)
                 }
             }
+
+            Section {
+                Button(role: .destructive) {
+                    isDeleteConfirming = true
+                } label: {
+                    Label("More.Data.DeleteAll", systemImage: "trash")
+                        .foregroundStyle(.red)
+                }
+            }
         }
         .onChange(of: enableCloudSync) { _, _ in
-            isRestartAlertPresented = true
+            try? modelContext.save()
+            navigationManager.popAll()
+            containerManager.reload()
+            navigationManager.push(.moreData, for: .more)
+            DuesApp.reloadWidget()
         }
-        .alert("More.Data.Sync.RestartRequired.Title", isPresented: $isRestartAlertPresented) {
-            Button("Shared.OK") { }
+        .fileExporter(
+            isPresented: $isExporterPresented,
+            document: exportDocument,
+            contentType: exportContentType,
+            defaultFilename: exportFilename
+        ) { result in
+            if case .failure(let error) = result {
+                errorMessage = error.localizedDescription
+            }
+        }
+        .fileImporter(
+            isPresented: $isImporterPresented,
+            allowedContentTypes: [.json]
+        ) { result in
+            switch result {
+            case .success(let url):
+                let accessing = url.startAccessingSecurityScopedResource()
+                defer { if accessing { url.stopAccessingSecurityScopedResource() } }
+                do {
+                    pendingImportData = try Data(contentsOf: url)
+                    isImportModeDialogPresented = true
+                } catch {
+                    errorMessage = error.localizedDescription
+                }
+            case .failure(let error):
+                errorMessage = error.localizedDescription
+            }
+        }
+        .confirmationDialog("More.Data.Import.Mode.Title",
+                            isPresented: $isImportModeDialogPresented,
+                            titleVisibility: .visible) {
+            Button("More.Data.Import.Merge") {
+                performImport(replaceExisting: false)
+            }
+            Button("More.Data.Import.Replace", role: .destructive) {
+                performImport(replaceExisting: true)
+            }
+            Button(role: .cancel) {
+                pendingImportData = nil
+            }
         } message: {
-            Text("More.Data.Sync.RestartRequired.Message")
+            Text("More.Data.Import.Mode.Message")
+        }
+        .alert("Alert.DeleteAll.Title", isPresented: $isDeleteConfirming) {
+            Button(role: .destructive) {
+                DataBackupService.deleteAllData(in: modelContext)
+                sampleDataCreated = false
+                DuesApp.reloadWidget()
+                navigationManager.popAll()
+                navigationManager.push(.moreData, for: .more)
+            } label: {
+                Text("Shared.Yes")
+            }
+            Button(role: .cancel) { }
+        } message: {
+            Text("Alert.DeleteAll.Text")
+        }
+        .alert("More.Data.Backup.Error.Title",
+               isPresented: Binding(get: { errorMessage != nil },
+                                    set: { if !$0 { errorMessage = nil } })) {
+            Button("Shared.OK", role: .cancel) { errorMessage = nil }
+        } message: {
+            Text(errorMessage ?? "")
         }
         .navigationTitle("ViewTitle.Data")
+    }
+
+    private func prepareExport(asCSV: Bool) {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        let dateStamp = formatter.string(from: .now)
+        do {
+            if asCSV {
+                let data = try DataBackupService.exportCSV(from: modelContext)
+                exportDocument = ExportFileDocument(data: data)
+                exportContentType = .commaSeparatedText
+                exportFilename = "Dues-Export-\(dateStamp)"
+            } else {
+                let data = try DataBackupService.exportJSON(from: modelContext)
+                exportDocument = ExportFileDocument(data: data)
+                exportContentType = .json
+                exportFilename = "Dues-Backup-\(dateStamp)"
+            }
+            isExporterPresented = true
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    private func performImport(replaceExisting: Bool) {
+        guard let data = pendingImportData else { return }
+        pendingImportData = nil
+        do {
+            let summary = try DataBackupService.importJSON(data, into: modelContext,
+                                                           replaceExisting: replaceExisting)
+            DuesApp.reloadWidget()
+            let msg = NSLocalizedString("More.Data.Import.Success", comment: "")
+                .replacingOccurrences(of: "%1", with: String(summary.receiptsCount))
+            toastManager.show(message: msg)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 
     func createSampleData() {

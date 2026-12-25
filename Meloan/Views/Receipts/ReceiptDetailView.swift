@@ -1,8 +1,6 @@
-// swiftlint:disable file_length
 import ConfettiSwiftUI
 import SwiftUI
 
-// swiftlint:disable type_body_length
 struct ReceiptDetailView: View {
 
     @Environment(\.modelContext) var modelContext
@@ -12,6 +10,8 @@ struct ReceiptDetailView: View {
     @State var receipt: Receipt
     @State var confettiCounter: Int = 0
     @State var isSharing: Bool = false
+    @State var isReceiptImagePresented: Bool = false
+    @State var itemForSplitEditor: ReceiptItem?
 
     var body: some View {
         List {
@@ -29,6 +29,33 @@ struct ReceiptDetailView: View {
             PDFExporterView(receipt: receipt)
                 .presentationDragIndicator(.visible)
         })
+        .sheet(isPresented: $isReceiptImagePresented) {
+            if let imageData = receipt.receiptImageData, let uiImage = UIImage(data: imageData) {
+                ReceiptImageViewer(image: uiImage, title: receipt.name)
+            }
+        }
+        .sheet(item: $itemForSplitEditor) { item in
+            NavigationStack {
+                ReceiptItemSplitEditor(
+                    itemName: item.name,
+                    itemPrice: item.price,
+                    participants: receipt.participants(),
+                    currencyCode: receipt.currencyCode,
+                    initialSharedWith: item.sharedWith ?? [],
+                    initialSplitMode: item.effectiveSplitMode,
+                    initialSplitValues: item.splitValues
+                ) { chosen, mode, values in
+                    if chosen.count == 1 && mode == .equal {
+                        receipt.reassign(item, to: chosen[0], markSelfPaid: markSelfPaid)
+                    } else {
+                        receipt.updateCustomSplit(for: item, sharedWith: chosen, splitMode: mode,
+                                                  splitValues: values, markSelfPaid: markSelfPaid)
+                    }
+                    try? modelContext.save()
+                    afterSettlementChange()
+                }
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -54,17 +81,15 @@ struct ReceiptDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    // swiftlint:disable function_body_length
     @ViewBuilder
     func receiptDetails() -> some View {
         let items = receipt.items()
         let discountItems = receipt.discountItems()
         let taxItems = receipt.taxItems()
         let participants = receipt.participants()
-        let participantIDs = Set(participants.map { $0.id })
         let totals = receipt.totals()
-        if let personWhoPaid = receipt.personWhoPaid {
-            Section {
+        Section {
+            if let personWhoPaid = receipt.personWhoPaid {
                 NavigationLink(value: ViewPath.personDetail(person: personWhoPaid)) {
                     HStack(alignment: .center, spacing: 16.0) {
                         Label("Receipt.Payer", systemImage: "creditcard")
@@ -73,6 +98,47 @@ struct ReceiptDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+            }
+            HStack(alignment: .center, spacing: 16.0) {
+                Label("Receipt.Date", systemImage: "calendar")
+                Spacer()
+                Text(receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted))
+                    .foregroundStyle(.secondary)
+            }
+            if let code = receipt.currencyCode, !code.isEmpty {
+                HStack(alignment: .center, spacing: 16.0) {
+                    Label("Receipt.Currency", systemImage: "banknote")
+                    Spacer()
+                    Text(NSLocalizedString("Currency.\(code)", comment: ""))
+                        .foregroundStyle(.secondary)
+                }
+            }
+            if !receipt.notes.isEmpty {
+                VStack(alignment: .leading, spacing: 6.0) {
+                    Label("Receipt.Notes", systemImage: "note.text")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text(receipt.notes)
+                        .font(.body)
+                }
+            }
+        }
+        if let imageData = receipt.receiptImageData, let uiImage = UIImage(data: imageData) {
+            Section {
+                Button {
+                    isReceiptImagePresented = true
+                } label: {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 180.0)
+                        .clipShape(RoundedRectangle(cornerRadius: 10.0))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Receipt.Photo.View"))
+            } header: {
+                Text("Receipt.Photo")
             }
         }
         Section {
@@ -83,12 +149,13 @@ struct ReceiptDetailView: View {
                         if let owed = receipt.personWhoPaid.map({ receipt.roundedSumOwed(to: $0, for: person) }),
                            owed > 0 {
                             Spacer()
-                            Text(format(owed)).font(.subheadline).monospaced().foregroundStyle(.secondary)
+                            Text(format(owed, currencyCode: receipt.currencyCode))
+                                .font(.subheadline).monospaced().foregroundStyle(.secondary)
                         }
                     }
                 }
             }
-            RoundingRow(difference: receipt.roundingDifference())
+            RoundingRow(difference: receipt.roundingDifference(), currencyCode: receipt.currencyCode)
         } header: {
             Text("Receipt.Participants")
         }
@@ -103,6 +170,14 @@ struct ReceiptDetailView: View {
                                 Image("Profile.Shared.Circle")
                                 Text("Shared.Shared")
                             }
+                            if participants.count >= 2 {
+                                Button {
+                                    itemForSplitEditor = item
+                                } label: {
+                                    Label("Receipt.Split.Customize", systemImage: "slider.horizontal.3")
+                                }
+                            }
+                            Divider()
                             ForEach(participants) { person in
                                 Button {
                                     reassign(item, to: person)
@@ -113,8 +188,7 @@ struct ReceiptDetailView: View {
                         } label: {
                             PersonAvatar(person: item.person, size: 32.0)
                         }
-                        settlementControl(for: item, participants: participants,
-                                          participantIDs: participantIDs)
+                        settlementControl(for: item, participants: participants)
                     }
                 }
             } header: {
@@ -125,7 +199,7 @@ struct ReceiptDetailView: View {
                     Text("Receipt.Total")
                         .font(.body)
                     Spacer()
-                    Text(format(totals.items))
+                    Text(format(totals.items, currencyCode: receipt.currencyCode))
                         .font(.subheadline)
                         .monospaced()
                 }
@@ -136,7 +210,7 @@ struct ReceiptDetailView: View {
         if !discountItems.isEmpty {
             Section {
                 ForEach(discountItems) { item in
-                    ReceiptItemRow(name: item.name, price: item.price)
+                    ReceiptItemRow(name: item.name, price: item.price, currencyCode: receipt.currencyCode)
                 }
             } header: {
                 Text("Receipt.Discounts")
@@ -145,7 +219,7 @@ struct ReceiptDetailView: View {
         if !taxItems.isEmpty {
             Section {
                 ForEach(taxItems) { item in
-                    ReceiptItemRow(name: item.name, price: item.price)
+                    ReceiptItemRow(name: item.name, price: item.price, currencyCode: receipt.currencyCode)
                 }
             } header: {
                 Text("Receipt.Taxes")
@@ -165,20 +239,21 @@ struct ReceiptDetailView: View {
     }
 
     @ViewBuilder
-    func settlementControl(for item: ReceiptItem, participants: [Person],
-                           participantIDs: Set<String>) -> some View {
+    func settlementControl(for item: ReceiptItem, participants: [Person]) -> some View {
+        let sharers = item.sharers(from: participants)
+        let sharerIDs = Set(sharers.map { $0.id })
         if item.person != nil {
             Button {
                 receipt.toggleSettled(item)
                 afterSettlementChange()
             } label: {
-                settlementRowLabel(for: item, participantIDs: participantIDs)
+                settlementRowLabel(for: item, sharerIDs: sharerIDs)
             }
             .accessibilityHint(Text("Receipt.Item.Settle.Hint"))
         } else {
             Menu {
                 Section {
-                    ForEach(participants) { person in
+                    ForEach(sharers) { person in
                         Button {
                             receipt.toggleSettled(item, for: person)
                             afterSettlementChange()
@@ -206,27 +281,36 @@ struct ReceiptDetailView: View {
                     }
                 }
             } label: {
-                settlementRowLabel(for: item, participantIDs: participantIDs)
+                settlementRowLabel(for: item, sharerIDs: sharerIDs)
             }
         }
     }
 
     @ViewBuilder
-    func settlementRowLabel(for item: ReceiptItem, participantIDs: Set<String>) -> some View {
-        HStack(alignment: .center, spacing: 8.0) {
-            ReceiptItemRow(name: item.name, price: item.price)
-                .strikethrough(item.paid)
-                .multilineTextAlignment(.leading)
-            if item.person == nil {
-                let paidCount = sharedPaidCount(for: item, participantIDs: participantIDs)
-                let total = participantIDs.count
-                if paidCount > 0 && !item.paid {
-                    Text(verbatim: "\(paidCount)/\(total)")
-                        .font(.caption2)
-                        .monospaced()
-                        .foregroundStyle(.secondary)
-                        .accessibilityLabel(Text(settledCountAccessibility(paid: paidCount, total: total)))
+    func settlementRowLabel(for item: ReceiptItem, sharerIDs: Set<String>) -> some View {
+        VStack(alignment: .leading, spacing: 2.0) {
+            HStack(alignment: .center, spacing: 8.0) {
+                ReceiptItemRow(name: item.name, price: item.price,
+                               quantity: item.effectiveQuantity, currencyCode: receipt.currencyCode)
+                    .strikethrough(item.paid)
+                    .multilineTextAlignment(.leading)
+                if item.person == nil {
+                    let paidCount = sharedPaidCount(for: item, participantIDs: sharerIDs)
+                    let total = sharerIDs.count
+                    if paidCount > 0 && !item.paid {
+                        Text(verbatim: "\(paidCount)/\(total)")
+                            .font(.caption2)
+                            .monospaced()
+                            .foregroundStyle(.secondary)
+                            .accessibilityLabel(Text(settledCountAccessibility(paid: paidCount, total: total)))
+                    }
                 }
+            }
+            if item.hasCustomSplit {
+                Text(item.sharerSummary(in: receipt))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
         }
     }
@@ -255,12 +339,8 @@ struct ReceiptDetailView: View {
         }
     }
 
-    // swiftlint:enable function_body_length
-
     @MainActor
     func createImageToShare() -> Data? {
         ReceiptExportView.renderPNG(of: receipt)
     }
 }
-// swiftlint:enable type_body_length
-// swiftlint:enable file_length

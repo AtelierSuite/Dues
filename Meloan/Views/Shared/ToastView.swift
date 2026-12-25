@@ -23,15 +23,17 @@ struct ToastCapsule: View {
                 .foregroundStyle(.primary)
                 .lineLimit(1)
                 .truncationMode(.middle)
-            Button(action: onAction) {
-                HStack(spacing: 4.0) {
-                    Image(systemName: "arrow.uturn.backward")
-                    Text(toast.actionTitle)
+            if let actionTitle = toast.actionTitle {
+                Button(action: onAction) {
+                    HStack(spacing: 4.0) {
+                        Image(systemName: "arrow.uturn.backward")
+                        Text(actionTitle)
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.tint)
                 }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.tint)
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
         }
         .padding(.horizontal, 20.0)
         .padding(.vertical, 13.0)

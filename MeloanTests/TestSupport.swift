@@ -10,12 +10,12 @@ struct InMemoryStore {
     init() throws {
         // Money math rounds to the currency's minor units, so pin them for predictable results.
         defaults.set(2, forKey: "DecimalPlaces")
-        let schema = Schema([
-            Receipt.self, Person.self, ReceiptItem.self, DiscountItem.self, TaxItem.self
-        ])
+        let schema = Schema(versionedSchema: CurrentSchema.self)
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true,
                                                cloudKitDatabase: .none)
-        container = try ModelContainer(for: schema, configurations: [configuration])
+        container = try ModelContainer(for: schema,
+                                       migrationPlan: DuesMigrationPlan.self,
+                                       configurations: [configuration])
         context = ModelContext(container)
     }
 }

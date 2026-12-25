@@ -7,7 +7,6 @@ import TipKit
 import UIKit
 import VisionKit
 
-// swiftlint:disable type_body_length file_length
 struct ReceiptsView: View {
 
     @Environment(\.modelContext) var modelContext
@@ -28,13 +27,24 @@ struct ReceiptsView: View {
     @State var isScanFailedPresented: Bool = false
     @State var isNoItemsFoundPresented: Bool = false
     @State var isCameraDeniedPresented: Bool = false
+    @State var pendingScannedImageData: Data?
 
-    // Filter variables
+    // Filter & sort variables
     @AppStorage(wrappedValue: false, "HidePaidReceipts", store: defaults) var hidePaid: Bool
     @AppStorage(wrappedValue: "", "FilterPayerID", store: defaults) var filterPayerID: String
     @AppStorage(wrappedValue: true, "FilterShowIPaid", store: defaults) var filterShowIPaid: Bool
     @AppStorage(wrappedValue: true, "FilterShowOthersPaid", store: defaults) var filterShowOthersPaid: Bool
+    @AppStorage(wrappedValue: ReceiptSortOption.date.rawValue, "ReceiptsSortOption", store: defaults) var sortOptionRaw: String
+    @AppStorage(wrappedValue: false, "ReceiptsSortAscending", store: defaults) var sortAscending: Bool
     @State var filterPayer: Person?
+
+    var sortOption: ReceiptSortOption {
+        ReceiptSortOption(rawValue: sortOptionRaw) ?? .date
+    }
+
+    var displayedReceipts: [Receipt] {
+        sortOption.sort(receipts.filter { shouldShowReceipt($0) }, ascending: sortAscending)
+    }
 
     var body: some View {
         NavigationStack(path: $navigationManager.receiptsTabPath) {
@@ -46,22 +56,20 @@ struct ReceiptsView: View {
                 }
                 ScrollView(.horizontal) {
                     LazyHStack(alignment: .top, spacing: 20.0) {
-                        ForEach(receipts) { receipt in
-                            if shouldShowReceipt(receipt) {
+                        ForEach(displayedReceipts) { receipt in
+                            VStack(alignment: .center, spacing: 16.0) {
+                                ReceiptColumn(receipt: receipt)
                                 VStack(alignment: .center, spacing: 16.0) {
-                                    ReceiptColumn(receipt: receipt)
-                                    VStack(alignment: .center, spacing: 16.0) {
-                                        ActionButton(text: "Shared.Edit", icon: "Edit", isPrimary: false) {
-                                            isNewReceipt = false
-                                            receiptBeingEdited = receipt
-                                        }
-                                        ActionButton(text: "Shared.Delete", icon: "Delete", isPrimary: true) {
-                                            deleteWithUndo(receipt)
-                                        }
-                                        .tint(.red)
+                                    ActionButton(text: "Shared.Edit", icon: "Edit", isPrimary: false) {
+                                        isNewReceipt = false
+                                        receiptBeingEdited = receipt
                                     }
-                                    .frame(width: 288.0)
+                                    ActionButton(text: "Shared.Delete", icon: "Delete", isPrimary: true) {
+                                        deleteWithUndo(receipt)
+                                    }
+                                    .tint(.red)
                                 }
+                                .frame(width: 288.0)
                             }
                         }
                     }
@@ -112,12 +120,55 @@ struct ReceiptsView: View {
                             Text("Receipt.Payer")
                         }
                         Divider()
+                        Menu {
+                            ForEach(ReceiptSortOption.allCases, id: \.self) { option in
+                                Button {
+                                    withAnimation(.snappy.speed(2)) {
+                                        if sortOption == option {
+                                            sortAscending.toggle()
+                                        } else {
+                                            sortOptionRaw = option.rawValue
+                                            sortAscending = (option == .name)
+                                        }
+                                    }
+                                } label: {
+                                    if sortOption == option {
+                                        Label(LocalizedStringKey(option.localizationKey),
+                                              systemImage: sortAscending ? "arrow.up" : "arrow.down")
+                                    } else {
+                                        Text(LocalizedStringKey(option.localizationKey))
+                                    }
+                                }
+                            }
+                            Divider()
+                            Button {
+                                withAnimation(.snappy.speed(2)) { sortAscending = true }
+                            } label: {
+                                HStack {
+                                    Text("Receipts.Sort.Ascending")
+                                    if sortAscending { Image(systemName: "checkmark") }
+                                }
+                            }
+                            Button {
+                                withAnimation(.snappy.speed(2)) { sortAscending = false }
+                            } label: {
+                                HStack {
+                                    Text("Receipts.Sort.Descending")
+                                    if !sortAscending { Image(systemName: "checkmark") }
+                                }
+                            }
+                        } label: {
+                            Label("Receipts.Sort", systemImage: "arrow.up.arrow.down")
+                        }
+                        Divider()
                         Button(role: .destructive) {
                             withAnimation(.snappy.speed(2)) {
                                 hidePaid = false
                                 filterPayer = nil
                                 filterShowIPaid = true
                                 filterShowOthersPaid = true
+                                sortOptionRaw = ReceiptSortOption.date.rawValue
+                                sortAscending = false
                             }
                         } label: {
                             Text("Shared.Filter.Reset")
@@ -179,9 +230,13 @@ struct ReceiptsView: View {
             }
             .alert("Scan.NoText.Title", isPresented: $isNoItemsFoundPresented) {
                 Button("Receipt.Create.Manual") {
-                    createBlankReceipt(named: NSLocalizedString("Receipt.Scan.DefaultName", comment: ""))
+                    createBlankReceipt(named: NSLocalizedString("Receipt.Scan.DefaultName", comment: ""),
+                                       imageData: pendingScannedImageData)
+                    pendingScannedImageData = nil
                 }
-                Button("Shared.Cancel", role: .cancel) { }
+                Button("Shared.Cancel", role: .cancel) {
+                    pendingScannedImageData = nil
+                }
             } message: {
                 Text("Scan.NoText.Message")
             }
@@ -276,10 +331,11 @@ struct ReceiptsView: View {
         .accessibilityElement(children: .combine)
     }
 
-    func createBlankReceipt(named name: String = "") {
+    func createBlankReceipt(named name: String = "", imageData: Data? = nil) {
         let receiptName = name.isEmpty ?
             NSLocalizedString("Receipt.Create.Name.Default", comment: "") : name
         let receipt = Receipt(name: receiptName)
+        receipt.receiptImageData = imageData
         modelContext.insert(receipt)
         isNewReceipt = true
         receiptBeingEdited = receipt
@@ -323,21 +379,25 @@ struct ReceiptsView: View {
         Task {
             let rows = await ReceiptOCRService.recognizeRows(in: images)
             let parsed = ReceiptTextParser.parse(lines: rows)
+            let imageData = Receipt.compressScannedImages(images)
             await MainActor.run {
                 isProcessingScan = false
                 if parsed.isEmpty {
+                    pendingScannedImageData = imageData
                     isNoItemsFoundPresented = true
                 } else {
-                    openEditor(forScanned: parsed)
+                    openEditor(forScanned: parsed, imageData: imageData)
                 }
             }
         }
     }
 
-    func openEditor(forScanned parsed: ParsedReceipt) {
+    func openEditor(forScanned parsed: ParsedReceipt, imageData: Data? = nil) {
         let name = (parsed.merchantName?.isEmpty == false) ? parsed.merchantName! :
             NSLocalizedString("Receipt.Scan.DefaultName", comment: "")
         let receipt = Receipt(name: name)
+        receipt.transactionDate = parsed.transactionDate
+        receipt.receiptImageData = imageData
         let items = parsed.items.map { item in
             ReceiptItem(name: item.name, price: item.price, amount: max(item.quantity, 1))
         }
@@ -355,4 +415,3 @@ struct ReceiptsView: View {
         }
     }
 }
-// swiftlint:enable type_body_length

@@ -26,13 +26,21 @@ struct ReceiptExportView: View {
         let totals = receipt.totals()
         VStack(alignment: .leading, spacing: 16.0) {
             HStack(alignment: .center, spacing: 16.0) {
-                Text(receipt.name)
-                    .font(.system(size: 36.0))
-                    .bold()
+                VStack(alignment: .leading, spacing: 4.0) {
+                    Text(receipt.name)
+                        .font(.system(size: 36.0))
+                        .bold()
+                    Text(receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted))
+                        .foregroundStyle(.secondary)
+                }
                 Spacer()
                 Image("PDF.Watermark")
                     .resizable()
                     .frame(width: 40.0, height: 40.0)
+            }
+            if !receipt.notes.isEmpty {
+                Text(receipt.notes)
+                    .foregroundStyle(.secondary)
             }
             if !items.isEmpty {
                 Divider()
@@ -41,7 +49,9 @@ struct ReceiptExportView: View {
                     .bold()
                 ForEach(items) { item in
                     VStack(alignment: .leading, spacing: 8.0) {
-                        ReceiptItemRow(name: item.name, price: item.price, priceFont: .system(size: 16.0))
+                        ReceiptItemRow(name: item.name, price: item.price,
+                                       quantity: item.effectiveQuantity, priceFont: .system(size: 16.0),
+                                       currencyCode: receipt.currencyCode)
                             .strikethrough(item.paid)
                         HStack(alignment: .center, spacing: 8.0) {
                             if let person = item.person {
@@ -52,7 +62,7 @@ struct ReceiptExportView: View {
                                 Image("Profile.Shared.Circle")
                                     .resizable()
                                     .frame(width: 16.0, height: 16.0)
-                                Text(NSLocalizedString("Shared.Shared", comment: ""))
+                                Text(item.sharerSummary(in: receipt))
                                     .foregroundStyle(.gray)
                             }
                         }
@@ -65,7 +75,8 @@ struct ReceiptExportView: View {
                     .font(.system(size: 28.0))
                     .bold()
                 ForEach(discountItems) { item in
-                    ReceiptItemRow(name: item.name, price: item.price, priceFont: .system(size: 16.0))
+                    ReceiptItemRow(name: item.name, price: item.price, priceFont: .system(size: 16.0),
+                                   currencyCode: receipt.currencyCode)
                 }
             }
             if !taxItems.isEmpty {
@@ -74,20 +85,21 @@ struct ReceiptExportView: View {
                     .font(.system(size: 28.0))
                     .bold()
                 ForEach(taxItems) { item in
-                    ReceiptItemRow(name: item.name, price: item.price, priceFont: .system(size: 16.0))
+                    ReceiptItemRow(name: item.name, price: item.price, priceFont: .system(size: 16.0),
+                                   currencyCode: receipt.currencyCode)
                 }
             }
             Divider()
             HStack(alignment: .center, spacing: 4.0) {
                 Text(NSLocalizedString("Receipt.Total.BeforeTax", comment: ""))
                 Spacer()
-                Text(format(totals.items))
+                Text(format(totals.items, currencyCode: receipt.currencyCode))
                     .monospaced()
             }
             HStack(alignment: .center, spacing: 4.0) {
                 Text(NSLocalizedString("Receipt.Total.AfterTax", comment: ""))
                 Spacer()
-                Text(format(totals.total))
+                Text(format(totals.total, currencyCode: receipt.currencyCode))
                     .monospaced()
             }
             .bold()

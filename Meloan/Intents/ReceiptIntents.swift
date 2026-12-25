@@ -100,7 +100,7 @@ struct AddReceiptItemIntent: AppIntent {
         item.setPurchaser(to: person)
         receipt.addReceiptItems(from: [item])
 
-        let participantIDs = Set(receipt.participants().map { $0.id })
+        let currentParticipants = receipt.participants()
         if IntentStore.marksSelfPaid, let payer = receipt.personWhoPaid {
             if let person {
                 item.paid = person.id == payer.id
@@ -110,7 +110,8 @@ struct AddReceiptItemIntent: AppIntent {
         }
         // A new participant changes who still owes on every shared item.
         for sharedItem in receipt.receiptItems ?? [] where sharedItem.person == nil {
-            sharedItem.refreshSharedPaidState(participantIDs: participantIDs)
+            let sharerIDs = Set(sharedItem.sharers(from: currentParticipants).map { $0.id })
+            sharedItem.refreshSharedPaidState(participantIDs: sharerIDs)
         }
         // Match what saving in the receipt editor does.
         receipt.applyAutoCharges(in: IntentStore.context)

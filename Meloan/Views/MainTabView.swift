@@ -17,6 +17,8 @@ struct MainTabView: View {
     @AppStorage(wrappedValue: 0, "LaunchCount", store: .standard) var launchCount: Int
     @Query var people: [Person]
 
+    private static var hasRecordedLaunch = false
+
     var body: some View {
         TabView(selection: $tabManager.selectedTab) {
             Tab("TabTitle.Receipts", systemImage: "receipt", value: TabType.receipts) {
@@ -53,10 +55,13 @@ struct MainTabView: View {
                 .displayFrequency(.immediate),
                 .datastoreLocation(.applicationDefault)
             ])
-            launchCount += 1
-            if launchCount > 2 && !hasReviewBeenPrompted {
-                requestReview()
-                hasReviewBeenPrompted = true
+            if !Self.hasRecordedLaunch {
+                Self.hasRecordedLaunch = true
+                launchCount += 1
+                if launchCount > 2 && !hasReviewBeenPrompted {
+                    requestReview()
+                    hasReviewBeenPrompted = true
+                }
             }
         }
         .onReceive(tabManager.$selectedTab, perform: { newValue in
@@ -73,14 +78,11 @@ struct MainTabView: View {
         .onReceive(NotificationCenter.default.publisher(
             for: NSPersistentCloudKitContainer.eventChangedNotification
         )) { notification in
-            // swiftlint:disable line_length
             guard let event = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey] as? NSPersistentCloudKitContainer.Event else {
                 return
             }
-            // swiftlint:enable line_length
             if event.endDate != nil && event.type == .import {
-                // @Query views refetch on CloudKit import, but discounts synced from older
-                // versions arrive without an ID.
+                Person.deduplicateMe(in: modelContext)
                 DiscountItem.repairDuplicateIDs(in: modelContext)
             }
         }
@@ -96,15 +98,14 @@ struct MainTabView: View {
     }
 
     func createMePerson() {
-        if !people.contains(where: { $0.id == "ME" }) {
+        if let mePerson = Person.deduplicateMe(in: modelContext) {
+            mePerson.name = NSLocalizedString("People.Me", comment: "")
+        } else {
             let mePerson = Person(name: NSLocalizedString("People.Me", comment: ""))
             mePerson.id = "ME"
             mePerson.photo = UIImage(named: "Profile.Me.Circle")!.pngData()
             modelContext.insert(mePerson)
-        } else {
-            if let mePerson = people.first(where: { $0.id == "ME" }) {
-                mePerson.name = NSLocalizedString("People.Me", comment: "")
-            }
+            try? modelContext.save()
         }
     }
 

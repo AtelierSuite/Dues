@@ -5,7 +5,6 @@ struct ReceiptPDFRenderer {
 
     var receipt: Receipt
 
-    // swiftlint:disable function_body_length
     func render() -> Data {
         let format = UIGraphicsPDFRendererFormat()
         format.documentInfo = [kCGPDFContextTitle: receipt.name + " " + Date.now.formatted(date: .abbreviated,
@@ -24,13 +23,23 @@ struct ReceiptPDFRenderer {
             // Draw logo
             drawImage(UIImage(named: "PDF.Watermark")!, x: 597.6 - 10.0 - titleSize.height, y: 10.0,
                       width: titleSize.height, height: titleSize.height)
-            minY += titleSize.height + 10.0
+            minY += titleSize.height + 6.0
+            let dateSize = drawLeadingSecondaryText(
+                receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted),
+                x: margin, y: minY
+            )
+            minY += dateSize.height + 10.0
             // Draw payer info
             if let personWhoPaid = receipt.personWhoPaid {
                 let payerLabel = NSLocalizedString("Receipt.Payer", comment: "") + ": "
                 let payerText = payerLabel + personWhoPaid.name
                 let payerSize = drawLeadingText(payerText, x: margin, y: minY, maxWidth: 567.6)
                 minY += payerSize.height + 10.0
+            }
+            if !receipt.notes.isEmpty {
+                let notesLabel = NSLocalizedString("Receipt.Notes", comment: "") + ": "
+                let notesSize = drawLeadingSecondaryText(notesLabel + receipt.notes, x: margin, y: minY)
+                minY += notesSize.height + 10.0
             }
             drawDivider(x: margin, y: minY)
             minY += 1.0 + 20.0
@@ -111,7 +120,6 @@ struct ReceiptPDFRenderer {
         }
         return pdfData
     }
-    // swiftlint:enable function_body_length
 
     func startNewPageIfNextItemWillOverflowPage(_ context: UIGraphicsPDFRendererContext,
                                                 estimatedHeight: Double, minY: inout Double) {
@@ -123,7 +131,8 @@ struct ReceiptPDFRenderer {
     func drawReceiptItem(_ context: UIGraphicsPDFRendererContext, item: ReceiptItem,
                          minX: inout Double, minY: inout Double) {
         let priceSize = drawPriceText(item.price, x: minX, y: minY)
-        let itemNameSize = drawLeadingText(item.name, x: minX, y: minY, maxWidth: 567.6 - priceSize.width)
+        let itemNameSize = drawLeadingText(item.displayNameWithQuantity, x: minX, y: minY,
+                                           maxWidth: 567.6 - priceSize.width)
         if item.paid {
             drawHorizontalLine(x: minX, y: minY + itemNameSize.height / 2, length: itemNameSize.width)
             drawHorizontalLine(x: 587.6 - priceSize.width, y: minY + priceSize.height / 2,
@@ -140,7 +149,7 @@ struct ReceiptPDFRenderer {
             }
             minY += personNameSize.height + 10.0
         } else {
-            let sharedNameSize = drawLeadingSecondaryText(NSLocalizedString("Shared.Shared", comment: ""),
+            let sharedNameSize = drawLeadingSecondaryText(item.sharerSummary(in: receipt),
                                                           x: minX + 26.0, y: minY)
             drawImage(UIImage(named: "Profile.Shared.Circle")!,
                       x: minX, y: minY + (sharedNameSize.height / 2) - 8.0)
@@ -162,7 +171,6 @@ struct ReceiptPDFRenderer {
         minY += max(itemNameSize.height, priceSize.height) + 10.0
     }
 
-    // swiftlint:disable identifier_name
     func drawTitle(_ text: String,
                    x: Double, y: Double) -> CGSize {
         let largeFontAttributes = [NSAttributedString.Key.font: UIFont.boldSystemFont(ofSize: 36.0)]
@@ -206,7 +214,7 @@ struct ReceiptPDFRenderer {
 
     func drawPriceText(_ price: Double, font: UIFont = .monospacedSystemFont(ofSize: 16.0, weight: .regular),
                        x: Double, y: Double) -> CGSize {
-        let formattedText = format(price)
+        let formattedText = format(price, currencyCode: receipt.currencyCode)
         return drawTrailingText(formattedText, font: font, x: x, y: y)
     }
 
@@ -243,5 +251,4 @@ struct ReceiptPDFRenderer {
     func drawImage(_ image: UIImage, x: Double, y: Double, width: Double = 16.0, height: Double = 16.0) {
         image.draw(in: CGRect(x: x, y: y, width: width, height: height))
     }
-    // swiftlint:enable identifier_name
 }

@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import Testing
+import UIKit
 @testable import Meloan
 
 struct ReceiptSnapshotTests {
@@ -90,5 +91,28 @@ struct ReceiptSnapshotTests {
         #expect(steak.person == nil)
         let wine = try #require(restored.items(sorted: false).first { $0.name == "Wine" })
         #expect(Set((wine.peopleWhoPaid ?? []).map { $0.id }) == Set([dinner.bob.id]))
+    }
+
+    @Test func compressScannedImagesDownscalesAndPreservesInSnapshot() throws {
+        let dinner = try DinnerFixture()
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 2400, height: 3200))
+        let largeImage = renderer.image { ctx in
+            UIColor.systemBlue.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 2400, height: 3200))
+        }
+        let compressed = try #require(Receipt.compressScannedImages([largeImage]))
+        let decoded = try #require(UIImage(data: compressed))
+        #expect(decoded.size.width <= 1200)
+        #expect(decoded.size.height <= 1600)
+
+        let customDate = Date(timeIntervalSince1970: 1_750_000_000)
+        dinner.receipt.transactionDate = customDate
+        dinner.receipt.notes = "Split evenly"
+        dinner.receipt.receiptImageData = compressed
+
+        let restored = try deleteAndRestore(dinner, people: [dinner.mePerson, dinner.alice, dinner.bob])
+        #expect(restored.transactionDate == customDate)
+        #expect(restored.notes == "Split evenly")
+        #expect(restored.receiptImageData == compressed)
     }
 }

@@ -26,32 +26,42 @@ struct ReceiptColumn: View {
         let discountItems = receipt.discountItems()
         let taxItems = receipt.taxItems()
         VStack(alignment: .center, spacing: 0.0) {
-            Text(receipt.name)
-                .bold()
-                .padding()
+            VStack(alignment: .center, spacing: 4.0) {
+                Text(receipt.name)
+                    .bold()
+                Text(receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding()
             Divider()
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 8.0) {
                     Group {
                         ForEach(receipt.items()) { item in
                             ReceiptItemCompactRow(name: item.name, price: item.price,
-                                                  isPaid: item.paid, person: item.person)
+                                                  quantity: item.effectiveQuantity,
+                                                  isPaid: item.paid, person: item.person,
+                                                  currencyCode: receipt.currencyCode)
                         }
                         if !discountItems.isEmpty {
                             Divider()
                             ForEach(discountItems) { item in
-                                ReceiptItemCompactRow(name: item.name, price: item.price)
+                                ReceiptItemCompactRow(name: item.name, price: item.price,
+                                                      currencyCode: receipt.currencyCode)
                             }
                         }
                         if !taxItems.isEmpty {
                             Divider()
                             ForEach(taxItems) { item in
-                                ReceiptItemCompactRow(name: item.name, price: item.price)
+                                ReceiptItemCompactRow(name: item.name, price: item.price,
+                                                      currencyCode: receipt.currencyCode)
                             }
                         }
                         Divider()
                         ReceiptItemCompactRow(name: NSLocalizedString("Receipt.Total", comment: ""),
-                                              price: receipt.sum(), hidesPhoto: true)
+                                              price: receipt.sum(), hidesPhoto: true,
+                                              currencyCode: receipt.currencyCode)
                     }
                     .padding([.leading, .trailing])
                 }

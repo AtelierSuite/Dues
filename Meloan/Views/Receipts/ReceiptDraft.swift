@@ -8,8 +8,16 @@ class ReceiptDraft {
         var id: String
         var name: String
         var price: Double
+        var amount: Int
         var person: Person?
+        var sharedWith: [Person] = []
+        var splitMode: ItemSplitMode = .equal
+        var splitValues: [String: Double] = [:]
         var dateAdded: Date
+
+        var hasCustomSplit: Bool {
+            person == nil && (!sharedWith.isEmpty || splitMode != .equal)
+        }
     }
 
     struct Discount: Identifiable, Equatable {
@@ -27,6 +35,10 @@ class ReceiptDraft {
     }
 
     var name: String
+    var transactionDate: Date
+    var notes: String
+    var currencyCode: String?
+    var receiptImageData: Data?
     var receiptItems: [Item]
     var discountItems: [Discount]
     var taxItems: [Tax]
@@ -36,11 +48,19 @@ class ReceiptDraft {
 
     init(from receipt: Receipt) {
         self.name = receipt.name
+        self.transactionDate = receipt.effectiveDate
+        self.notes = receipt.notes
+        self.currencyCode = receipt.currencyCode
+        self.receiptImageData = receipt.receiptImageData
         self.personWhoPaid = receipt.personWhoPaid
         self.peopleWhoParticipated = receipt.peopleWhoParticipated
         self.receiptItems = receipt.items().map { item in
             Item(id: item.id, name: item.name, price: item.price,
-                 person: item.person, dateAdded: item.dateAdded)
+                 amount: item.effectiveQuantity, person: item.person,
+                 sharedWith: item.sharedWith ?? [],
+                 splitMode: item.effectiveSplitMode,
+                 splitValues: item.splitValues,
+                 dateAdded: item.dateAdded)
         }
         // Discounts saved before they had IDs all share the store's default ID after migration,
         // so give the extra copies a fresh draft ID; saving replaces just those once.

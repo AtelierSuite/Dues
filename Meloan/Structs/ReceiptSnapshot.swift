@@ -11,6 +11,9 @@ struct ReceiptSnapshot {
         let paid: Bool
         let personID: String?
         let paidByIDs: [String]
+        let sharedWithIDs: [String]
+        let splitMode: String
+        let splitValuesJSON: String
         let dateAdded: Date
     }
 
@@ -31,6 +34,10 @@ struct ReceiptSnapshot {
     let id: String
     let name: String
     let dateAdded: Date
+    let transactionDate: Date?
+    let notes: String
+    let currencyCode: String?
+    let receiptImageData: Data?
     let payerID: String?
     let participantIDs: [String]
     let items: [Item]
@@ -41,12 +48,20 @@ struct ReceiptSnapshot {
         id = receipt.id
         name = receipt.name
         dateAdded = receipt.dateAdded
+        transactionDate = receipt.transactionDate
+        notes = receipt.notes
+        currencyCode = receipt.currencyCode
+        receiptImageData = receipt.receiptImageData
         payerID = receipt.personWhoPaid?.id
         participantIDs = (receipt.peopleWhoParticipated ?? []).map { $0.id }
         items = receipt.items(sorted: false).map { item in
             Item(id: item.id, name: item.name, price: item.price, amount: item.amount,
                  paid: item.paid, personID: item.person?.id,
-                 paidByIDs: (item.peopleWhoPaid ?? []).map { $0.id }, dateAdded: item.dateAdded)
+                 paidByIDs: (item.peopleWhoPaid ?? []).map { $0.id },
+                 sharedWithIDs: (item.sharedWith ?? []).map { $0.id },
+                 splitMode: item.splitMode,
+                 splitValuesJSON: item.splitValuesJSON,
+                 dateAdded: item.dateAdded)
         }
         taxes = receipt.taxItems(sorted: false).map {
             Tax(id: $0.id, name: $0.name, price: $0.price, dateAdded: $0.dateAdded)
@@ -66,6 +81,10 @@ struct ReceiptSnapshot {
         let receipt = Receipt(name: name)
         receipt.id = id
         receipt.dateAdded = dateAdded
+        receipt.transactionDate = transactionDate
+        receipt.notes = notes
+        receipt.currencyCode = currencyCode
+        receipt.receiptImageData = receiptImageData
         receipt.personWhoPaid = person(payerID)
         receipt.peopleWhoParticipated = participantIDs.compactMap { person($0) }
         for snapshot in items {
@@ -75,6 +94,9 @@ struct ReceiptSnapshot {
             item.paid = snapshot.paid
             item.person = person(snapshot.personID)
             item.peopleWhoPaid = snapshot.paidByIDs.compactMap { person($0) }
+            item.sharedWith = snapshot.sharedWithIDs.compactMap { person($0) }
+            item.splitMode = snapshot.splitMode
+            item.splitValuesJSON = snapshot.splitValuesJSON
             receipt.addReceiptItems(from: [item])
         }
         for snapshot in taxes {

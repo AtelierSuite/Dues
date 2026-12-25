@@ -1,6 +1,138 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ comes to %@ and is fully paid.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ comes to %2$@ and is fully paid."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%1$@」の合計は%2$@で、すべて支払済です。"
+          }
+        }
+      }
+    },
+    "%@ comes to %@, with %@ still unpaid.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ comes to %2$@, with %3$@ still unpaid."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%1$@」の合計は%2$@で、%3$@が未払いです。"
+          }
+        }
+      }
+    },
+    "%@ doesn't owe you anything.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@さんはあなたに借りがありません。"
+          }
+        }
+      }
+    },
+    "%@ on %@ is %@ and not paid yet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ on %2$@ is %3$@ and not paid yet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%2$@」の「%1$@」は%3$@で、まだ支払われていません。"
+          }
+        }
+      }
+    },
+    "%@ on %@ is %@ and paid.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ on %2$@ is %3$@ and paid."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%2$@」の「%1$@」は%3$@で、支払済です。"
+          }
+        }
+      }
+    },
+    "%@ owes you %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ owes you %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@さんはあなたに%2$@の借り"
+          }
+        }
+      }
+    },
+    "%@ owes you %@, and you owe them %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ owes you %2$@, and you owe them %3$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@さんはあなたに%2$@、あなたは%1$@さんに%3$@を支払う必要があります。"
+          }
+        }
+      }
+    },
+    "%@ owes you %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ owes you %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@さんはあなたに%2$@を支払う必要があります。"
+          }
+        }
+      }
+    },
+    "%@.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@。"
+          }
+        }
+      }
+    },
     "%d%%": {
       "localizations": {
         "ja": {
@@ -17,6 +149,250 @@
           "stringUnit": {
             "state": "translated",
             "value": "お店の名前や集まりの名前など、会計の短い名前です。"
+          }
+        }
+      }
+    },
+    "Add ${name} for ${price} to ${receipt}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${receipt}に${price}の${name}を追加"
+          }
+        }
+      }
+    },
+    "Add ${name} to people": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${name}を人に追加"
+          }
+        }
+      }
+    },
+    "Add Discount": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割引を追加"
+          }
+        }
+      }
+    },
+    "Add Item": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目を追加"
+          }
+        }
+      }
+    },
+    "Add Item to Receipt": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートに項目を追加"
+          }
+        }
+      }
+    },
+    "Add Person": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人を追加"
+          }
+        }
+      }
+    },
+    "Add Tax": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "税金を追加"
+          }
+        }
+      }
+    },
+    "Add Tip": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チップを追加"
+          }
+        }
+      }
+    },
+    "Add a ${percentage}% tip to ${receipt}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${receipt}に${percentage}%のチップを追加"
+          }
+        }
+      }
+    },
+    "Add a discount of ${value} to ${receipt}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${receipt}に${value}の割引を追加"
+          }
+        }
+      }
+    },
+    "Add a tip to ${receipt} by ${method}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${method}で${receipt}にチップを追加"
+          }
+        }
+      }
+    },
+    "Add tax of ${value} to ${receipt}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${receipt}に${value}の税金を追加"
+          }
+        }
+      }
+    },
+    "Added %@ of %@. %@ now comes to %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added %1$@ of %2$@. %3$@ now comes to %4$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@として%1$@を追加しました。「%3$@」の合計は%4$@になりました。"
+          }
+        }
+      }
+    },
+    "Added %@ off for %@. %@ now comes to %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added %1$@ off for %2$@. %3$@ now comes to %4$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%2$@」で%1$@を割り引きました。「%3$@」の合計は%4$@になりました。"
+          }
+        }
+      }
+    },
+    "Added %@ to %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added %1$@ to %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%1$@」を「%2$@」に追加しました。"
+          }
+        }
+      }
+    },
+    "Added %@.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@さんを追加しました。"
+          }
+        }
+      }
+    },
+    "Added a %@ tip. %@ now comes to %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added a %1$@ tip. %2$@ now comes to %3$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@のチップを追加しました。「%2$@」の合計は%3$@になりました。"
+          }
+        }
+      }
+    },
+    "Adds a discount, such as a coupon, to a receipt. It's shared across the items by price.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クーポンなどの割引をレシートに追加します。割引は各項目の値段に応じて按分されます。"
+          }
+        }
+      }
+    },
+    "Adds a person to split receipts with.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを割り勘する相手を追加します。"
+          }
+        }
+      }
+    },
+    "Adds a tax or charge line to a receipt. Your own tax replaces the automatic tax and service charge.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートに税金や手数料の項目を追加します。追加した税金は、自動税率とサービス料の代わりに使われます。"
+          }
+        }
+      }
+    },
+    "Adds a tip by percentage or by rounding the total up, replacing any tip already there.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割合または合計の切り上げでチップを追加します。すでにチップがある場合は置き換えます。"
+          }
+        }
+      }
+    },
+    "Adds an item to a receipt, either for one person or shared by everyone on it.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートに項目を追加します。一人に割り当てるか、全員で割り勘にできます。"
           }
         }
       }
@@ -121,6 +497,16 @@
         }
       }
     },
+    "Amount": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金額"
+          }
+        }
+      }
+    },
     "Amount Each Person Owes the Payer": {
       "localizations": {
         "ja": {
@@ -142,6 +528,76 @@
       }
     },
     "AtelierSuite/Dues": {},
+    "Belongs To": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "担当者"
+          }
+        }
+      }
+    },
+    "Calculation": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算方法"
+          }
+        }
+      }
+    },
+    "Changes an item's name, price or quantity, or who it's for. Leave anything you don't want to change empty.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目の名前、値段、数量、担当者を変更します。変更しないものは空欄のままにしてください。"
+          }
+        }
+      }
+    },
+    "Create Receipt": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを作成"
+          }
+        }
+      }
+    },
+    "Create a receipt named ${name}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${name}という名前のレシートを作成"
+          }
+        }
+      }
+    },
+    "Created the receipt %@.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシート「%@」を作成しました。"
+          }
+        }
+      }
+    },
+    "Creates a new receipt to split. Add items to it afterwards with Add Item to Receipt.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割り勘する新しいレシートを作成します。項目は「レシートに項目を追加」で追加できます。"
+          }
+        }
+      }
+    },
     "Currency.(currencyCode)": {
       "extractionState": "manual",
       "localizations": {
@@ -794,12 +1250,452 @@
         }
       }
     },
+    "Date Added": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加日"
+          }
+        }
+      }
+    },
+    "Delete ${entities}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${entities}を削除"
+          }
+        }
+      }
+    },
+    "Delete %@? This can't be undone.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を削除しますか？この操作は取り消せません。"
+          }
+        }
+      }
+    },
+    "Delete Item": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目を削除"
+          }
+        }
+      }
+    },
+    "Delete Receipt": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを削除"
+          }
+        }
+      }
+    },
+    "Deleted %@.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を削除しました。"
+          }
+        }
+      }
+    },
+    "Deletes items from their receipts. Asks before deleting.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートから項目を削除します。削除する前に確認します。"
+          }
+        }
+      }
+    },
+    "Deletes receipts, with their items, taxes and discounts. Asks before deleting.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを、その項目・税金・割引とともに削除します。削除する前に確認します。"
+          }
+        }
+      }
+    },
+    "Discount": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割引"
+          }
+        }
+      }
+    },
+    "Edit ${item}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${item}を編集"
+          }
+        }
+      }
+    },
+    "Edit Item": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目を編集"
+          }
+        }
+      }
+    },
+    "Everyone splitting the receipt, besides the person who paid.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支払人以外で、このレシートを割り勘する人たちです。"
+          }
+        }
+      }
+    },
+    "Everyone's settled up with you.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全員との精算が済んでいます。"
+          }
+        }
+      }
+    },
+    "Export ${receipt} as ${format}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${receipt}を${format}で書き出す"
+          }
+        }
+      }
+    },
+    "Export Format": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書き出し形式"
+          }
+        }
+      }
+    },
+    "Export Receipt": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを書き出す"
+          }
+        }
+      }
+    },
+    "Exports a receipt as an image or a PDF, to send or save. Long receipts are always exported as a PDF.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを画像またはPDFとして書き出し、送信や保存ができるようにします。長いレシートは常にPDFで書き出します。"
+          }
+        }
+      }
+    },
+    "Finds people by name, optionally only those you still have money to settle with.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前で人を検索します。まだ精算が済んでいない人だけに絞り込むこともできます。"
+          }
+        }
+      }
+    },
+    "For": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "担当者"
+          }
+        }
+      }
+    },
+    "Format": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "形式"
+          }
+        }
+      }
+    },
+    "Found %@.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@さんが見つかりました。"
+          }
+        }
+      }
+    },
+    "Found %lld people.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld人が見つかりました。"
+          }
+        }
+      }
+    },
+    "Fully Paid": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完済"
+          }
+        }
+      }
+    },
+    "Get ${item}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${item}を取得"
+          }
+        }
+      }
+    },
+    "Get ${person}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${person}を取得"
+          }
+        }
+      }
+    },
+    "Get ${receipt}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${receipt}を取得"
+          }
+        }
+      }
+    },
+    "Get ${receipt} as text": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${receipt}をテキストで取得"
+          }
+        }
+      }
+    },
+    "Get IOU Summary": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "貸し借りの概要を取得"
+          }
+        }
+      }
+    },
+    "Get Item": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目を取得"
+          }
+        }
+      }
+    },
+    "Get Person": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人を取得"
+          }
+        }
+      }
+    },
+    "Get Receipt": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを取得"
+          }
+        }
+      }
+    },
+    "Get Receipt Text": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートのテキストを取得"
+          }
+        }
+      }
+    },
+    "Get Reminder Message": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "催促メッセージを取得"
+          }
+        }
+      }
+    },
+    "Get a reminder message for ${person}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${person}への催促メッセージを取得"
+          }
+        }
+      }
+    },
+    "Get the IOU summary": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "貸し借りの概要を取得"
+          }
+        }
+      }
+    },
     "Gets a friendly reminder of what someone owes you, the one the IOU tab shares, to send by Messages or Mail.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "あなたへの借りを知らせる、やさしい催促メッセージを取得します。貸し借りタブで共有するものと同じで、「メッセージ」や「メール」で送信できます。"
+          }
+        }
+      }
+    },
+    "Gets a person and how much they owe you and you owe them.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人と、その人があなたに支払うべき金額、あなたがその人に支払うべき金額を取得します。"
+          }
+        }
+      }
+    },
+    "Gets a receipt as plain text, with its items, discounts, taxes and totals, ready to paste into a message.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを、項目・割引・税金・合計を含むテキストとして取得します。メッセージにそのまま貼り付けられます。"
+          }
+        }
+      }
+    },
+    "Gets a receipt with its total, what's still unpaid, who's splitting it and its items.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートの合計、未払い額、参加者、項目を取得します。"
+          }
+        }
+      }
+    },
+    "Gets an item on a receipt, with its price, who it's for and whether it's paid.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートの項目を、値段、担当者、支払い状況とともに取得します。"
+          }
+        }
+      }
+    },
+    "Gets everyone you still have money to settle with: who owes you and whom you owe.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ精算が済んでいない全員を取得します。あなたに借りがある人と、あなたが借りている人です。"
+          }
+        }
+      }
+    },
+    "How much is the discount?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割引はいくらですか？"
+          }
+        }
+      }
+    },
+    "How much is the tax?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "税金はいくらですか？"
+          }
+        }
+      }
+    },
+    "How much was it?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いくらでしたか？"
+          }
+        }
+      }
+    },
+    "IOU Summary": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "貸し借りの概要"
           }
         }
       }
@@ -817,6 +1713,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "借り手ごとの未払い金額の概要を確認するには、貸し手を選択してください。"
+          }
+        }
+      }
+    },
+    "IOU.History.Empty.Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you settle up with someone, the payment record will appear here."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算すると、ここに履歴が表示されます。"
+          }
+        }
+      }
+    },
+    "IOU.History.Empty.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Settlements Yet"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算履歴がありません"
+          }
+        }
+      }
+    },
+    "IOU.History.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment History"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算履歴"
+          }
+        }
+      }
+    },
+    "IOU.Net.OwesSelected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 owes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 からの受取"
+          }
+        }
+      }
+    },
+    "IOU.Net.SelectedOwes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owed to %1"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 への支払"
+          }
+        }
+      }
+    },
+    "IOU.Net.Summary.Even": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even (offset)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相殺で同額"
+          }
+        }
+      }
+    },
+    "IOU.Net.Summary.OwesYou": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 owes net"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 からの差額受取"
+          }
+        }
+      }
+    },
+    "IOU.Net.Summary.YouOwe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owed to %1 net"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 への差額支払"
           }
         }
       }
@@ -855,6 +1887,23 @@
         }
       }
     },
+    "IOU.SelectPerson": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Person"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人物"
+          }
+        }
+      }
+    },
     "IOU.SelectReceipt": {
       "extractionState": "manual",
       "localizations": {
@@ -872,6 +1921,91 @@
         }
       }
     },
+    "IOU.SettleUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settle Up"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算する"
+          }
+        }
+      }
+    },
+    "IOU.SettleUp.Confirm.Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark all unpaid items between you and %1 as paid?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 との未払い項目をすべて支払い済みにしますか？"
+          }
+        }
+      }
+    },
+    "IOU.SettleUp.Confirm.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settle Up?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "精算しますか？"
+          }
+        }
+      }
+    },
+    "IOU.SettleUp.Toast": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settled up with %1"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1 と精算しました"
+          }
+        }
+      }
+    },
+    "IOU.Settlement.Offset": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offset"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相殺"
+          }
+        }
+      }
+    },
     "IOU.ShareText": {
       "extractionState": "manual",
       "localizations": {
@@ -885,6 +2019,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1さん、借りたお金はまだ%2残っていますが、いつまでに返済できそうですか？"
+          }
+        }
+      }
+    },
+    "IOU.Summary.NetBalance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net Balance"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相殺残高"
           }
         }
       }
@@ -1076,12 +2227,251 @@
         }
       }
     },
+    "IOU.ViewMode.Net": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相殺"
+          }
+        }
+      }
+    },
+    "Image": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像"
+          }
+        }
+      }
+    },
     "Image for a picture to send in a chat, or PDF for a document to print or save.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "チャットで送る場合は「画像」、印刷や保存する場合は「PDF」です。"
+          }
+        }
+      }
+    },
+    "Is Me": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分"
+          }
+        }
+      }
+    },
+    "Item": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目"
+          }
+        }
+      }
+    },
+    "Item Name": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目名"
+          }
+        }
+      }
+    },
+    "Items": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目"
+          }
+        }
+      }
+    },
+    "Leave empty to call it Discount.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空欄にすると「割引」という名前になります。"
+          }
+        }
+      }
+    },
+    "Leave empty to call it Tax.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空欄にすると「税金」という名前になります。"
+          }
+        }
+      }
+    },
+    "Leave empty to include everyone.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空欄にすると全員が対象になります。"
+          }
+        }
+      }
+    },
+    "Mark ${item} as ${paid}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${item}を${paid}にする"
+          }
+        }
+      }
+    },
+    "Mark ${receipt} as ${paid}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${receipt}を${paid}にする"
+          }
+        }
+      }
+    },
+    "Mark Item Paid": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目を支払済に"
+          }
+        }
+      }
+    },
+    "Mark Item as Paid": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "項目を支払済とする"
+          }
+        }
+      }
+    },
+    "Mark Receipt Paid": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを支払済に"
+          }
+        }
+      }
+    },
+    "Mark Receipt as Paid": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを支払済とする"
+          }
+        }
+      }
+    },
+    "Marked %@ as paid.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」を支払済にしました。"
+          }
+        }
+      }
+    },
+    "Marked %@ as unpaid.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」を未払いにしました。"
+          }
+        }
+      }
+    },
+    "Marked %@'s items on %@ as paid.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marked %1$@'s items on %2$@ as paid."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%2$@」の%1$@さんの項目を支払済にしました。"
+          }
+        }
+      }
+    },
+    "Marked %@'s items on %@ as unpaid.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marked %1$@'s items on %2$@ as unpaid."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%2$@」の%1$@さんの項目を未払いにしました。"
+          }
+        }
+      }
+    },
+    "Marks an item on a receipt as paid or unpaid, for everyone or for one person's share.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートの項目を、全員分または一人分だけ、支払済または未払いにします。"
+          }
+        }
+      }
+    },
+    "Marks every item on a receipt as paid or unpaid, or just the items one person owes.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートのすべての項目、または一人が支払うべき項目だけを、支払済または未払いにします。"
+          }
+        }
+      }
+    },
+    "Method": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "計算方法"
           }
         }
       }
@@ -1390,6 +2780,57 @@
         }
       }
     },
+    "More.Data.Backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup & Export"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップと書き出し"
+          }
+        }
+      }
+    },
+    "More.Data.Backup.Description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export a full JSON backup to restore later, or export a CSV for spreadsheets."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復元可能なJSONバックアップ、または表計算ソフト向けのCSVを書き出せます。"
+          }
+        }
+      }
+    },
+    "More.Data.Backup.Error.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup Error"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップエラー"
+          }
+        }
+      }
+    },
     "More.Data.DeleteAll": {
       "extractionState": "manual",
       "localizations": {
@@ -1403,6 +2844,142 @@
           "stringUnit": {
             "state": "translated",
             "value": "すべてのデータを消去"
+          }
+        }
+      }
+    },
+    "More.Data.Export.CSV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Spreadsheet (CSV)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スプレッドシートを書き出す (CSV)"
+          }
+        }
+      }
+    },
+    "More.Data.Export.JSON": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Backup (JSON)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを書き出す (JSON)"
+          }
+        }
+      }
+    },
+    "More.Data.Import.JSON": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Backup (JSON)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを読み込む (JSON)"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Merge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge with Existing"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のデータと統合"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Mode.Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Would you like to merge with existing data or replace all data?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のデータと統合しますか？それともすべて置き換えますか？"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Mode.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Backup"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックアップを読み込む"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Replace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace All Data"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて置き換える"
+          }
+        }
+      }
+    },
+    "More.Data.Import.Success": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported %1 receipts"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1件のレシートを読み込みました"
           }
         }
       }
@@ -1879,6 +3456,182 @@
         }
       }
     },
+    "Name": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前"
+          }
+        }
+      }
+    },
+    "New Name": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい名前"
+          }
+        }
+      }
+    },
+    "New Price": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい値段"
+          }
+        }
+      }
+    },
+    "New Quantity": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい数量"
+          }
+        }
+      }
+    },
+    "No one matches.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "該当する人はいません。"
+          }
+        }
+      }
+    },
+    "Only Unsettled": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未精算のみ"
+          }
+        }
+      }
+    },
+    "Only include people who owe you or whom you owe.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたと貸し借りが残っている人だけを含めます。"
+          }
+        }
+      }
+    },
+    "Open ${target}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${target}を開く"
+          }
+        }
+      }
+    },
+    "Open Receipt": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートを開く"
+          }
+        }
+      }
+    },
+    "Opens a receipt in the app.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリでレシートを開きます。"
+          }
+        }
+      }
+    },
+    "Owes You": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたへの貸し"
+          }
+        }
+      }
+    },
+    "PDF": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        }
+      }
+    },
+    "Paid": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支払済"
+          }
+        }
+      }
+    },
+    "Paid By": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支払人"
+          }
+        }
+      }
+    },
+    "Participants": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参加者"
+          }
+        }
+      }
+    },
+    "People": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人"
+          }
+        }
+      }
+    },
+    "People owe you %@ in total, and you owe %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People owe you %1$@ in total, and you owe %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたへの貸しは合計%1$@、あなたの借りは%2$@です。"
+          }
+        }
+      }
+    },
     "People.Create.Title": {
       "extractionState": "manual",
       "localizations": {
@@ -1998,12 +3751,32 @@
         }
       }
     },
+    "Percentage": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割合（%）"
+          }
+        }
+      }
+    },
     "Percentage tips a share of the items' total. Round Up rounds the total up.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "「割合（%）」は項目の合計に対する割合でチップを追加し、「切り上げ」は合計を切り上げます。"
+          }
+        }
+      }
+    },
+    "Person": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人"
           }
         }
       }
@@ -2072,6 +3845,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "参加しているレシート"
+          }
+        }
+      }
+    },
+    "Price": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "値段"
+          }
+        }
+      }
+    },
+    "Quantity": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数量"
+          }
+        }
+      }
+    },
+    "Receipt": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシート"
+          }
+        }
+      }
+    },
+    "Receipt Item": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシートの項目"
           }
         }
       }
@@ -2174,6 +3987,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "レシートをスキャン"
+          }
+        }
+      }
+    },
+    "Receipt.Currency": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currency"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通貨"
+          }
+        }
+      }
+    },
+    "Receipt.Currency.Default": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デフォルト"
+          }
+        }
+      }
+    },
+    "Receipt.Date": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日付"
           }
         }
       }
@@ -2382,6 +4246,57 @@
         }
       }
     },
+    "Receipt.Item.Quantity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantity"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数量"
+          }
+        }
+      }
+    },
+    "Receipt.Item.Quantity.Decrease": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decrease"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "減らす"
+          }
+        }
+      }
+    },
+    "Receipt.Item.Quantity.Increase": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Increase"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "増やす"
+          }
+        }
+      }
+    },
     "Receipt.Item.ReceiptInformation": {
       "extractionState": "manual",
       "localizations": {
@@ -2586,6 +4501,40 @@
         }
       }
     },
+    "Receipt.Notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモ"
+          }
+        }
+      }
+    },
+    "Receipt.Notes.Placeholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add notes..."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メモを追加..."
+          }
+        }
+      }
+    },
     "Receipt.Paid": {
       "extractionState": "manual",
       "localizations": {
@@ -2667,6 +4616,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "支払人"
+          }
+        }
+      }
+    },
+    "Receipt.Photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receipt Photo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシート写真"
+          }
+        }
+      }
+    },
+    "Receipt.Photo.Attach": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attach Receipt Photo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシート写真を添付"
+          }
+        }
+      }
+    },
+    "Receipt.Photo.Remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Photo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真を削除"
+          }
+        }
+      }
+    },
+    "Receipt.Photo.Replace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace Photo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真を変更"
+          }
+        }
+      }
+    },
+    "Receipt.Photo.View": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Receipt Photo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシート写真を表示"
           }
         }
       }
@@ -2772,6 +4806,210 @@
         }
       }
     },
+    "Receipt.Split.Customize": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Split..."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム割り勘..."
+          }
+        }
+      }
+    },
+    "Receipt.Split.Footer.Exact": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allocated %1 of %2"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2 中 %1 を割り当て済み"
+          }
+        }
+      }
+    },
+    "Receipt.Split.Footer.Percentage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total percentage: %1%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計: %1%"
+          }
+        }
+      }
+    },
+    "Receipt.Split.Footer.Shares": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total shares: %1"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計比率: %1"
+          }
+        }
+      }
+    },
+    "Receipt.Split.Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split Method"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分け方"
+          }
+        }
+      }
+    },
+    "Receipt.Split.Mode.Equal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equal"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "均等"
+          }
+        }
+      }
+    },
+    "Receipt.Split.Mode.Exact": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exact"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "金額"
+          }
+        }
+      }
+    },
+    "Receipt.Split.Mode.Percentage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%"
+          }
+        }
+      }
+    },
+    "Receipt.Split.Mode.Shares": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shares"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比率"
+          }
+        }
+      }
+    },
+    "Receipt.Split.SelectAll": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select All"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全員を選択"
+          }
+        }
+      }
+    },
+    "Receipt.Split.Sharers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared By"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対象メンバー"
+          }
+        }
+      }
+    },
+    "Receipt.Split.Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split Item"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割り勘設定"
+          }
+        }
+      }
+    },
     "Receipt.Tax.AutomaticallyCalculatedHint": {
       "extractionState": "manual",
       "localizations": {
@@ -2785,23 +5023,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "このレシートの税額は自動的に計算されます。\n「その他」＞「自動税率」で変更できます。"
-          }
-        }
-      }
-    },
-    "Receipt.Tax.ManualOverridesAutoHint": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This receipt has its own tax lines, so your automatic tax and service charge settings are not applied here."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "このレシートには独自の税項目があるため、自動税率とサービス料の設定はここでは適用されません。"
           }
         }
       }
@@ -2836,6 +5057,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "消費税"
+          }
+        }
+      }
+    },
+    "Receipt.Tax.ManualOverridesAutoHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This receipt has its own tax lines, so your automatic tax and service charge settings are not applied here."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このレシートには独自の税項目があるため、自動税率とサービス料の設定はここでは適用されません。"
           }
         }
       }
@@ -3061,6 +5299,16 @@
         }
       }
     },
+    "Receipts": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レシート"
+          }
+        }
+      }
+    },
     "Receipts.Filter.IPaid": {
       "extractionState": "manual",
       "localizations": {
@@ -3111,6 +5359,125 @@
         }
       }
     },
+    "Receipts.Sort": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort By"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "並び替え"
+          }
+        }
+      }
+    },
+    "Receipts.Sort.Ascending": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascending"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昇順"
+          }
+        }
+      }
+    },
+    "Receipts.Sort.Date": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日付"
+          }
+        }
+      }
+    },
+    "Receipts.Sort.Descending": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descending"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "降順"
+          }
+        }
+      }
+    },
+    "Receipts.Sort.Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前"
+          }
+        }
+      }
+    },
+    "Receipts.Sort.Total": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計金額"
+          }
+        }
+      }
+    },
+    "Receipts.Sort.Unpaid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unpaid Amount"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未払い額"
+          }
+        }
+      }
+    },
     "Receipts.Tip.Text": {
       "localizations": {
         "en": {
@@ -3139,6 +5506,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "レシートについて"
+          }
+        }
+      }
+    },
+    "Round Up": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切り上げ"
+          }
+        }
+      }
+    },
+    "Round Up To": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切り上げ後の合計"
           }
         }
       }
@@ -3482,6 +5869,26 @@
         }
       }
     },
+    "Search People": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人を検索"
+          }
+        }
+      }
+    },
+    "Search people named ${name}": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${name}という名前の人を検索"
+          }
+        }
+      }
+    },
     "Search.History": {
       "extractionState": "manual",
       "localizations": {
@@ -3563,6 +5970,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "レシート"
+          }
+        }
+      }
+    },
+    "Settle only what this person owes. Leave empty to settle the whole receipt.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この人が支払うべき分だけを精算します。空欄にするとレシート全体を精算します。"
+          }
+        }
+      }
+    },
+    "Share with Everyone": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全員で割り勘"
           }
         }
       }
@@ -3887,6 +6314,23 @@
         }
       }
     },
+    "Shared.Unknown": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不明"
+          }
+        }
+      }
+    },
     "Shared.Yes": {
       "extractionState": "manual",
       "localizations": {
@@ -3900,6 +6344,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "はい"
+          }
+        }
+      }
+    },
+    "Sharing": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有"
           }
         }
       }
@@ -3920,6 +6374,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "あなたにお金を借りている人です。"
+          }
+        }
+      }
+    },
+    "Split the item between everyone on the receipt.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この項目をレシートの全員で割り勘にします。"
           }
         }
       }
@@ -5636,6 +8100,16 @@
         }
       }
     },
+    "Status": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状態"
+          }
+        }
+      }
+    },
     "TabTitle.IOU": {
       "localizations": {
         "en": {
@@ -5718,6 +8192,16 @@
         }
       }
     },
+    "Tax": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "税金"
+          }
+        }
+      }
+    },
     "TaxRate.Disable": {
       "localizations": {
         "en": {
@@ -5730,6 +8214,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "無効"
+          }
+        }
+      }
+    },
+    "That item couldn't be found.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その項目が見つかりませんでした。"
+          }
+        }
+      }
+    },
+    "That item isn't on a receipt.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その項目はどのレシートにもありません。"
+          }
+        }
+      }
+    },
+    "That person couldn't be found.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その人が見つかりませんでした。"
+          }
+        }
+      }
+    },
+    "That person isn't on this receipt.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その人はこのレシートの参加者ではありません。"
+          }
+        }
+      }
+    },
+    "That receipt couldn't be found.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "そのレシートが見つかりませんでした。"
           }
         }
       }
@@ -5794,6 +8328,16 @@
         }
       }
     },
+    "The name can't be empty.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前を入力してください。"
+          }
+        }
+      }
+    },
     "The person who paid the bill. Leave empty if you paid.": {
       "localizations": {
         "ja": {
@@ -5820,6 +8364,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duesで表示する名前です（例：下の名前）。"
+          }
+        }
+      }
+    },
+    "The price can't be negative.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "値段にマイナスは指定できません。"
           }
         }
       }
@@ -5934,6 +8488,16 @@
         }
       }
     },
+    "The tip as a percentage of the items, less discounts.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "割引後の項目合計に対するチップの割合です。"
+          }
+        }
+      }
+    },
     "The total price for all of the quantity, in the currency Dues is set to.": {
       "localizations": {
         "ja": {
@@ -5950,6 +8514,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duesで設定した通貨での、切り上げ後の合計金額です。空欄にすると、次のきりのいい金額に切り上げます。"
+          }
+        }
+      }
+    },
+    "There's no tip to add. The total may already be at that amount.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加するチップがありません。合計がすでにその金額になっている可能性があります。"
+          }
+        }
+      }
+    },
+    "There's nothing to change.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変更する内容がありません。"
+          }
+        }
+      }
+    },
+    "Tip Method": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チップの計算方法"
           }
         }
       }
@@ -6005,12 +8599,58 @@
         }
       }
     },
+    "Total": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合計"
+          }
+        }
+      }
+    },
     "True to mark as paid, false to mark as unpaid.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "支払済にする場合はオン、未払いにする場合はオフです。"
+          }
+        }
+      }
+    },
+    "Unpaid Amount": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未払い額"
+          }
+        }
+      }
+    },
+    "Updated %@ on %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated %1$@ on %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%2$@」の「%1$@」を更新しました。"
+          }
+        }
+      }
+    },
+    "Value": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "値"
           }
         }
       }
@@ -6132,242 +8772,12 @@
         }
       }
     },
-    "Name": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "名前"
-          }
-        }
-      }
-    },
-    "Total": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "合計"
-          }
-        }
-      }
-    },
-    "Unpaid Amount": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未払い額"
-          }
-        }
-      }
-    },
-    "Fully Paid": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完済"
-          }
-        }
-      }
-    },
-    "Paid By": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支払人"
-          }
-        }
-      }
-    },
-    "Participants": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "参加者"
-          }
-        }
-      }
-    },
-    "Date Added": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "追加日"
-          }
-        }
-      }
-    },
-    "Receipt": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシート"
-          }
-        }
-      }
-    },
-    "Is Me": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自分"
-          }
-        }
-      }
-    },
-    "Person": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "人"
-          }
-        }
-      }
-    },
-    "Price": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "値段"
-          }
-        }
-      }
-    },
-    "Quantity": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "数量"
-          }
-        }
-      }
-    },
-    "Paid": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支払済"
-          }
-        }
-      }
-    },
-    "Belongs To": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "担当者"
-          }
-        }
-      }
-    },
-    "Receipt Item": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートの項目"
-          }
-        }
-      }
-    },
-    "Create Receipt": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを作成"
-          }
-        }
-      }
-    },
-    "Creates a new receipt to split. Add items to it afterwards with Add Item to Receipt.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "割り勘する新しいレシートを作成します。項目は「レシートに項目を追加」で追加できます。"
-          }
-        }
-      }
-    },
-    "Receipts": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシート"
-          }
-        }
-      }
-    },
     "What should the receipt be called?": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "レシートの名前は何にしますか？"
-          }
-        }
-      }
-    },
-    "Everyone splitting the receipt, besides the person who paid.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支払人以外で、このレシートを割り勘する人たちです。"
-          }
-        }
-      }
-    },
-    "Created the receipt %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシート「%@」を作成しました。"
-          }
-        }
-      }
-    },
-    "Add Item to Receipt": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートに項目を追加"
-          }
-        }
-      }
-    },
-    "Adds an item to a receipt, either for one person or shared by everyone on it.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートに項目を追加します。一人に割り当てるか、全員で割り勘にできます。"
-          }
-        }
-      }
-    },
-    "Item Name": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "項目名"
           }
         }
       }
@@ -6392,22 +8802,22 @@
         }
       }
     },
-    "How much was it?": {
+    "What's their name?": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "いくらでしたか？"
+            "value": "その人の名前は何ですか？"
           }
         }
       }
     },
-    "For": {
+    "Who the item is for now.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "担当者"
+            "value": "この項目の新しい担当者です。"
           }
         }
       }
@@ -6422,58 +8832,48 @@
         }
       }
     },
-    "Added %@ to %@.": {
+    "Whose share of a shared item to settle. Leave empty to settle it for everyone.": {
       "localizations": {
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「%1$@」を「%2$@」に追加しました。"
+            "value": "割り勘の項目で、誰の分を精算するかです。空欄にすると全員分を精算します。"
           }
-        },
+        }
+      }
+    },
+    "You Owe": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの借り"
+          }
+        }
+      }
+    },
+    "You and %@ are settled up.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@さんとの精算は済んでいます。"
+          }
+        }
+      }
+    },
+    "You owe %@ %@.": {
+      "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Added %1$@ to %2$@."
+            "value": "You owe %1$@ %2$@."
           }
-        }
-      }
-    },
-    "Mark Item as Paid": {
-      "localizations": {
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "項目を支払済とする"
-          }
-        }
-      }
-    },
-    "Marks an item on a receipt as paid or unpaid, for everyone or for one person's share.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートの項目を、全員分または一人分だけ、支払済または未払いにします。"
-          }
-        }
-      }
-    },
-    "Item": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "項目"
-          }
-        }
-      }
-    },
-    "Status": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "状態"
+            "value": "あなたは%1$@さんに%2$@を支払う必要があります。"
           }
         }
       }
@@ -6498,1398 +8898,18 @@
         }
       }
     },
-    "Whose share of a shared item to settle. Leave empty to settle it for everyone.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "割り勘の項目で、誰の分を精算するかです。空欄にすると全員分を精算します。"
-          }
-        }
-      }
-    },
-    "Marked %@ as paid.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%@」を支払済にしました。"
-          }
-        }
-      }
-    },
-    "Marked %@ as unpaid.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%@」を未払いにしました。"
-          }
-        }
-      }
-    },
-    "Mark Receipt as Paid": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを支払済とする"
-          }
-        }
-      }
-    },
-    "Marks every item on a receipt as paid or unpaid, or just the items one person owes.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートのすべての項目、または一人が支払うべき項目だけを、支払済または未払いにします。"
-          }
-        }
-      }
-    },
-    "Settle only what this person owes. Leave empty to settle the whole receipt.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この人が支払うべき分だけを精算します。空欄にするとレシート全体を精算します。"
-          }
-        }
-      }
-    },
-    "Marked %@'s items on %@ as paid.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%2$@」の%1$@さんの項目を支払済にしました。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marked %1$@'s items on %2$@ as paid."
-          }
-        }
-      }
-    },
-    "Marked %@'s items on %@ as unpaid.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%2$@」の%1$@さんの項目を未払いにしました。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marked %1$@'s items on %2$@ as unpaid."
-          }
-        }
-      }
-    },
-    "Add Person": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "人を追加"
-          }
-        }
-      }
-    },
-    "Adds a person to split receipts with.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを割り勘する相手を追加します。"
-          }
-        }
-      }
-    },
-    "People": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "人"
-          }
-        }
-      }
-    },
-    "What's their name?": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "その人の名前は何ですか？"
-          }
-        }
-      }
-    },
-    "Added %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@さんを追加しました。"
-          }
-        }
-      }
-    },
-    "That receipt couldn't be found.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "そのレシートが見つかりませんでした。"
-          }
-        }
-      }
-    },
-    "That person couldn't be found.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "その人が見つかりませんでした。"
-          }
-        }
-      }
-    },
-    "That item couldn't be found.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "その項目が見つかりませんでした。"
-          }
-        }
-      }
-    },
-    "That item isn't on a receipt.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "その項目はどのレシートにもありません。"
-          }
-        }
-      }
-    },
-    "That person isn't on this receipt.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "その人はこのレシートの参加者ではありません。"
-          }
-        }
-      }
-    },
-    "The name can't be empty.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "名前を入力してください。"
-          }
-        }
-      }
-    },
-    "The price can't be negative.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "値段にマイナスは指定できません。"
-          }
-        }
-      }
-    },
-    "Add Item": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "項目を追加"
-          }
-        }
-      }
-    },
-    "Mark Item Paid": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "項目を支払済に"
-          }
-        }
-      }
-    },
-    "Mark Receipt Paid": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを支払済に"
-          }
-        }
-      }
-    },
-    "Owes You": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あなたへの貸し"
-          }
-        }
-      }
-    },
-    "You Owe": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あなたの借り"
-          }
-        }
-      }
-    },
-    "Items": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "項目"
-          }
-        }
-      }
-    },
-    "Get Person": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "人を取得"
-          }
-        }
-      }
-    },
-    "Gets a person and how much they owe you and you owe them.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "人と、その人があなたに支払うべき金額、あなたがその人に支払うべき金額を取得します。"
-          }
-        }
-      }
-    },
-    "Everyone's settled up with you.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全員との精算が済んでいます。"
-          }
-        }
-      }
-    },
-    "People owe you %@ in total, and you owe %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あなたへの貸しは合計%1$@、あなたの借りは%2$@です。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "People owe you %1$@ in total, and you owe %2$@."
-          }
-        }
-      }
-    },
-    "You and %@ are settled up.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@さんとの精算は済んでいます。"
-          }
-        }
-      }
-    },
-    "You owe %@ %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あなたは%1$@さんに%2$@を支払う必要があります。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You owe %1$@ %2$@."
-          }
-        }
-      }
-    },
-    "%@ owes you %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@さんはあなたに%2$@を支払う必要があります。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ owes you %2$@."
-          }
-        }
-      }
-    },
-    "%@ owes you %@, and you owe them %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@さんはあなたに%2$@、あなたは%1$@さんに%3$@を支払う必要があります。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ owes you %2$@, and you owe them %3$@."
-          }
-        }
-      }
-    },
-    "Search People": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "人を検索"
-          }
-        }
-      }
-    },
-    "Finds people by name, optionally only those you still have money to settle with.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "名前で人を検索します。まだ精算が済んでいない人だけに絞り込むこともできます。"
-          }
-        }
-      }
-    },
-    "Leave empty to include everyone.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "空欄にすると全員が対象になります。"
-          }
-        }
-      }
-    },
-    "Only Unsettled": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未精算のみ"
-          }
-        }
-      }
-    },
-    "Only include people who owe you or whom you owe.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あなたと貸し借りが残っている人だけを含めます。"
-          }
-        }
-      }
-    },
-    "No one matches.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "該当する人はいません。"
-          }
-        }
-      }
-    },
-    "Found %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@さんが見つかりました。"
-          }
-        }
-      }
-    },
-    "Found %lld people.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld人が見つかりました。"
-          }
-        }
-      }
-    },
-    "Get Receipt": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを取得"
-          }
-        }
-      }
-    },
-    "Gets a receipt with its total, what's still unpaid, who's splitting it and its items.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートの合計、未払い額、参加者、項目を取得します。"
-          }
-        }
-      }
-    },
-    "%@ comes to %@, with %@ still unpaid.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%1$@」の合計は%2$@で、%3$@が未払いです。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ comes to %2$@, with %3$@ still unpaid."
-          }
-        }
-      }
-    },
-    "%@ comes to %@ and is fully paid.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%1$@」の合計は%2$@で、すべて支払済です。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ comes to %2$@ and is fully paid."
-          }
-        }
-      }
-    },
-    "Get Item": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "項目を取得"
-          }
-        }
-      }
-    },
-    "Gets an item on a receipt, with its price, who it's for and whether it's paid.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートの項目を、値段、担当者、支払い状況とともに取得します。"
-          }
-        }
-      }
-    },
-    "%@ on %@ is %@ and paid.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%2$@」の「%1$@」は%3$@で、支払済です。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ on %2$@ is %3$@ and paid."
-          }
-        }
-      }
-    },
-    "%@ on %@ is %@ and not paid yet.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%2$@」の「%1$@」は%3$@で、まだ支払われていません。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ on %2$@ is %3$@ and not paid yet."
-          }
-        }
-      }
-    },
-    "Add Discount": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "割引を追加"
-          }
-        }
-      }
-    },
-    "Adds a discount, such as a coupon, to a receipt. It's shared across the items by price.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "クーポンなどの割引をレシートに追加します。割引は各項目の値段に応じて按分されます。"
-          }
-        }
-      }
-    },
-    "Value": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "値"
-          }
-        }
-      }
-    },
-    "How much is the discount?": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "割引はいくらですか？"
-          }
-        }
-      }
-    },
-    "Calculation": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "計算方法"
-          }
-        }
-      }
-    },
-    "Leave empty to call it Discount.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "空欄にすると「割引」という名前になります。"
-          }
-        }
-      }
-    },
-    "Discount": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "割引"
-          }
-        }
-      }
-    },
-    "Added %@ off for %@. %@ now comes to %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%2$@」で%1$@を割り引きました。「%3$@」の合計は%4$@になりました。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Added %1$@ off for %2$@. %3$@ now comes to %4$@."
-          }
-        }
-      }
-    },
-    "Amount": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "金額"
-          }
-        }
-      }
-    },
-    "Percentage": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "割合（%）"
-          }
-        }
-      }
-    },
-    "Add Tax": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "税金を追加"
-          }
-        }
-      }
-    },
-    "Adds a tax or charge line to a receipt. Your own tax replaces the automatic tax and service charge.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートに税金や手数料の項目を追加します。追加した税金は、自動税率とサービス料の代わりに使われます。"
-          }
-        }
-      }
-    },
-    "How much is the tax?": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "税金はいくらですか？"
-          }
-        }
-      }
-    },
-    "Leave empty to call it Tax.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "空欄にすると「税金」という名前になります。"
-          }
-        }
-      }
-    },
-    "Tax": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "税金"
-          }
-        }
-      }
-    },
-    "Added %@ of %@. %@ now comes to %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%2$@として%1$@を追加しました。「%3$@」の合計は%4$@になりました。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Added %1$@ of %2$@. %3$@ now comes to %4$@."
-          }
-        }
-      }
-    },
-    "Tip Method": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "チップの計算方法"
-          }
-        }
-      }
-    },
-    "Round Up": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切り上げ"
-          }
-        }
-      }
-    },
-    "Add Tip": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "チップを追加"
-          }
-        }
-      }
-    },
-    "Adds a tip by percentage or by rounding the total up, replacing any tip already there.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "割合または合計の切り上げでチップを追加します。すでにチップがある場合は置き換えます。"
-          }
-        }
-      }
-    },
-    "Method": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "計算方法"
-          }
-        }
-      }
-    },
-    "The tip as a percentage of the items, less discounts.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "割引後の項目合計に対するチップの割合です。"
-          }
-        }
-      }
-    },
-    "Round Up To": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切り上げ後の合計"
-          }
-        }
-      }
-    },
-    "Added a %@ tip. %@ now comes to %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@のチップを追加しました。「%2$@」の合計は%3$@になりました。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Added a %1$@ tip. %2$@ now comes to %3$@."
-          }
-        }
-      }
-    },
-    "Delete Receipt": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを削除"
-          }
-        }
-      }
-    },
-    "Deletes receipts, with their items, taxes and discounts. Asks before deleting.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを、その項目・税金・割引とともに削除します。削除する前に確認します。"
-          }
-        }
-      }
-    },
-    "Delete %@? This can't be undone.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@を削除しますか？この操作は取り消せません。"
-          }
-        }
-      }
-    },
-    "Deleted %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@を削除しました。"
-          }
-        }
-      }
-    },
-    "Delete Item": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "項目を削除"
-          }
-        }
-      }
-    },
-    "Deletes items from their receipts. Asks before deleting.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートから項目を削除します。削除する前に確認します。"
-          }
-        }
-      }
-    },
-    "IOU Summary": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "貸し借りの概要"
-          }
-        }
-      }
-    },
-    "Export Receipt": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを書き出す"
-          }
-        }
-      }
-    },
-    "Edit Item": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "項目を編集"
-          }
-        }
-      }
-    },
-    "Changes an item's name, price or quantity, or who it's for. Leave anything you don't want to change empty.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "項目の名前、値段、数量、担当者を変更します。変更しないものは空欄のままにしてください。"
-          }
-        }
-      }
-    },
-    "New Name": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新しい名前"
-          }
-        }
-      }
-    },
-    "New Price": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新しい値段"
-          }
-        }
-      }
-    },
-    "New Quantity": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新しい数量"
-          }
-        }
-      }
-    },
-    "Who the item is for now.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この項目の新しい担当者です。"
-          }
-        }
-      }
-    },
-    "Share with Everyone": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全員で割り勘"
-          }
-        }
-      }
-    },
-    "Split the item between everyone on the receipt.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この項目をレシートの全員で割り勘にします。"
-          }
-        }
-      }
-    },
-    "Updated %@ on %@.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%2$@」の「%1$@」を更新しました。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Updated %1$@ on %2$@."
-          }
-        }
-      }
-    },
-    "Export Format": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "書き出し形式"
-          }
-        }
-      }
-    },
-    "Image": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "画像"
-          }
-        }
-      }
-    },
-    "PDF": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PDF"
-          }
-        }
-      }
-    },
-    "Exports a receipt as an image or a PDF, to send or save. Long receipts are always exported as a PDF.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを画像またはPDFとして書き出し、送信や保存ができるようにします。長いレシートは常にPDFで書き出します。"
-          }
-        }
-      }
-    },
-    "Sharing": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "共有"
-          }
-        }
-      }
-    },
-    "Format": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "形式"
-          }
-        }
-      }
-    },
-    "Get IOU Summary": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "貸し借りの概要を取得"
-          }
-        }
-      }
-    },
-    "Gets everyone you still have money to settle with: who owes you and whom you owe.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "まだ精算が済んでいない全員を取得します。あなたに借りがある人と、あなたが借りている人です。"
-          }
-        }
-      }
-    },
-    "%@ owes you %@": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@さんはあなたに%2$@の借り"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ owes you %2$@"
-          }
-        }
-      }
-    },
     "you owe %@ %@": {
       "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あなたは%1$@さんに%2$@の借り"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "you owe %1$@ %2$@"
           }
-        }
-      }
-    },
-    "%@.": {
-      "localizations": {
+        },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@。"
-          }
-        }
-      }
-    },
-    "Get Receipt Text": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートのテキストを取得"
-          }
-        }
-      }
-    },
-    "Gets a receipt as plain text, with its items, discounts, taxes and totals, ready to paste into a message.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを、項目・割引・税金・合計を含むテキストとして取得します。メッセージにそのまま貼り付けられます。"
-          }
-        }
-      }
-    },
-    "Get Reminder Message": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "催促メッセージを取得"
-          }
-        }
-      }
-    },
-    "There's no tip to add. The total may already be at that amount.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "追加するチップがありません。合計がすでにその金額になっている可能性があります。"
-          }
-        }
-      }
-    },
-    "There's nothing to change.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "変更する内容がありません。"
-          }
-        }
-      }
-    },
-    "%@ doesn't owe you anything.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@さんはあなたに借りがありません。"
-          }
-        }
-      }
-    },
-    "Open Receipt": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシートを開く"
-          }
-        }
-      }
-    },
-    "Opens a receipt in the app.": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アプリでレシートを開きます。"
-          }
-        }
-      }
-    },
-    "Add a discount of ${value} to ${receipt}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${receipt}に${value}の割引を追加"
-          }
-        }
-      }
-    },
-    "Add tax of ${value} to ${receipt}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${receipt}に${value}の税金を追加"
-          }
-        }
-      }
-    },
-    "Add a tip to ${receipt} by ${method}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${method}で${receipt}にチップを追加"
-          }
-        }
-      }
-    },
-    "Add a ${percentage}% tip to ${receipt}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${receipt}に${percentage}%のチップを追加"
-          }
-        }
-      }
-    },
-    "Delete ${entities}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${entities}を削除"
-          }
-        }
-      }
-    },
-    "Edit ${item}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${item}を編集"
-          }
-        }
-      }
-    },
-    "Export ${receipt} as ${format}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${receipt}を${format}で書き出す"
-          }
-        }
-      }
-    },
-    "Get the IOU summary": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "貸し借りの概要を取得"
-          }
-        }
-      }
-    },
-    "Get ${receipt} as text": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${receipt}をテキストで取得"
-          }
-        }
-      }
-    },
-    "Get a reminder message for ${person}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${person}への催促メッセージを取得"
-          }
-        }
-      }
-    },
-    "Get ${person}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${person}を取得"
-          }
-        }
-      }
-    },
-    "Search people named ${name}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${name}という名前の人を検索"
-          }
-        }
-      }
-    },
-    "Get ${receipt}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${receipt}を取得"
-          }
-        }
-      }
-    },
-    "Get ${item}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${item}を取得"
-          }
-        }
-      }
-    },
-    "Open ${target}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${target}を開く"
-          }
-        }
-      }
-    },
-    "Create a receipt named ${name}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${name}という名前のレシートを作成"
-          }
-        }
-      }
-    },
-    "Add ${name} for ${price} to ${receipt}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${receipt}に${price}の${name}を追加"
-          }
-        }
-      }
-    },
-    "Mark ${item} as ${paid}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${item}を${paid}にする"
-          }
-        }
-      }
-    },
-    "Mark ${receipt} as ${paid}": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${receipt}を${paid}にする"
-          }
-        }
-      }
-    },
-    "Add ${name} to people": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "${name}を人に追加"
+            "value": "あなたは%1$@さんに%2$@の借り"
           }
         }
       }

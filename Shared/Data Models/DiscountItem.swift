@@ -1,20 +1,6 @@
 import Foundation
 import SwiftData
 
-@Model
-final class DiscountItem {
-    var id: String = UUID().uuidString
-    var name: String = ""
-    var price: Double = 0.0
-    @Relationship(inverse: \Receipt.discountItems) var receipts: [Receipt]? = []
-    var dateAdded: Date = Date.now
-
-    init(name: String, price: Double) {
-        self.name = name
-        self.price = price
-    }
-}
-
 extension DiscountItem {
     /// Discounts saved before they had an ID (by an older version, on this or another device)
     /// all take the same default ID. Gives every duplicate a fresh one so they can be told apart.

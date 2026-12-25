@@ -40,11 +40,13 @@ struct ReceiptProgressWidgetView: View {
                                 .foregroundStyle(Color.secondary)
                         } else {
                             Text(NSLocalizedString("Widget.Total.Unpaid", comment: "")
-                                .replacingOccurrences(of: "%1", with: format(receipt.sumUnpaid())))
+                                .replacingOccurrences(of: "%1", with: format(receipt.sumUnpaid(),
+                                                                             currencyCode: receipt.currencyCode)))
                             .foregroundStyle(.red)
                         }
                         Text(NSLocalizedString("Widget.Total", comment: "")
-                            .replacingOccurrences(of: "%1", with: format(receipt.sum())))
+                            .replacingOccurrences(of: "%1", with: format(receipt.sum(),
+                                                                         currencyCode: receipt.currencyCode)))
                     }
                     .font(.system(size: 19.0))
                     .minimumScaleFactor(0.6)
@@ -80,10 +82,10 @@ struct ReceiptProgressWidgetView: View {
                             .font(.system(size: 12.0))
                             .foregroundStyle(.secondary)
                             HStack(alignment: .center, spacing: 8.0) {
-                                Text(format(receipt.sumPaid()))
+                                Text(format(receipt.sumPaid(), currencyCode: receipt.currencyCode))
                                     .font(.system(size: 15.0))
                                 Spacer()
-                                Text(format(receipt.sumUnpaid()))
+                                Text(format(receipt.sumUnpaid(), currencyCode: receipt.currencyCode))
                                     .font(.system(size: 15.0))
                             }
                             .bold()
@@ -92,7 +94,8 @@ struct ReceiptProgressWidgetView: View {
                             .progressViewStyle(.linear)
                             .tint(receipt.isPaid() ? .green : .accent)
                         Text(NSLocalizedString("Widget.Total", comment: "")
-                            .replacingOccurrences(of: "%1", with: format(receipt.sum())))
+                            .replacingOccurrences(of: "%1", with: format(receipt.sum(),
+                                                                         currencyCode: receipt.currencyCode)))
                         .font(.system(size: 12.0))
                         .foregroundStyle(.secondary)
                     }

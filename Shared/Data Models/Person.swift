@@ -2,41 +2,66 @@ import Foundation
 import SwiftData
 import UIKit
 
-@Model
-final class Person {
-    var id: String = UUID().uuidString
-    var name: String = ""
-    @Attribute(.externalStorage) var photo: Data?
-    @Relationship(inverse: \Receipt.personWhoPaid) var receiptsPaid: [Receipt]? = []
-    @Relationship(inverse: \Receipt.peopleWhoParticipated) var receiptsParticipated: [Receipt]? = []
-    @Relationship(inverse: \ReceiptItem.person) var receiptItemsOwned: [ReceiptItem]? = []
-    @Relationship(inverse: \ReceiptItem.peopleWhoPaid) var receiptItemsPaid: [ReceiptItem]? = []
-    var dateAdded: Date = Date.now
-
-    init(name: String) {
-        self.name = name
-        self.photo = nil
-    }
-
-    init(name: String, photo: Data?) {
-        self.name = name
-        self.photo = Person.cropPhoto(photo: photo)
-    }
+extension Person {
 
     func setPhoto(photo: Data?) {
         self.photo = Person.cropPhoto(photo: photo)
     }
 
     func sumOwed(to personWhoPaid: Person?) -> Double {
-        if let personWhoPaid = personWhoPaid {
-            let places = currencyDecimalPlaces()
-            var sum: Int64 = .zero
-            for receipt in receiptsParticipated ?? [] where receipt.personWhoPaid == personWhoPaid {
-                sum += receipt.minorUnitsOwed(to: personWhoPaid, for: self, places: places)
+        guard let personWhoPaid = personWhoPaid else { return .zero }
+        let sums = sumsOwedByCurrency(to: personWhoPaid, rounded: false)
+        return sums.reduce(0.0) { $0 + $1.amount }
+    }
+
+    func sumsOwedByCurrency(to personWhoPaid: Person?, rounded: Bool = false) -> [CurrencyAmount] {
+        guard let personWhoPaid = personWhoPaid else { return [] }
+        var totalsByCurrency: [String: Int64] = [:]
+        var placesByCurrency: [String: Int] = [:]
+        for receipt in receiptsParticipated ?? [] where receipt.personWhoPaid == personWhoPaid {
+            let code = receipt.effectiveCurrencyCode
+            let places = receipt.decimalPlaces
+            placesByCurrency[code] = places
+            if rounded {
+                let roundedValue = receipt.roundedSumOwed(to: personWhoPaid, for: self)
+                totalsByCurrency[code, default: 0] += Money.minorUnits(roundedValue, places: places)
+            } else {
+                totalsByCurrency[code, default: 0] += receipt.minorUnitsOwed(to: personWhoPaid, for: self, places: places)
             }
-            return Money.amount(sum, places: places)
         }
-        return .zero
+        let globalCode = resolvedCurrencyCode()
+        return totalsByCurrency
+            .filter { $0.value > 0 }
+            .sorted { lhs, rhs in
+                if lhs.key == globalCode { return true }
+                if rhs.key == globalCode { return false }
+                return lhs.key < rhs.key
+            }
+            .map { code, minor in
+                CurrencyAmount(currencyCode: code, amount: Money.amount(minor, places: placesByCurrency[code] ?? 2))
+            }
+    }
+
+    func roundingDifferencesByCurrency(to personWhoPaid: Person?) -> [CurrencyAmount] {
+        guard let personWhoPaid = personWhoPaid else { return [] }
+        var diffs: [String: Double] = [:]
+        for receipt in receiptsParticipated ?? [] where receipt.personWhoPaid == personWhoPaid {
+            let unrounded = receipt.sumOwed(to: personWhoPaid, for: self)
+            let rounded = receipt.roundedSumOwed(to: personWhoPaid, for: self)
+            let diff = rounded - unrounded
+            if isVisibleRounding(diff) {
+                diffs[receipt.effectiveCurrencyCode, default: 0.0] += diff
+            }
+        }
+        let globalCode = resolvedCurrencyCode()
+        return diffs
+            .filter { isVisibleRounding($0.value) }
+            .sorted { lhs, rhs in
+                if lhs.key == globalCode { return true }
+                if rhs.key == globalCode { return false }
+                return lhs.key < rhs.key
+            }
+            .map { CurrencyAmount(currencyCode: $0.key, amount: $0.value) }
     }
 
     static func cropPhoto(photo data: Data?) -> Data? {
@@ -68,5 +93,57 @@ final class Person {
             return photo.heicData() ?? photo.pngData()
         }
         return nil
+    }
+
+    @discardableResult
+    static func deduplicateMe(in modelContext: ModelContext) -> Person? {
+        let descriptor = FetchDescriptor<Person>(
+            predicate: #Predicate { $0.id == "ME" },
+            sortBy: [SortDescriptor(\.dateAdded, order: .forward)]
+        )
+        guard let mePeople = try? modelContext.fetch(descriptor), !mePeople.isEmpty else {
+            return nil
+        }
+        let canonical = mePeople[0]
+        guard mePeople.count > 1 else { return canonical }
+
+        for duplicate in mePeople.dropFirst() {
+            if canonical.photo == nil, let duplicatePhoto = duplicate.photo {
+                canonical.photo = duplicatePhoto
+            }
+            for receipt in Array(duplicate.receiptsPaid ?? []) {
+                receipt.personWhoPaid = canonical
+            }
+            for receipt in Array(duplicate.receiptsParticipated ?? []) {
+                receipt.peopleWhoParticipated?.removeAll { $0 === duplicate }
+                if !(receipt.peopleWhoParticipated?.contains { $0 === canonical } ?? false) {
+                    receipt.peopleWhoParticipated?.append(canonical)
+                }
+            }
+            for item in Array(duplicate.receiptItemsOwned ?? []) {
+                item.person = canonical
+            }
+            for item in Array(duplicate.receiptItemsPaid ?? []) {
+                item.peopleWhoPaid?.removeAll { $0 === duplicate }
+                if !(item.peopleWhoPaid?.contains { $0 === canonical } ?? false) {
+                    item.peopleWhoPaid?.append(canonical)
+                }
+            }
+            for item in Array(duplicate.receiptItemsShared ?? []) {
+                item.sharedWith?.removeAll { $0 === duplicate }
+                if !(item.sharedWith?.contains { $0 === canonical } ?? false) {
+                    item.sharedWith?.append(canonical)
+                }
+            }
+            for record in Array(duplicate.settlementsSent ?? []) {
+                record.fromPerson = canonical
+            }
+            for record in Array(duplicate.settlementsReceived ?? []) {
+                record.toPerson = canonical
+            }
+            modelContext.delete(duplicate)
+        }
+        try? modelContext.save()
+        return canonical
     }
 }

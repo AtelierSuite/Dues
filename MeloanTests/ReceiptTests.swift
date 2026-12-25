@@ -297,4 +297,117 @@ struct ReceiptSetSettledTests {
         dinner.receipt.setSettled(paid: true, for: carol)
         #expect(!dinner.wine.personHasPaid(carol))
     }
+
+    @Test func perReceiptCurrencyGroupsIOUTotalsByCurrency() throws {
+        let store = try InMemoryStore()
+        defaults.set("USD", forKey: "CurrencySymbol")
+        let mePerson = Person(name: "Me")
+        mePerson.id = "ME"
+        let alice = Person(name: "Alice")
+        store.context.insert(mePerson)
+        store.context.insert(alice)
+
+        let usdReceipt = Receipt(name: "NY Dinner")
+        usdReceipt.currencyCode = "USD"
+        usdReceipt.setPersonWhoPaid(to: mePerson)
+        usdReceipt.addPeopleWhoParticipated(from: [mePerson, alice])
+        let burger = ReceiptItem(name: "Burger", price: 20.0, amount: 1)
+        burger.setPurchaser(to: alice)
+        usdReceipt.addReceiptItems(from: [burger])
+        store.context.insert(usdReceipt)
+
+        let jpyReceipt = Receipt(name: "Tokyo Ramen")
+        jpyReceipt.currencyCode = "JPY"
+        jpyReceipt.setPersonWhoPaid(to: mePerson)
+        jpyReceipt.addPeopleWhoParticipated(from: [mePerson, alice])
+        let ramen = ReceiptItem(name: "Ramen", price: 1500.0, amount: 1)
+        ramen.setPurchaser(to: alice)
+        jpyReceipt.addReceiptItems(from: [ramen])
+        store.context.insert(jpyReceipt)
+
+        try store.context.save()
+
+        let balances = alice.sumsOwedByCurrency(to: mePerson, rounded: false)
+        #expect(balances == [
+            CurrencyAmount(currencyCode: "USD", amount: 20.0),
+            CurrencyAmount(currencyCode: "JPY", amount: 1500.0)
+        ])
+        #expect(jpyReceipt.decimalPlaces == 0)
+        #expect(usdReceipt.decimalPlaces == 2)
+    }
+
+    @Test func subsetSharedItemChargesOnlySelectedSharers() throws {
+        let dinner = try DinnerFixture()
+        // Wine (30.00 x 1.05 = 31.50) shared only between Alice and Bob (Me excluded).
+        dinner.receipt.updateCustomSplit(for: dinner.wine,
+                                         sharedWith: [dinner.alice, dinner.bob],
+                                         splitMode: .equal,
+                                         splitValues: [:],
+                                         markSelfPaid: true)
+        // Alice: steak 31.50 + half of wine 15.75 = 47.25
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.alice), 47.25))
+        // Bob: half of wine 15.75
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob), 15.75))
+        // Me is not a sharer, so settling Alice + Bob marks wine paid.
+        dinner.receipt.toggleSettled(dinner.wine, for: dinner.alice)
+        #expect(!dinner.wine.paid)
+        dinner.receipt.toggleSettled(dinner.wine, for: dinner.bob)
+        #expect(dinner.wine.paid)
+    }
+
+    @Test func unevenSplitsBySharesPercentageAndExactAmount() throws {
+        let dinner = try DinnerFixture()
+        // Shares: Alice 2, Bob 1 on Wine (31.50 after tax/discount) -> Alice 21.00, Bob 10.50
+        dinner.receipt.updateCustomSplit(for: dinner.wine,
+                                         sharedWith: [dinner.alice, dinner.bob],
+                                         splitMode: .shares,
+                                         splitValues: [dinner.alice.id: 2, dinner.bob.id: 1],
+                                         markSelfPaid: false)
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.alice), 31.5 + 21.0))
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob), 10.5))
+
+        // Percentage: Alice 75%, Bob 25% -> 23.63 / 7.87 (exact sum 31.50)
+        dinner.receipt.updateCustomSplit(for: dinner.wine,
+                                         sharedWith: [dinner.alice, dinner.bob],
+                                         splitMode: .percentage,
+                                         splitValues: [dinner.alice.id: 75, dinner.bob.id: 25],
+                                         markSelfPaid: false)
+        let aliceWine = dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.alice) - 31.5
+        let bobWine = dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob)
+        #expect(isClose(aliceWine + bobWine, 31.5))
+        #expect(aliceWine > bobWine * 2.5)
+
+        // Exact: Alice 20, Bob 10 on 30 wine -> scaled by 1.05 -> Alice 21.00, Bob 10.50
+        dinner.receipt.updateCustomSplit(for: dinner.wine,
+                                         sharedWith: [dinner.alice, dinner.bob],
+                                         splitMode: .exact,
+                                         splitValues: [dinner.alice.id: 20, dinner.bob.id: 10],
+                                         markSelfPaid: false)
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.alice), 31.5 + 21.0))
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob), 10.5))
+    }
+
+    @Test func receiptSortOptionsSortByDateNameTotalAndUnpaid() throws {
+        let store = try InMemoryStore()
+        let r1 = Receipt(name: "Beta")
+        r1.transactionDate = Date(timeIntervalSince1970: 2000)
+        r1.addReceiptItems(from: [ReceiptItem(name: "A", price: 50.0, amount: 1)])
+        let r2 = Receipt(name: "Alpha")
+        r2.transactionDate = Date(timeIntervalSince1970: 3000)
+        let paidItem = ReceiptItem(name: "B", price: 100.0, amount: 1)
+        paidItem.paid = true
+        r2.addReceiptItems(from: [paidItem])
+        let r3 = Receipt(name: "Gamma")
+        r3.transactionDate = Date(timeIntervalSince1970: 1000)
+        r3.addReceiptItems(from: [ReceiptItem(name: "C", price: 20.0, amount: 1)])
+        for receipt in [r1, r2, r3] { store.context.insert(receipt) }
+        try store.context.save()
+
+        let list = [r1, r2, r3]
+        #expect(ReceiptSortOption.date.sort(list, ascending: false).map(\.name) == ["Alpha", "Beta", "Gamma"])
+        #expect(ReceiptSortOption.date.sort(list, ascending: true).map(\.name) == ["Gamma", "Beta", "Alpha"])
+        #expect(ReceiptSortOption.name.sort(list, ascending: true).map(\.name) == ["Alpha", "Beta", "Gamma"])
+        #expect(ReceiptSortOption.total.sort(list, ascending: false).map(\.name) == ["Alpha", "Beta", "Gamma"])
+        #expect(ReceiptSortOption.unpaid.sort(list, ascending: false).map(\.name) == ["Beta", "Gamma", "Alpha"])
+    }
 }

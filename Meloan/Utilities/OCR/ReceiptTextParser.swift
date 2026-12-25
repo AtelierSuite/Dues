@@ -23,6 +23,7 @@ enum ReceiptTextParser {
 
         return ParsedReceipt(
             merchantName: detectMerchantName(in: lines),
+            transactionDate: detectDate(in: lines),
             items: accumulator.items,
             taxes: accumulator.taxes,
             discounts: accumulator.discounts
@@ -249,6 +250,40 @@ enum ReceiptTextParser {
             let letters = line.filter { $0.isLetter }
             if letters.count >= 2 && !line.lowercased().contains("http") {
                 return line.trimmingCharacters(in: .whitespaces)
+            }
+        }
+        return nil
+    }
+
+    static func detectDate(in lines: [String]) -> Date? {
+        let patterns: [(pattern: String, formats: [String])] = [
+            (#"\b\d{4}[/\-.]\d{1,2}[/\-.]\d{1,2}\b"#, ["yyyy-MM-dd", "yyyy/MM/dd", "yyyy.MM.dd"]),
+            (#"\d{4}年\s*\d{1,2}月\s*\d{1,2}日"#, ["yyyy年M月d日"]),
+            (#"\b\d{1,2}[/\-.]\d{1,2}[/\-.]\d{4}\b"#, ["MM/dd/yyyy", "dd/MM/yyyy", "MM-dd-yyyy", "dd-MM-yyyy", "dd.MM.yyyy"]),
+            (#"\b\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2}\b"#, ["MM/dd/yy", "dd/MM/yy", "MM-dd-yy", "dd.MM.yy"]),
+            (#"\b[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}\b"#, ["MMM d, yyyy", "MMMM d, yyyy", "MMM d yyyy", "MMMM d yyyy"]),
+            (#"\b\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}\b"#, ["d MMM yyyy", "d MMMM yyyy"])
+        ]
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.isLenient = false
+        let calendar = Calendar.current
+        let earliest = calendar.date(from: DateComponents(year: 2000, month: 1, day: 1)) ?? .distantPast
+        let latest = Date.now.addingTimeInterval(86400 * 7)
+
+        for line in lines {
+            for (pattern, formats) in patterns {
+                guard let range = line.range(of: pattern, options: .regularExpression) else { continue }
+                let token = String(line[range])
+                    .replacingOccurrences(of: " ", with: " ")
+                    .replacingOccurrences(of: "年 ", with: "年")
+                    .replacingOccurrences(of: "月 ", with: "月")
+                for format in formats {
+                    formatter.dateFormat = format
+                    if let date = formatter.date(from: token), date >= earliest && date <= latest {
+                        return date
+                    }
+                }
             }
         }
         return nil

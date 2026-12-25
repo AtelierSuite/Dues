@@ -10,7 +10,13 @@ struct ReceiptItemDetailView: View {
                 HStack(alignment: .center, spacing: 16.0) {
                     Label("Receipt.Item.Price", systemImage: "tag")
                     Spacer()
-                    Text(format(receiptItem.price))
+                    Text(format(receiptItem.price, currencyCode: receiptItem.receipts?.first?.currencyCode))
+                        .foregroundStyle(.secondary)
+                }
+                HStack(alignment: .center, spacing: 16.0) {
+                    Label("Receipt.Item.Quantity", systemImage: "number")
+                    Spacer()
+                    Text(verbatim: "\(receiptItem.effectiveQuantity)")
                         .foregroundStyle(.secondary)
                 }
                 if let personWhoOrdered = receiptItem.person {
@@ -18,6 +24,13 @@ struct ReceiptItemDetailView: View {
                         Label("Receipt.Item.Orderer", systemImage: "person.crop.circle")
                         Spacer()
                         PersonRow(person: personWhoOrdered)
+                            .foregroundStyle(.secondary)
+                    }
+                } else if let receipt = receiptItem.receipts?.first {
+                    HStack(alignment: .center, spacing: 16.0) {
+                        Label("Receipt.Item.Orderer", systemImage: "person.2")
+                        Spacer()
+                        Text(receiptItem.sharerSummary(in: receipt))
                             .foregroundStyle(.secondary)
                     }
                 }
