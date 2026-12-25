@@ -69,9 +69,10 @@ struct EditReceiptItemIntent: AppIntent {
             // An item's owner has to be splitting the receipt for their share to count.
             if !receipt.contains(participant: person) {
                 receipt.addPeopleWhoParticipated(from: [person])
-                let participantIDs = Set(receipt.participants().map { $0.id })
+                let currentParticipants = receipt.participants()
                 for sharedItem in receipt.receiptItems ?? [] where sharedItem.person == nil {
-                    sharedItem.refreshSharedPaidState(participantIDs: participantIDs)
+                    let sharerIDs = Set(sharedItem.sharers(from: currentParticipants).map { $0.id })
+                    sharedItem.refreshSharedPaidState(participantIDs: sharerIDs)
                 }
             }
             receipt.reassign(item, to: person, markSelfPaid: IntentStore.marksSelfPaid)

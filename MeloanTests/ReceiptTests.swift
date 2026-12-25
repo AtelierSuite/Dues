@@ -335,4 +335,55 @@ struct ReceiptSetSettledTests {
         #expect(jpyReceipt.decimalPlaces == 0)
         #expect(usdReceipt.decimalPlaces == 2)
     }
+
+    @Test func subsetSharedItemChargesOnlySelectedSharers() throws {
+        let dinner = try DinnerFixture()
+        // Wine (30.00 x 1.05 = 31.50) shared only between Alice and Bob (Me excluded).
+        dinner.receipt.updateCustomSplit(for: dinner.wine,
+                                         sharedWith: [dinner.alice, dinner.bob],
+                                         splitMode: .equal,
+                                         splitValues: [:],
+                                         markSelfPaid: true)
+        // Alice: steak 31.50 + half of wine 15.75 = 47.25
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.alice), 47.25))
+        // Bob: half of wine 15.75
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob), 15.75))
+        // Me is not a sharer, so settling Alice + Bob marks wine paid.
+        dinner.receipt.toggleSettled(dinner.wine, for: dinner.alice)
+        #expect(!dinner.wine.paid)
+        dinner.receipt.toggleSettled(dinner.wine, for: dinner.bob)
+        #expect(dinner.wine.paid)
+    }
+
+    @Test func unevenSplitsBySharesPercentageAndExactAmount() throws {
+        let dinner = try DinnerFixture()
+        // Shares: Alice 2, Bob 1 on Wine (31.50 after tax/discount) -> Alice 21.00, Bob 10.50
+        dinner.receipt.updateCustomSplit(for: dinner.wine,
+                                         sharedWith: [dinner.alice, dinner.bob],
+                                         splitMode: .shares,
+                                         splitValues: [dinner.alice.id: 2, dinner.bob.id: 1],
+                                         markSelfPaid: false)
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.alice), 31.5 + 21.0))
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob), 10.5))
+
+        // Percentage: Alice 75%, Bob 25% -> 23.63 / 7.87 (exact sum 31.50)
+        dinner.receipt.updateCustomSplit(for: dinner.wine,
+                                         sharedWith: [dinner.alice, dinner.bob],
+                                         splitMode: .percentage,
+                                         splitValues: [dinner.alice.id: 75, dinner.bob.id: 25],
+                                         markSelfPaid: false)
+        let aliceWine = dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.alice) - 31.5
+        let bobWine = dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob)
+        #expect(isClose(aliceWine + bobWine, 31.5))
+        #expect(aliceWine > bobWine * 2.5)
+
+        // Exact: Alice 20, Bob 10 on 30 wine -> scaled by 1.05 -> Alice 21.00, Bob 10.50
+        dinner.receipt.updateCustomSplit(for: dinner.wine,
+                                         sharedWith: [dinner.alice, dinner.bob],
+                                         splitMode: .exact,
+                                         splitValues: [dinner.alice.id: 20, dinner.bob.id: 10],
+                                         markSelfPaid: false)
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.alice), 31.5 + 21.0))
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob), 10.5))
+    }
 }

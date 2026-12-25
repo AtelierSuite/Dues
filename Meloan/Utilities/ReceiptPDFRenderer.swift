@@ -149,7 +149,7 @@ struct ReceiptPDFRenderer {
             }
             minY += personNameSize.height + 10.0
         } else {
-            let sharedNameSize = drawLeadingSecondaryText(NSLocalizedString("Shared.Shared", comment: ""),
+            let sharedNameSize = drawLeadingSecondaryText(item.sharerSummary(in: receipt),
                                                           x: minX + 26.0, y: minY)
             drawImage(UIImage(named: "Profile.Shared.Circle")!,
                       x: minX, y: minY + (sharedNameSize.height / 2) - 8.0)

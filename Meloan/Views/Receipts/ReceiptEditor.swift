@@ -432,18 +432,37 @@ struct ReceiptEditor: View {
             receipt.receiptItems?.removeAll { $0.id == existingItem.id }
             modelContext.delete(existingItem)
         }
+        let allParticipants = receipt.participants()
+        let allParticipantIDs = Set(allParticipants.map { $0.id })
         for draftItem in draft.receiptItems {
+            let targetItem: ReceiptItem
             if let existingItem = existingItems.first(where: { $0.id == draftItem.id }) {
                 existingItem.name = draftItem.name
                 existingItem.price = draftItem.price
                 existingItem.amount = max(draftItem.amount, 1)
                 existingItem.person = draftItem.person
+                targetItem = existingItem
             } else {
                 let newItem = ReceiptItem(name: draftItem.name, price: draftItem.price,
                                           amount: max(draftItem.amount, 1))
                 newItem.id = draftItem.id
                 newItem.person = draftItem.person
                 receipt.addReceiptItems(from: [newItem])
+                targetItem = newItem
+            }
+            if draftItem.person == nil {
+                let validSharers = draftItem.sharedWith.filter { allParticipantIDs.contains($0.id) }
+                if validSharers.isEmpty || Set(validSharers.map { $0.id }) == allParticipantIDs {
+                    targetItem.sharedWith = []
+                } else {
+                    targetItem.sharedWith = validSharers
+                }
+                targetItem.splitMode = draftItem.splitMode == .equal ? "" : draftItem.splitMode.rawValue
+                targetItem.splitValues = draftItem.splitMode == .equal ? [:] : draftItem.splitValues
+            } else {
+                targetItem.sharedWith = []
+                targetItem.splitMode = ""
+                targetItem.splitValuesJSON = ""
             }
         }
 
@@ -500,10 +519,11 @@ struct ReceiptEditor: View {
         if markSelfPaid && (isNewReceipt || payerChanged) {
             receipt.setLenderItemsPaid()
         }
-        // Keep shared items' paid flags consistent with the edited participant list.
-        let participantIDs = Set(receipt.participants().map { $0.id })
+        let currentParticipants = receipt.participants()
         for item in receipt.receiptItems ?? [] where item.person == nil {
-            item.refreshSharedPaidState(participantIDs: participantIDs)
+            let sharerIDs = Set(item.sharers(from: currentParticipants).map { $0.id })
+            item.peopleWhoPaid?.removeAll { !sharerIDs.contains($0.id) }
+            item.refreshSharedPaidState(participantIDs: sharerIDs)
         }
         receipt.applyAutoCharges(autoChargeSettings, in: modelContext)
         do {

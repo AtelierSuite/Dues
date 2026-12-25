@@ -25,7 +25,7 @@ extension Receipt {
         if !items.isEmpty {
             lines.append(NSLocalizedString("Receipt.PurchasedItems", comment: ""))
             for item in items {
-                let assignee = item.person?.name ?? NSLocalizedString("Shared.Shared", comment: "")
+                let assignee = item.sharerSummary(in: self)
                 lines.append("  \(item.displayNameWithQuantity) - \(format(item.price, currencyCode: currencyCode)) [\(assignee)]")
             }
             lines.append("")

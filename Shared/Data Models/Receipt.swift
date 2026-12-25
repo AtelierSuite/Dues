@@ -136,14 +136,16 @@ extension Receipt {
         let resolvedPlaces = places ?? decimalPlaces
         guard (personWhoPaid?.id ?? "") == lender.id && contains(participant: borrower) else { return .zero }
         let splitters = splitOrder()
-        let borrowerIndex = splitters.firstIndex(where: { $0.id == borrower.id })
         return itemCosts(places: resolvedPlaces).reduce(into: Int64.zero) { partialResult, entry in
             if let itemPerson = entry.item.person {
                 if itemPerson.id == borrower.id, !entry.item.paid {
                     partialResult += entry.cost
                 }
-            } else if let borrowerIndex, !entry.item.personHasPaid(borrower) {
-                partialResult += Money.split(entry.cost, into: splitters.count)[borrowerIndex]
+            } else if !entry.item.personHasPaid(borrower) {
+                if let share = entry.item.allocatedCosts(for: entry.cost, orderedParticipants: splitters)
+                    .first(where: { $0.person.id == borrower.id }) {
+                    partialResult += share.cost
+                }
             }
         }
     }
@@ -234,31 +236,59 @@ extension Receipt {
 
     func setLenderItemsPaid() {
         guard let personWhoPaid = personWhoPaid else { return }
-        let participantIDs = Set(participants().map { $0.id })
+        let allParticipants = participants()
         for item in receiptItems ?? [] where item.person?.id == personWhoPaid.id {
             item.paid = true
         }
         for item in receiptItems ?? [] where item.person == nil {
-            // addPersonWhoPaid is now idempotent, but guard anyway for clarity.
-            if !item.personHasPaid(personWhoPaid) {
+            let itemSharers = item.sharers(from: allParticipants)
+            let sharerIDs = Set(itemSharers.map { $0.id })
+            if sharerIDs.contains(personWhoPaid.id), !item.personHasPaid(personWhoPaid) {
                 item.addPersonWhoPaid(from: [personWhoPaid])
             }
-            item.refreshSharedPaidState(participantIDs: participantIDs)
+            item.refreshSharedPaidState(participantIDs: sharerIDs)
         }
     }
 
     func reassign(_ item: ReceiptItem, to person: Person?, markSelfPaid: Bool) {
-        guard item.person?.id != person?.id else { return }
+        guard item.person?.id != person?.id || (person == nil && item.hasCustomSplit) else { return }
         item.person = person
+        item.sharedWith?.removeAll()
+        item.splitMode = ""
+        item.splitValuesJSON = ""
         item.peopleWhoPaid?.removeAll()
         if let person = person {
             item.paid = markSelfPaid && person.id == personWhoPaid?.id
         } else {
-            if markSelfPaid, let personWhoPaid = personWhoPaid {
+            let sharerIDs = Set(item.sharers(from: participants()).map { $0.id })
+            if markSelfPaid, let personWhoPaid = personWhoPaid, sharerIDs.contains(personWhoPaid.id) {
                 item.addPersonWhoPaid(from: [personWhoPaid])
             }
-            item.refreshSharedPaidState(participantIDs: Set(participants().map { $0.id }))
+            item.refreshSharedPaidState(participantIDs: sharerIDs)
         }
+    }
+
+    func updateCustomSplit(for item: ReceiptItem, sharedWith: [Person],
+                           splitMode: ItemSplitMode, splitValues: [String: Double],
+                           markSelfPaid: Bool) {
+        item.person = nil
+        let allParticipants = participants()
+        let allIDs = Set(allParticipants.map { $0.id })
+        let chosen = sharedWith.filter { allIDs.contains($0.id) }
+        if chosen.isEmpty || Set(chosen.map { $0.id }) == allIDs {
+            item.sharedWith = []
+        } else {
+            item.sharedWith = chosen
+        }
+        item.splitMode = splitMode == .equal ? "" : splitMode.rawValue
+        item.splitValues = splitMode == .equal ? [:] : splitValues
+        let sharerIDs = Set(item.sharers(from: allParticipants).map { $0.id })
+        item.peopleWhoPaid?.removeAll { !sharerIDs.contains($0.id) }
+        if markSelfPaid, let personWhoPaid, sharerIDs.contains(personWhoPaid.id),
+           !item.personHasPaid(personWhoPaid) {
+            item.addPersonWhoPaid(from: [personWhoPaid])
+        }
+        item.refreshSharedPaidState(participantIDs: sharerIDs)
     }
 
     func toggleSettled(_ item: ReceiptItem) {
@@ -266,25 +296,21 @@ extension Receipt {
             item.paid.toggle()
             return
         }
-        let participantList = participants()
-        let participantIDs = Set(participantList.map { $0.id })
+        let sharerList = item.sharers(from: participants())
+        let sharerIDs = Set(sharerList.map { $0.id })
         let paidIDs = Set((item.peopleWhoPaid ?? []).map { $0.id })
-        let allPaid = !participantIDs.isEmpty && participantIDs.isSubset(of: paidIDs)
+        let allPaid = !sharerIDs.isEmpty && sharerIDs.isSubset(of: paidIDs)
         if allPaid {
-            // Clear the borrowers, but keep the payer settled — they paid the bill.
             item.peopleWhoPaid?.removeAll()
-            if let personWhoPaid = personWhoPaid {
+            if let personWhoPaid = personWhoPaid, sharerIDs.contains(personWhoPaid.id) {
                 item.addPersonWhoPaid(from: [personWhoPaid])
             }
         } else {
-            item.addPersonWhoPaid(from: participantList)
+            item.addPersonWhoPaid(from: sharerList)
         }
-        item.refreshSharedPaidState(participantIDs: participantIDs)
+        item.refreshSharedPaidState(participantIDs: sharerIDs)
     }
 
-    /// Marks an item paid or unpaid, without toggling, so repeating the request is harmless.
-    /// For a shared item, `person` settles just their share; without one, every participant's
-    /// share is settled, or, when marking unpaid, cleared except for the payer's.
     func setSettled(_ item: ReceiptItem, paid: Bool, for person: Person? = nil) {
         if item.person != nil {
             if person == nil || person?.id == item.person?.id {
@@ -292,29 +318,36 @@ extension Receipt {
             }
             return
         }
+        let sharerList = item.sharers(from: participants())
+        let sharerIDs = Set(sharerList.map { $0.id })
         if let person {
+            guard sharerIDs.contains(person.id) else { return }
             if paid {
                 item.addPersonWhoPaid(from: [person])
             } else {
                 item.removePersonWhoPaid(withID: person.id)
             }
         } else if paid {
-            item.addPersonWhoPaid(from: participants())
+            item.addPersonWhoPaid(from: sharerList)
         } else {
             item.peopleWhoPaid?.removeAll()
-            if let personWhoPaid {
+            if let personWhoPaid, sharerIDs.contains(personWhoPaid.id) {
                 item.addPersonWhoPaid(from: [personWhoPaid])
             }
         }
-        item.refreshSharedPaidState(participantIDs: Set(participants().map { $0.id }))
+        item.refreshSharedPaidState(participantIDs: sharerIDs)
     }
 
-    /// Settles every item on the receipt, or only what `person` owes on it.
     func setSettled(paid: Bool, for person: Person? = nil) {
+        let allParticipants = participants()
         for item in receiptItems ?? [] {
             if let person {
-                if let itemPerson = item.person, itemPerson.id != person.id { continue }
-                if item.person == nil && !contains(participant: person) { continue }
+                if let itemPerson = item.person {
+                    if itemPerson.id != person.id { continue }
+                } else {
+                    let sharerIDs = Set(item.sharers(from: allParticipants).map { $0.id })
+                    if !sharerIDs.contains(person.id) { continue }
+                }
             }
             setSettled(item, paid: paid, for: person)
         }
@@ -325,12 +358,14 @@ extension Receipt {
             item.paid.toggle()
             return
         }
+        let sharerIDs = Set(item.sharers(from: participants()).map { $0.id })
+        guard sharerIDs.contains(person.id) else { return }
         if item.personHasPaid(person) {
             item.removePersonWhoPaid(withID: person.id)
         } else {
             item.addPersonWhoPaid(from: [person])
         }
-        item.refreshSharedPaidState(participantIDs: Set(participants().map { $0.id }))
+        item.refreshSharedPaidState(participantIDs: sharerIDs)
     }
 }
 

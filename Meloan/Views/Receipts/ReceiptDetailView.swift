@@ -11,6 +11,7 @@ struct ReceiptDetailView: View {
     @State var confettiCounter: Int = 0
     @State var isSharing: Bool = false
     @State var isReceiptImagePresented: Bool = false
+    @State var itemForSplitEditor: ReceiptItem?
 
     var body: some View {
         List {
@@ -31,6 +32,28 @@ struct ReceiptDetailView: View {
         .sheet(isPresented: $isReceiptImagePresented) {
             if let imageData = receipt.receiptImageData, let uiImage = UIImage(data: imageData) {
                 ReceiptImageViewer(image: uiImage, title: receipt.name)
+            }
+        }
+        .sheet(item: $itemForSplitEditor) { item in
+            NavigationStack {
+                ReceiptItemSplitEditor(
+                    itemName: item.name,
+                    itemPrice: item.price,
+                    participants: receipt.participants(),
+                    currencyCode: receipt.currencyCode,
+                    initialSharedWith: item.sharedWith ?? [],
+                    initialSplitMode: item.effectiveSplitMode,
+                    initialSplitValues: item.splitValues
+                ) { chosen, mode, values in
+                    if chosen.count == 1 && mode == .equal {
+                        receipt.reassign(item, to: chosen[0], markSelfPaid: markSelfPaid)
+                    } else {
+                        receipt.updateCustomSplit(for: item, sharedWith: chosen, splitMode: mode,
+                                                  splitValues: values, markSelfPaid: markSelfPaid)
+                    }
+                    try? modelContext.save()
+                    afterSettlementChange()
+                }
             }
         }
         .toolbar {
@@ -64,7 +87,6 @@ struct ReceiptDetailView: View {
         let discountItems = receipt.discountItems()
         let taxItems = receipt.taxItems()
         let participants = receipt.participants()
-        let participantIDs = Set(participants.map { $0.id })
         let totals = receipt.totals()
         Section {
             if let personWhoPaid = receipt.personWhoPaid {
@@ -148,6 +170,14 @@ struct ReceiptDetailView: View {
                                 Image("Profile.Shared.Circle")
                                 Text("Shared.Shared")
                             }
+                            if participants.count >= 2 {
+                                Button {
+                                    itemForSplitEditor = item
+                                } label: {
+                                    Label("Receipt.Split.Customize", systemImage: "slider.horizontal.3")
+                                }
+                            }
+                            Divider()
                             ForEach(participants) { person in
                                 Button {
                                     reassign(item, to: person)
@@ -158,8 +188,7 @@ struct ReceiptDetailView: View {
                         } label: {
                             PersonAvatar(person: item.person, size: 32.0)
                         }
-                        settlementControl(for: item, participants: participants,
-                                          participantIDs: participantIDs)
+                        settlementControl(for: item, participants: participants)
                     }
                 }
             } header: {
@@ -210,20 +239,21 @@ struct ReceiptDetailView: View {
     }
 
     @ViewBuilder
-    func settlementControl(for item: ReceiptItem, participants: [Person],
-                           participantIDs: Set<String>) -> some View {
+    func settlementControl(for item: ReceiptItem, participants: [Person]) -> some View {
+        let sharers = item.sharers(from: participants)
+        let sharerIDs = Set(sharers.map { $0.id })
         if item.person != nil {
             Button {
                 receipt.toggleSettled(item)
                 afterSettlementChange()
             } label: {
-                settlementRowLabel(for: item, participantIDs: participantIDs)
+                settlementRowLabel(for: item, sharerIDs: sharerIDs)
             }
             .accessibilityHint(Text("Receipt.Item.Settle.Hint"))
         } else {
             Menu {
                 Section {
-                    ForEach(participants) { person in
+                    ForEach(sharers) { person in
                         Button {
                             receipt.toggleSettled(item, for: person)
                             afterSettlementChange()
@@ -251,28 +281,36 @@ struct ReceiptDetailView: View {
                     }
                 }
             } label: {
-                settlementRowLabel(for: item, participantIDs: participantIDs)
+                settlementRowLabel(for: item, sharerIDs: sharerIDs)
             }
         }
     }
 
     @ViewBuilder
-    func settlementRowLabel(for item: ReceiptItem, participantIDs: Set<String>) -> some View {
-        HStack(alignment: .center, spacing: 8.0) {
-            ReceiptItemRow(name: item.name, price: item.price,
-                           quantity: item.effectiveQuantity, currencyCode: receipt.currencyCode)
-                .strikethrough(item.paid)
-                .multilineTextAlignment(.leading)
-            if item.person == nil {
-                let paidCount = sharedPaidCount(for: item, participantIDs: participantIDs)
-                let total = participantIDs.count
-                if paidCount > 0 && !item.paid {
-                    Text(verbatim: "\(paidCount)/\(total)")
-                        .font(.caption2)
-                        .monospaced()
-                        .foregroundStyle(.secondary)
-                        .accessibilityLabel(Text(settledCountAccessibility(paid: paidCount, total: total)))
+    func settlementRowLabel(for item: ReceiptItem, sharerIDs: Set<String>) -> some View {
+        VStack(alignment: .leading, spacing: 2.0) {
+            HStack(alignment: .center, spacing: 8.0) {
+                ReceiptItemRow(name: item.name, price: item.price,
+                               quantity: item.effectiveQuantity, currencyCode: receipt.currencyCode)
+                    .strikethrough(item.paid)
+                    .multilineTextAlignment(.leading)
+                if item.person == nil {
+                    let paidCount = sharedPaidCount(for: item, participantIDs: sharerIDs)
+                    let total = sharerIDs.count
+                    if paidCount > 0 && !item.paid {
+                        Text(verbatim: "\(paidCount)/\(total)")
+                            .font(.caption2)
+                            .monospaced()
+                            .foregroundStyle(.secondary)
+                            .accessibilityLabel(Text(settledCountAccessibility(paid: paidCount, total: total)))
+                    }
                 }
+            }
+            if item.hasCustomSplit {
+                Text(item.sharerSummary(in: receipt))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
         }
     }

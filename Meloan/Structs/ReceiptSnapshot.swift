@@ -11,6 +11,9 @@ struct ReceiptSnapshot {
         let paid: Bool
         let personID: String?
         let paidByIDs: [String]
+        let sharedWithIDs: [String]
+        let splitMode: String
+        let splitValuesJSON: String
         let dateAdded: Date
     }
 
@@ -54,7 +57,11 @@ struct ReceiptSnapshot {
         items = receipt.items(sorted: false).map { item in
             Item(id: item.id, name: item.name, price: item.price, amount: item.amount,
                  paid: item.paid, personID: item.person?.id,
-                 paidByIDs: (item.peopleWhoPaid ?? []).map { $0.id }, dateAdded: item.dateAdded)
+                 paidByIDs: (item.peopleWhoPaid ?? []).map { $0.id },
+                 sharedWithIDs: (item.sharedWith ?? []).map { $0.id },
+                 splitMode: item.splitMode,
+                 splitValuesJSON: item.splitValuesJSON,
+                 dateAdded: item.dateAdded)
         }
         taxes = receipt.taxItems(sorted: false).map {
             Tax(id: $0.id, name: $0.name, price: $0.price, dateAdded: $0.dateAdded)
@@ -87,6 +94,9 @@ struct ReceiptSnapshot {
             item.paid = snapshot.paid
             item.person = person(snapshot.personID)
             item.peopleWhoPaid = snapshot.paidByIDs.compactMap { person($0) }
+            item.sharedWith = snapshot.sharedWithIDs.compactMap { person($0) }
+            item.splitMode = snapshot.splitMode
+            item.splitValuesJSON = snapshot.splitValuesJSON
             receipt.addReceiptItems(from: [item])
         }
         for snapshot in taxes {

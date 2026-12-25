@@ -62,7 +62,7 @@ struct ReceiptExportView: View {
                                 Image("Profile.Shared.Circle")
                                     .resizable()
                                     .frame(width: 16.0, height: 16.0)
-                                Text(NSLocalizedString("Shared.Shared", comment: ""))
+                                Text(item.sharerSummary(in: receipt))
                                     .foregroundStyle(.gray)
                             }
                         }

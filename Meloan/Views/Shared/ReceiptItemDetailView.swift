@@ -26,6 +26,13 @@ struct ReceiptItemDetailView: View {
                         PersonRow(person: personWhoOrdered)
                             .foregroundStyle(.secondary)
                     }
+                } else if let receipt = receiptItem.receipts?.first {
+                    HStack(alignment: .center, spacing: 16.0) {
+                        Label("Receipt.Item.Orderer", systemImage: "person.2")
+                        Spacer()
+                        Text(receiptItem.sharerSummary(in: receipt))
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 HStack(alignment: .center, spacing: 16.0) {
                     Label("Receipt.Item.Paid", systemImage: "checkmark.circle")
