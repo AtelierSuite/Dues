@@ -17,6 +17,8 @@ struct MainTabView: View {
     @AppStorage(wrappedValue: 0, "LaunchCount", store: .standard) var launchCount: Int
     @Query var people: [Person]
 
+    private static var hasRecordedLaunch = false
+
     var body: some View {
         TabView(selection: $tabManager.selectedTab) {
             Tab("TabTitle.Receipts", systemImage: "receipt", value: TabType.receipts) {
@@ -53,10 +55,13 @@ struct MainTabView: View {
                 .displayFrequency(.immediate),
                 .datastoreLocation(.applicationDefault)
             ])
-            launchCount += 1
-            if launchCount > 2 && !hasReviewBeenPrompted {
-                requestReview()
-                hasReviewBeenPrompted = true
+            if !Self.hasRecordedLaunch {
+                Self.hasRecordedLaunch = true
+                launchCount += 1
+                if launchCount > 2 && !hasReviewBeenPrompted {
+                    requestReview()
+                    hasReviewBeenPrompted = true
+                }
             }
         }
         .onReceive(tabManager.$selectedTab, perform: { newValue in

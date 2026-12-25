@@ -7,10 +7,11 @@ import SwiftUI
 struct MoreManageDataView: View {
 
     @Environment(\.modelContext) var modelContext
+    @EnvironmentObject var navigationManager: NavigationManager
+    @EnvironmentObject var containerManager: ModelContainerManager
     @ObservedObject var syncMonitor = SyncMonitor.shared
     @AppStorage(wrappedValue: true, "EnableCloudSync", store: defaults) var enableCloudSync: Bool
     @AppStorage(wrappedValue: false, "SampleDataCreated", store: defaults) var sampleDataCreated: Bool
-    @State var isRestartAlertPresented: Bool = false
 
     var body: some View {
         List {
@@ -107,12 +108,11 @@ struct MoreManageDataView: View {
             }
         }
         .onChange(of: enableCloudSync) { _, _ in
-            isRestartAlertPresented = true
-        }
-        .alert("More.Data.Sync.RestartRequired.Title", isPresented: $isRestartAlertPresented) {
-            Button("Shared.OK") { }
-        } message: {
-            Text("More.Data.Sync.RestartRequired.Message")
+            try? modelContext.save()
+            navigationManager.popAll()
+            containerManager.reload()
+            navigationManager.push(.moreData, for: .more)
+            DuesApp.reloadWidget()
         }
         .navigationTitle("ViewTitle.Data")
     }

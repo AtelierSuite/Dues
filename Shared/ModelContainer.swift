@@ -1,15 +1,38 @@
+import Combine
 import Foundation
 import SwiftData
 
-var sharedModelContainer: ModelContainer = {
-    newContainer()
-}()
+@MainActor
+final class ModelContainerManager: ObservableObject {
+
+    static let shared = ModelContainerManager()
+
+    @Published private(set) var container: ModelContainer
+    @Published private(set) var generation = UUID()
+
+    private let makeContainer: () -> ModelContainer
+
+    init(makeContainer: @escaping () -> ModelContainer = newContainer) {
+        self.makeContainer = makeContainer
+        self.container = makeContainer()
+    }
+
+    func reload() {
+        try? container.mainContext.save()
+        container = makeContainer()
+        generation = UUID()
+    }
+}
+
+@MainActor
+var sharedModelContainer: ModelContainer {
+    ModelContainerManager.shared.container
+}
 
 func isCloudSyncEnabled() -> Bool {
     return defaults.object(forKey: "EnableCloudSync") == nil || defaults.bool(forKey: "EnableCloudSync")
 }
 
-/// Whether this code is running inside an app extension (e.g. the widget extension) rather than the app.
 private var isRunningInExtension: Bool {
     Bundle.main.bundleURL.pathExtension == "appex"
 }
@@ -27,7 +50,6 @@ func newContainer() -> ModelContainer {
                                            configurations: [cloudConfiguration]) {
         return container
     }
-    // Fallback: local store without CloudKit.
     let localConfiguration = ModelConfiguration(schema: schema,
                                                 isStoredInMemoryOnly: false,
                                                 cloudKitDatabase: .none)
@@ -36,7 +58,6 @@ func newContainer() -> ModelContainer {
                                            configurations: [localConfiguration]) {
         return container
     }
-    // Last resort: in-memory store so the app still launches.
     do {
         let memoryConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         return try ModelContainer(for: schema,

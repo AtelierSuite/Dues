@@ -9,6 +9,7 @@ struct DuesApp: App {
     @StateObject var tabManager: TabManager
     @StateObject var navigationManager: NavigationManager
     @StateObject var toastManager = ToastManager()
+    @StateObject var containerManager = ModelContainerManager.shared
 
     init() {
         // Shared with intents, so Open Receipt can switch tabs and push the receipt.
@@ -28,11 +29,13 @@ struct DuesApp: App {
     var body: some Scene {
         WindowGroup {
             MainTabView()
+                .id(containerManager.generation)
+                .modelContainer(ScreenshotScreen.current?.modelContainer ?? containerManager.container)
                 .environmentObject(tabManager)
                 .environmentObject(navigationManager)
                 .environmentObject(toastManager)
+                .environmentObject(containerManager)
         }
-        .modelContainer(ScreenshotScreen.current?.modelContainer ?? sharedModelContainer)
     }
 
     static func reloadWidget() {

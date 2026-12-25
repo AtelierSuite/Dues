@@ -43,4 +43,23 @@ struct SchemaMigrationTests {
         #expect(receipts.first?.items().first?.name == "Latte")
         #expect(receipts.first?.items().first?.amount == 2)
     }
+
+    @MainActor
+    @Test func containerManagerReloadsContainerAndUpdatesGeneration() throws {
+        var buildCount = 0
+        let manager = ModelContainerManager {
+            buildCount += 1
+            let schema = Schema(versionedSchema: CurrentSchema.self)
+            let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+            return try! ModelContainer(for: schema, migrationPlan: DuesMigrationPlan.self, configurations: [config])
+        }
+        let initialContainer = manager.container
+        let initialGeneration = manager.generation
+        #expect(buildCount == 1)
+
+        manager.reload()
+        #expect(buildCount == 2)
+        #expect(manager.container !== initialContainer)
+        #expect(manager.generation != initialGeneration)
+    }
 }
