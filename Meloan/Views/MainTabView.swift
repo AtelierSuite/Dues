@@ -77,8 +77,7 @@ struct MainTabView: View {
                 return
             }
             if event.endDate != nil && event.type == .import {
-                // @Query views refetch on CloudKit import, but discounts synced from older
-                // versions arrive without an ID.
+                Person.deduplicateMe(in: modelContext)
                 DiscountItem.repairDuplicateIDs(in: modelContext)
             }
         }
@@ -94,15 +93,14 @@ struct MainTabView: View {
     }
 
     func createMePerson() {
-        if !people.contains(where: { $0.id == "ME" }) {
+        if let mePerson = Person.deduplicateMe(in: modelContext) {
+            mePerson.name = NSLocalizedString("People.Me", comment: "")
+        } else {
             let mePerson = Person(name: NSLocalizedString("People.Me", comment: ""))
             mePerson.id = "ME"
             mePerson.photo = UIImage(named: "Profile.Me.Circle")!.pngData()
             modelContext.insert(mePerson)
-        } else {
-            if let mePerson = people.first(where: { $0.id == "ME" }) {
-                mePerson.name = NSLocalizedString("People.Me", comment: "")
-            }
+            try? modelContext.save()
         }
     }
 

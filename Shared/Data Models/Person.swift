@@ -50,4 +50,44 @@ extension Person {
         }
         return nil
     }
+
+    @discardableResult
+    static func deduplicateMe(in modelContext: ModelContext) -> Person? {
+        let descriptor = FetchDescriptor<Person>(
+            predicate: #Predicate { $0.id == "ME" },
+            sortBy: [SortDescriptor(\.dateAdded, order: .forward)]
+        )
+        guard let mePeople = try? modelContext.fetch(descriptor), !mePeople.isEmpty else {
+            return nil
+        }
+        let canonical = mePeople[0]
+        guard mePeople.count > 1 else { return canonical }
+
+        for duplicate in mePeople.dropFirst() {
+            if canonical.photo == nil, let duplicatePhoto = duplicate.photo {
+                canonical.photo = duplicatePhoto
+            }
+            for receipt in Array(duplicate.receiptsPaid ?? []) {
+                receipt.personWhoPaid = canonical
+            }
+            for receipt in Array(duplicate.receiptsParticipated ?? []) {
+                receipt.peopleWhoParticipated?.removeAll { $0 === duplicate }
+                if !(receipt.peopleWhoParticipated?.contains { $0 === canonical } ?? false) {
+                    receipt.peopleWhoParticipated?.append(canonical)
+                }
+            }
+            for item in Array(duplicate.receiptItemsOwned ?? []) {
+                item.person = canonical
+            }
+            for item in Array(duplicate.receiptItemsPaid ?? []) {
+                item.peopleWhoPaid?.removeAll { $0 === duplicate }
+                if !(item.peopleWhoPaid?.contains { $0 === canonical } ?? false) {
+                    item.peopleWhoPaid?.append(canonical)
+                }
+            }
+            modelContext.delete(duplicate)
+        }
+        try? modelContext.save()
+        return canonical
+    }
 }
