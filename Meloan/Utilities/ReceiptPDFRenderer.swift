@@ -213,7 +213,7 @@ struct ReceiptPDFRenderer {
 
     func drawPriceText(_ price: Double, font: UIFont = .monospacedSystemFont(ofSize: 16.0, weight: .regular),
                        x: Double, y: Double) -> CGSize {
-        let formattedText = format(price)
+        let formattedText = format(price, currencyCode: receipt.currencyCode)
         return drawTrailingText(formattedText, font: font, x: x, y: y)
     }
 

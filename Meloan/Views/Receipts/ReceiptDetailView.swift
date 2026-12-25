@@ -83,6 +83,14 @@ struct ReceiptDetailView: View {
                 Text(receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted))
                     .foregroundStyle(.secondary)
             }
+            if let code = receipt.currencyCode, !code.isEmpty {
+                HStack(alignment: .center, spacing: 16.0) {
+                    Label("Receipt.Currency", systemImage: "banknote")
+                    Spacer()
+                    Text(NSLocalizedString("Currency.\(code)", comment: ""))
+                        .foregroundStyle(.secondary)
+                }
+            }
             if !receipt.notes.isEmpty {
                 VStack(alignment: .leading, spacing: 6.0) {
                     Label("Receipt.Notes", systemImage: "note.text")
@@ -119,12 +127,13 @@ struct ReceiptDetailView: View {
                         if let owed = receipt.personWhoPaid.map({ receipt.roundedSumOwed(to: $0, for: person) }),
                            owed > 0 {
                             Spacer()
-                            Text(format(owed)).font(.subheadline).monospaced().foregroundStyle(.secondary)
+                            Text(format(owed, currencyCode: receipt.currencyCode))
+                                .font(.subheadline).monospaced().foregroundStyle(.secondary)
                         }
                     }
                 }
             }
-            RoundingRow(difference: receipt.roundingDifference())
+            RoundingRow(difference: receipt.roundingDifference(), currencyCode: receipt.currencyCode)
         } header: {
             Text("Receipt.Participants")
         }
@@ -161,7 +170,7 @@ struct ReceiptDetailView: View {
                     Text("Receipt.Total")
                         .font(.body)
                     Spacer()
-                    Text(format(totals.items))
+                    Text(format(totals.items, currencyCode: receipt.currencyCode))
                         .font(.subheadline)
                         .monospaced()
                 }
@@ -172,7 +181,7 @@ struct ReceiptDetailView: View {
         if !discountItems.isEmpty {
             Section {
                 ForEach(discountItems) { item in
-                    ReceiptItemRow(name: item.name, price: item.price)
+                    ReceiptItemRow(name: item.name, price: item.price, currencyCode: receipt.currencyCode)
                 }
             } header: {
                 Text("Receipt.Discounts")
@@ -181,7 +190,7 @@ struct ReceiptDetailView: View {
         if !taxItems.isEmpty {
             Section {
                 ForEach(taxItems) { item in
-                    ReceiptItemRow(name: item.name, price: item.price)
+                    ReceiptItemRow(name: item.name, price: item.price, currencyCode: receipt.currencyCode)
                 }
             } header: {
                 Text("Receipt.Taxes")
@@ -250,7 +259,7 @@ struct ReceiptDetailView: View {
     @ViewBuilder
     func settlementRowLabel(for item: ReceiptItem, participantIDs: Set<String>) -> some View {
         HStack(alignment: .center, spacing: 8.0) {
-            ReceiptItemRow(name: item.name, price: item.price)
+            ReceiptItemRow(name: item.name, price: item.price, currencyCode: receipt.currencyCode)
                 .strikethrough(item.paid)
                 .multilineTextAlignment(.leading)
             if item.person == nil {

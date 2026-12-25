@@ -25,12 +25,13 @@ struct ReceiptItemEntity: AppEntity {
     var receiptName: String
 
     var receiptID: String?
+    var currencyCode: String?
 
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Receipt Item")
     static var defaultQuery = ReceiptItemQuery()
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(name)", subtitle: "\(receiptName) · \(format(price))")
+        DisplayRepresentation(title: "\(name)", subtitle: "\(receiptName) · \(format(price, currencyCode: currencyCode))")
     }
 
     init(from item: ReceiptItem) {
@@ -43,6 +44,7 @@ struct ReceiptItemEntity: AppEntity {
         self.personName = item.person?.name
         self.receiptName = receipt?.name ?? ""
         self.receiptID = receipt?.id
+        self.currencyCode = receipt?.currencyCode
     }
 }
 

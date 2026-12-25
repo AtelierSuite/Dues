@@ -54,7 +54,8 @@ struct ReceiptItemsWidgetView: View {
                                 ReceiptItemWidgetRow(isShared: item.person == nil,
                                                      photoData: item.person?.photo,
                                                      name: item.name,
-                                                     price: item.price)
+                                                     price: item.price,
+                                                     currencyCode: receipt.currencyCode)
                                     .strikethrough(item.paid)
                             }
                             .buttonStyle(.plain)
@@ -65,7 +66,7 @@ struct ReceiptItemsWidgetView: View {
                     HStack(alignment: .center, spacing: 8.0) {
                         Text("Widget.Total.Large")
                         Spacer()
-                        Text(format(receipt.sum()))
+                        Text(format(receipt.sum(), currencyCode: receipt.currencyCode))
                     }
                     .font(.system(size: 14.0))
                     .monospaced()
@@ -99,7 +100,8 @@ struct ReceiptItemsWidgetView: View {
                                             ReceiptItemWidgetRow(isShared: item.person == nil,
                                                                  photoData: item.person?.photo,
                                                                  name: item.name,
-                                                                 price: item.price)
+                                                                 price: item.price,
+                                                                 currencyCode: receipt.currencyCode)
                                             .strikethrough(item.paid)
                                         }
                                         .buttonStyle(.plain)
@@ -121,6 +123,7 @@ struct ReceiptItemWidgetRow: View {
     var photoData: Data?
     var name: String
     var price: Double
+    var currencyCode: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8.0) {
@@ -143,7 +146,7 @@ struct ReceiptItemWidgetRow: View {
                 .clipShape(Circle())
                 Text(name)
                 Spacer()
-                Text(format(price))
+                Text(format(price, currencyCode: currencyCode))
                     .foregroundStyle(.secondary)
             }
             .font(.system(size: 14.0))

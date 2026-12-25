@@ -10,7 +10,7 @@ struct ReceiptItemDetailView: View {
                 HStack(alignment: .center, spacing: 16.0) {
                     Label("Receipt.Item.Price", systemImage: "tag")
                     Spacer()
-                    Text(format(receiptItem.price))
+                    Text(format(receiptItem.price, currencyCode: receiptItem.receipts?.first?.currencyCode))
                         .foregroundStyle(.secondary)
                 }
                 if let personWhoOrdered = receiptItem.person {

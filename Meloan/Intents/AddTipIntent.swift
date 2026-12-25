@@ -63,17 +63,19 @@ struct AddTipIntent: AppIntent {
         switch method {
         case .percentage:
             amount = Gratuity.amount(percentage: percentage,
-                                     of: receipt.sumOfItems() - receipt.sumOfDiscount())
+                                     of: receipt.sumOfItems() - receipt.sumOfDiscount(),
+                                     currencyCode: receipt.currencyCode)
         case .roundUp:
             if let roundUpTarget {
                 amount = roundUpTarget - totalBeforeTip
             } else {
-                let currencyCode = defaults.string(forKey: "CurrencySymbol") ?? ""
-                amount = Gratuity.roundUpOptions(total: totalBeforeTip, currencyCode: currencyCode)
+                amount = Gratuity.roundUpOptions(total: totalBeforeTip, currencyCode: receipt.effectiveCurrencyCode)
                     .first?.tip ?? .zero
             }
         }
-        guard Gratuity.roundedToCurrency(amount) > 0 else { throw IntentError.noTipToAdd }
+        guard Gratuity.roundedToCurrency(amount, currencyCode: receipt.currencyCode) > 0 else {
+            throw IntentError.noTipToAdd
+        }
 
         // One tip per receipt: tipping again updates the existing line, keeping its name.
         if let existingTip {
@@ -86,6 +88,6 @@ struct AddTipIntent: AppIntent {
         try IntentStore.save()
 
         return .result(value: ReceiptEntity(from: receipt),
-                       dialog: "Added a \(format(amount)) tip. \(receipt.name) now comes to \(format(receipt.sum())).")
+                       dialog: "Added a \(format(amount, currencyCode: receipt.currencyCode)) tip. \(receipt.name) now comes to \(format(receipt.sum(), currencyCode: receipt.currencyCode)).")
     }
 }

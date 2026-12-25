@@ -8,6 +8,14 @@ extension Receipt {
         transactionDate ?? dateAdded
     }
 
+    var effectiveCurrencyCode: String {
+        resolvedCurrencyCode(for: currencyCode)
+    }
+
+    var decimalPlaces: Int {
+        currencyDecimalPlaces(for: currencyCode)
+    }
+
     static func compressScannedImages(_ images: [UIImage]) -> Data? {
         let pages = Array(images.prefix(4))
         guard !pages.isEmpty else { return nil }
@@ -84,11 +92,12 @@ extension Receipt {
     }
 
     func sum() -> Double {
-        return Money.amount(totalMinorUnits())
+        let places = decimalPlaces
+        return Money.amount(totalMinorUnits(places: places), places: places)
     }
 
     func sumUnpaid() -> Double {
-        let places = currencyDecimalPlaces()
+        let places = decimalPlaces
         return Money.amount(itemCosts(places: places)
             .filter { !$0.item.paid }
             .reduce(0) { $0 + $1.cost }, places: places)
@@ -99,15 +108,18 @@ extension Receipt {
     }
 
     func sumOfItems() -> Double {
-        return Money.amount(minorUnits(of: (receiptItems ?? []).map { $0.price }))
+        let places = decimalPlaces
+        return Money.amount(minorUnits(of: (receiptItems ?? []).map { $0.price }, places: places), places: places)
     }
 
     func sumOfTax() -> Double {
-        return Money.amount(minorUnits(of: (taxItems ?? []).map { $0.price }))
+        let places = decimalPlaces
+        return Money.amount(minorUnits(of: (taxItems ?? []).map { $0.price }, places: places), places: places)
     }
 
     func sumOfDiscount() -> Double {
-        return Money.amount(minorUnits(of: (discountItems ?? []).map { $0.price }))
+        let places = decimalPlaces
+        return Money.amount(minorUnits(of: (discountItems ?? []).map { $0.price }, places: places), places: places)
     }
 
     func taxRate() -> Double {
@@ -115,16 +127,17 @@ extension Receipt {
     }
 
     func sumOwed(to lender: Person, for borrower: Person) -> Double {
-        let places = currencyDecimalPlaces()
+        let places = decimalPlaces
         return Money.amount(minorUnitsOwed(to: lender, for: borrower, places: places), places: places)
     }
 
     func minorUnitsOwed(to lender: Person, for borrower: Person,
-                        places: Int = currencyDecimalPlaces()) -> Int64 {
+                        places: Int? = nil) -> Int64 {
+        let resolvedPlaces = places ?? decimalPlaces
         guard (personWhoPaid?.id ?? "") == lender.id && contains(participant: borrower) else { return .zero }
         let splitters = splitOrder()
         let borrowerIndex = splitters.firstIndex(where: { $0.id == borrower.id })
-        return itemCosts(places: places).reduce(into: Int64.zero) { partialResult, entry in
+        return itemCosts(places: resolvedPlaces).reduce(into: Int64.zero) { partialResult, entry in
             if let itemPerson = entry.item.person {
                 if itemPerson.id == borrower.id, !entry.item.paid {
                     partialResult += entry.cost
@@ -135,11 +148,11 @@ extension Receipt {
         }
     }
 
-    private func minorUnits(of prices: [Double], places: Int = currencyDecimalPlaces()) -> Int64 {
+    private func minorUnits(of prices: [Double], places: Int) -> Int64 {
         return prices.reduce(0) { $0 + Money.minorUnits($1, places: places) }
     }
 
-    private func totalMinorUnits(places: Int = currencyDecimalPlaces()) -> Int64 {
+    private func totalMinorUnits(places: Int) -> Int64 {
         return minorUnits(of: (receiptItems ?? []).map { $0.price }, places: places) +
             minorUnits(of: (taxItems ?? []).map { $0.price }, places: places) -
             minorUnits(of: (discountItems ?? []).map { $0.price }, places: places)

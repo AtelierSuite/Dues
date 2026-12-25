@@ -138,7 +138,7 @@ struct SearchResultsView: View {
                                             .foregroundStyle(.secondary)
                                     }
                                     Spacer()
-                                    Text(format(receipt.sum()))
+                                    Text(format(receipt.sum(), currencyCode: receipt.currencyCode))
                                         .foregroundStyle(.secondary)
                                 }
                             } icon: {
@@ -158,7 +158,8 @@ struct SearchResultsView: View {
                                 HStack {
                                     Text(receiptItem.name)
                                     Spacer()
-                                    Text(format(receiptItem.price))
+                                    Text(format(receiptItem.price,
+                                                currencyCode: receiptItem.receipts?.first?.currencyCode))
                                         .foregroundStyle(.secondary)
                                 }
                             } icon: {

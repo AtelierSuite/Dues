@@ -297,4 +297,42 @@ struct ReceiptSetSettledTests {
         dinner.receipt.setSettled(paid: true, for: carol)
         #expect(!dinner.wine.personHasPaid(carol))
     }
+
+    @Test func perReceiptCurrencyGroupsIOUTotalsByCurrency() throws {
+        let store = try InMemoryStore()
+        defaults.set("USD", forKey: "CurrencySymbol")
+        let mePerson = Person(name: "Me")
+        mePerson.id = "ME"
+        let alice = Person(name: "Alice")
+        store.context.insert(mePerson)
+        store.context.insert(alice)
+
+        let usdReceipt = Receipt(name: "NY Dinner")
+        usdReceipt.currencyCode = "USD"
+        usdReceipt.setPersonWhoPaid(to: mePerson)
+        usdReceipt.addPeopleWhoParticipated(from: [mePerson, alice])
+        let burger = ReceiptItem(name: "Burger", price: 20.0, amount: 1)
+        burger.setPurchaser(to: alice)
+        usdReceipt.addReceiptItems(from: [burger])
+        store.context.insert(usdReceipt)
+
+        let jpyReceipt = Receipt(name: "Tokyo Ramen")
+        jpyReceipt.currencyCode = "JPY"
+        jpyReceipt.setPersonWhoPaid(to: mePerson)
+        jpyReceipt.addPeopleWhoParticipated(from: [mePerson, alice])
+        let ramen = ReceiptItem(name: "Ramen", price: 1500.0, amount: 1)
+        ramen.setPurchaser(to: alice)
+        jpyReceipt.addReceiptItems(from: [ramen])
+        store.context.insert(jpyReceipt)
+
+        try store.context.save()
+
+        let balances = alice.sumsOwedByCurrency(to: mePerson, rounded: false)
+        #expect(balances == [
+            CurrencyAmount(currencyCode: "USD", amount: 20.0),
+            CurrencyAmount(currencyCode: "JPY", amount: 1500.0)
+        ])
+        #expect(jpyReceipt.decimalPlaces == 0)
+        #expect(usdReceipt.decimalPlaces == 2)
+    }
 }

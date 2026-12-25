@@ -6,6 +6,7 @@ struct ReceiptItemAssignableRow: View {
     @Binding var item: ReceiptDraft.Item
     var peopleWhoParticipated: [Person]
     var placeholderText: String
+    var currencyCode: String?
     @ScaledMetric(relativeTo: .subheadline) var priceFieldWidth: CGFloat = 120.0
 
     var body: some View {
@@ -33,7 +34,7 @@ struct ReceiptItemAssignableRow: View {
             TextField(LocalizedStringKey(placeholderText), text: $item.name)
                 .textInputAutocapitalization(.words)
             Divider()
-            TextField("Receipt.Price", value: $item.price, format: priceFormatStyle())
+            TextField("Receipt.Price", value: $item.price, format: priceFormatStyle(currencyCode: currencyCode))
                 .multilineTextAlignment(.trailing)
                 .keyboardType(.decimalPad)
                 .font(.subheadline)

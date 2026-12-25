@@ -51,7 +51,8 @@ struct ReceiptIOUWidgetView: View {
                             ForEach(receipt.borrowers().prefix(7)) { person in
                                 ReceiptIOUPersonRowView(photoData: person.photo,
                                                         name: person.name,
-                                                        amount: receipt.roundedSumOwed(to: personWhoPaid, for: person))
+                                                        amount: receipt.roundedSumOwed(to: personWhoPaid, for: person),
+                                                        currencyCode: receipt.currencyCode)
                             }
                         }
                     }
@@ -63,7 +64,7 @@ struct ReceiptIOUWidgetView: View {
                     HStack(alignment: .center, spacing: 8.0) {
                         Text("Widget.Total.Large")
                         Spacer()
-                        Text(format(receipt.sum()))
+                        Text(format(receipt.sum(), currencyCode: receipt.currencyCode))
                     }
                     .font(.system(size: 14.0))
                     .monospaced()
@@ -92,7 +93,8 @@ struct ReceiptIOUWidgetView: View {
                             ForEach(receipt.borrowers().prefix(4)) { person in
                                 ReceiptIOUPersonView(photoData: person.photo,
                                                      name: person.name,
-                                                     amount: receipt.roundedSumOwed(to: personWhoPaid, for: person))
+                                                     amount: receipt.roundedSumOwed(to: personWhoPaid, for: person),
+                                                     currencyCode: receipt.currencyCode)
                                 if person != receipt.borrowers().prefix(4).last {
                                     Divider()
                                 }
@@ -115,6 +117,7 @@ struct ReceiptIOUPersonView: View {
     var photoData: Data?
     var name: String
     var amount: Double
+    var currencyCode: String?
 
     var body: some View {
         HStack(alignment: .top, spacing: 8.0) {
@@ -132,7 +135,7 @@ struct ReceiptIOUPersonView: View {
                 .clipShape(Circle())
                 Text(name)
                     .font(.system(size: 17.0))
-                Text(format(amount))
+                Text(format(amount, currencyCode: currencyCode))
                     .foregroundStyle(.secondary)
                     .font(.system(size: 14.0))
                     .monospaced()
@@ -148,6 +151,7 @@ struct ReceiptIOUPersonRowView: View {
     var photoData: Data?
     var name: String
     var amount: Double
+    var currencyCode: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8.0) {
@@ -165,7 +169,7 @@ struct ReceiptIOUPersonRowView: View {
                 .clipShape(Circle())
                 Text(name)
                 Spacer()
-                Text(format(amount))
+                Text(format(amount, currencyCode: currencyCode))
                     .foregroundStyle(.secondary)
             }
             .font(.system(size: 14.0))

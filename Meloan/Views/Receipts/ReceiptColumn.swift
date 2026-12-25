@@ -40,23 +40,27 @@ struct ReceiptColumn: View {
                     Group {
                         ForEach(receipt.items()) { item in
                             ReceiptItemCompactRow(name: item.name, price: item.price,
-                                                  isPaid: item.paid, person: item.person)
+                                                  isPaid: item.paid, person: item.person,
+                                                  currencyCode: receipt.currencyCode)
                         }
                         if !discountItems.isEmpty {
                             Divider()
                             ForEach(discountItems) { item in
-                                ReceiptItemCompactRow(name: item.name, price: item.price)
+                                ReceiptItemCompactRow(name: item.name, price: item.price,
+                                                      currencyCode: receipt.currencyCode)
                             }
                         }
                         if !taxItems.isEmpty {
                             Divider()
                             ForEach(taxItems) { item in
-                                ReceiptItemCompactRow(name: item.name, price: item.price)
+                                ReceiptItemCompactRow(name: item.name, price: item.price,
+                                                      currencyCode: receipt.currencyCode)
                             }
                         }
                         Divider()
                         ReceiptItemCompactRow(name: NSLocalizedString("Receipt.Total", comment: ""),
-                                              price: receipt.sum(), hidesPhoto: true)
+                                              price: receipt.sum(), hidesPhoto: true,
+                                              currencyCode: receipt.currencyCode)
                     }
                     .padding([.leading, .trailing])
                 }

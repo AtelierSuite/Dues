@@ -38,6 +38,50 @@ struct ReceiptEditor: View {
                 TextField("Receipt.Name", text: $draft.name)
                     .textInputAutocapitalization(.words)
                 DatePicker("Receipt.Date", selection: $draft.transactionDate, displayedComponents: .date)
+                Menu {
+                    Button {
+                        draft.currencyCode = nil
+                    } label: {
+                        HStack {
+                            Text("Receipt.Currency.Default")
+                            if draft.currencyCode == nil || draft.currencyCode == "" {
+                                Image(systemName: "checkmark")
+                            }
+                        }
+                    }
+                    Divider()
+                    ForEach(currencies.sorted(), id: \.self) { code in
+                        Button {
+                            draft.currencyCode = code
+                        } label: {
+                            HStack {
+                                Text(NSLocalizedString("Currency.\(code)", comment: ""))
+                                if draft.currencyCode == code {
+                                    Image(systemName: "checkmark")
+                                }
+                            }
+                        }
+                    }
+                } label: {
+                    HStack(alignment: .center, spacing: 8.0) {
+                        Text("Receipt.Currency")
+                            .multilineTextAlignment(.leading)
+                        Spacer()
+                        Group {
+                            if let code = draft.currencyCode, !code.isEmpty {
+                                Text(NSLocalizedString("Currency.\(code)", comment: ""))
+                            } else {
+                                Text("Receipt.Currency.Default")
+                            }
+                        }
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.trailing)
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.footnote.weight(.medium))
+                            .foregroundColor(.secondary)
+                    }
+                    .tint(.primary)
+                }
             }
             Section {
                 Button {
@@ -81,7 +125,8 @@ struct ReceiptEditor: View {
                 ForEach($draft.receiptItems) { $item in
                     ReceiptItemAssignableRow(item: $item,
                                              peopleWhoParticipated: participants,
-                                             placeholderText: "Receipt.ProductName")
+                                             placeholderText: "Receipt.ProductName",
+                                             currencyCode: draft.currencyCode)
                 }
                 .onDelete { indexSet in
                     draft.receiptItems.remove(atOffsets: indexSet)
@@ -103,7 +148,8 @@ struct ReceiptEditor: View {
             Section {
                 ForEach($draft.discountItems) { $item in
                     ReceiptItemEditableRow(item: $item,
-                                           placeholderText: "Receipt.ItemName")
+                                           placeholderText: "Receipt.ItemName",
+                                           currencyCode: draft.currencyCode)
                 }
                 .onDelete { indexSet in
                     draft.discountItems.remove(atOffsets: indexSet)
@@ -140,7 +186,8 @@ struct ReceiptEditor: View {
                 Section {
                     ForEach($draft.taxItems) { $item in
                         ReceiptItemEditableRow(item: $item,
-                                               placeholderText: "Receipt.ItemName")
+                                               placeholderText: "Receipt.ItemName",
+                                               currencyCode: draft.currencyCode)
                     }
                     .onDelete { indexSet in
                         draft.taxItems.remove(atOffsets: indexSet)
@@ -252,6 +299,9 @@ struct ReceiptEditor: View {
         .onChange(of: draft.notes) { oldValue, newValue in
             registerUndo(\.notes, from: oldValue, to: newValue)
         }
+        .onChange(of: draft.currencyCode) { oldValue, newValue in
+            registerUndo(\.currencyCode, from: oldValue, to: newValue)
+        }
         .onChange(of: selectedReceiptPhotoItem) { _, item in
             guard let item else { return }
             selectedReceiptPhotoItem = nil
@@ -295,7 +345,8 @@ struct ReceiptEditor: View {
     var tipMenu: some View {
         ReceiptTipMenu(taxItems: $draft.taxItems,
                        subtotal: draft.sumOfItems() - draft.sumOfDiscounts(),
-                       totalBeforeTip: totalBeforeTip)
+                       totalBeforeTip: totalBeforeTip,
+                       receiptCurrencyCode: draft.currencyCode)
     }
 
     /// What the receipt will total once saved, before any tip: items less discounts plus
@@ -369,6 +420,7 @@ struct ReceiptEditor: View {
         receipt.name = draft.name
         receipt.transactionDate = draft.transactionDate
         receipt.notes = draft.notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        receipt.currencyCode = draft.currencyCode
         receipt.receiptImageData = draft.receiptImageData
         receipt.personWhoPaid = draft.personWhoPaid
         receipt.peopleWhoParticipated = draft.peopleWhoParticipated

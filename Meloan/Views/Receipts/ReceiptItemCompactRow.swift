@@ -10,6 +10,7 @@ struct ReceiptItemCompactRow: View {
     var isPaid: Bool = false
     var person: Person?
     var hidesPhoto: Bool = false
+    var currencyCode: String?
 
     var body: some View {
         HStack(alignment: .top, spacing: 8.0) {
@@ -18,10 +19,9 @@ struct ReceiptItemCompactRow: View {
             Group {
                 Text(name)
                 Spacer()
-                Text(format(price))
+                Text(format(price, currencyCode: currencyCode))
             }
             .strikethrough(isPaid)
-            // TODO: Allow selection of currency per receipt
         }
         .font(.subheadline)
         .monospaced()

@@ -29,6 +29,7 @@ class ReceiptDraft {
     var name: String
     var transactionDate: Date
     var notes: String
+    var currencyCode: String?
     var receiptImageData: Data?
     var receiptItems: [Item]
     var discountItems: [Discount]
@@ -41,6 +42,7 @@ class ReceiptDraft {
         self.name = receipt.name
         self.transactionDate = receipt.effectiveDate
         self.notes = receipt.notes
+        self.currencyCode = receipt.currencyCode
         self.receiptImageData = receipt.receiptImageData
         self.personWhoPaid = receipt.personWhoPaid
         self.peopleWhoParticipated = receipt.peopleWhoParticipated

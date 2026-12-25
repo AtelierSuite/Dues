@@ -30,6 +30,8 @@ struct ReceiptEntity: AppEntity {
     @Property(title: "Date Added")
     var dateAdded: Date
 
+    var currencyCode: String?
+
     @Property(title: "Items")
     var items: [ReceiptItemEntity]
 
@@ -38,7 +40,7 @@ struct ReceiptEntity: AppEntity {
 
     var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(title: "\(name)",
-                              subtitle: "\(dateAdded.formatted(date: .abbreviated, time: .omitted)) · \(format(total))")
+                              subtitle: "\(dateAdded.formatted(date: .abbreviated, time: .omitted)) · \(format(total, currencyCode: currencyCode))")
     }
 
     init(id: String, name: String) {
@@ -64,12 +66,13 @@ struct ReceiptEntity: AppEntity {
         self.participantNames = receipt.participants().map { $0.name }
         if let payer = receipt.personWhoPaid {
             self.shares = receipt.borrowers().map {
-                "\($0.name): \(format(receipt.roundedSumOwed(to: payer, for: $0)))"
+                "\($0.name): \(format(receipt.roundedSumOwed(to: payer, for: $0), currencyCode: receipt.currencyCode))"
             }
         } else {
             self.shares = []
         }
         self.dateAdded = receipt.effectiveDate
+        self.currencyCode = receipt.currencyCode
         self.items = receipt.items().map { ReceiptItemEntity(from: $0) }
     }
 }

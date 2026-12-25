@@ -14,8 +14,9 @@ struct IOUView: View {
     @EnvironmentObject var navigationManager: NavigationManager
     @Query(sort: \Person.name) var people: [Person]
     @Query var receipts: [Receipt]
-    // Observed so shares re-render when the rounding setting changes.
+    // Observed so shares re-render when the rounding or currency setting changes.
     @AppStorage(wrappedValue: 0, "ShareRounding", store: defaults) var shareRounding: Int
+    @AppStorage(wrappedValue: "", "CurrencySymbol", store: defaults) var currencySymbol: String
     @State var personWhoPaid: Person?
     @State var isInitialLoadCompleted: Bool = false
     @State var viewMode: IOUViewMode = .byPerson
@@ -24,12 +25,11 @@ struct IOUView: View {
 
     var body: some View {
         NavigationStack(path: $navigationManager.iouTabPath) {
-            // What each person owes (or, by lender, is owed), computed once per update.
-            let amounts = personWhoPaid.map { owedAmounts(for: $0) } ?? [:]
-            let total = amounts.values.reduce(0.0, +)
-            let unroundedTotal = personWhoPaid.map {
-                owedAmounts(for: $0, rounded: false).values.reduce(0.0, +)
-            } ?? .zero
+            let balances = personWhoPaid.map { owedBalances(for: $0) } ?? [:]
+            let totals = aggregatedTotals(from: balances)
+            let unroundedTotals = personWhoPaid.map {
+                aggregatedTotals(from: owedBalances(for: $0, rounded: false))
+            } ?? []
             VStack(alignment: .leading, spacing: 0.0) {
                 TipView(IOUTip())
                     .padding(20.0)
@@ -43,16 +43,16 @@ struct IOUView: View {
                     .pickerStyle(.segmented)
                     .padding(.horizontal, 20.0)
                     .padding(.bottom, 8.0)
-                    summaryBanner(total: total, rounding: total - unroundedTotal)
+                    summaryBanner(totals: totals, unroundedTotals: unroundedTotals)
                 }
                 Group {
                     switch viewMode {
                     case .byPerson:
-                        iouByPersonView(amounts: amounts)
+                        iouByPersonView(balances: balances)
                     case .byReceipt:
                         iouByReceiptView()
                     case .byLender:
-                        iouByLenderView(amounts: amounts)
+                        iouByLenderView(balances: balances)
                     }
                 }
                 .listStyle(.sidebar)
@@ -94,52 +94,81 @@ struct IOUView: View {
     }
 
     @ViewBuilder
-    func summaryBanner(total: Double, rounding: Double) -> some View {
-        if personWhoPaid != nil {
-            if total > 0 {
-                HStack(alignment: .center, spacing: 8.0) {
+    func summaryBanner(totals: [CurrencyAmount], unroundedTotals: [CurrencyAmount]) -> some View {
+        if personWhoPaid != nil && !totals.isEmpty {
+            let unroundedMap = Dictionary(uniqueKeysWithValues: unroundedTotals.map { ($0.currencyCode, $0.amount) })
+            VStack(alignment: .trailing, spacing: 4.0) {
+                HStack(alignment: .top, spacing: 8.0) {
                     Text(viewMode == .byLender ? "IOU.Summary.TotalYouOwe" : "IOU.Summary.TotalOwedToYou")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     Spacer()
-                    Text(format(total))
-                        .font(.subheadline)
-                        .monospaced()
-                        .bold()
+                    VStack(alignment: .trailing, spacing: 2.0) {
+                        ForEach(totals) { total in
+                            Text(format(total.amount, currencyCode: total.currencyCode))
+                                .font(.subheadline)
+                                .monospaced()
+                                .bold()
+                        }
+                    }
                 }
-                .padding(.horizontal, 20.0)
-                .padding(.bottom, isVisibleRounding(rounding) ? 2.0 : 8.0)
-                if isVisibleRounding(rounding) {
+                let roundingParts = totals.compactMap { total -> String? in
+                    let diff = total.amount - (unroundedMap[total.currencyCode] ?? total.amount)
+                    return isVisibleRounding(diff) ? format(diff, currencyCode: total.currencyCode) : nil
+                }
+                if !roundingParts.isEmpty {
                     Text(NSLocalizedString("IOU.Summary.Rounding", comment: "")
-                        .replacingOccurrences(of: "%1", with: format(rounding)))
+                        .replacingOccurrences(of: "%1", with: roundingParts.joined(separator: ", ")))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                        .padding(.horizontal, 20.0)
-                        .padding(.bottom, 8.0)
                 }
             }
+            .padding(.horizontal, 20.0)
+            .padding(.bottom, 8.0)
         }
     }
 
-    /// By lender, what the selected person owes each lender; otherwise, what each borrower
-    /// owes the selected person.
-    func owedAmounts(for selected: Person, rounded: Bool = true) -> [PersistentIdentifier: Double] {
-        var amounts: [PersistentIdentifier: Double] = [:]
+    func owedBalances(for selected: Person, rounded: Bool = true) -> [PersistentIdentifier: [CurrencyAmount]] {
+        var result: [PersistentIdentifier: [CurrencyAmount]] = [:]
         for person in people where person.id != selected.id {
             let (borrower, lender) = viewMode == .byLender ? (selected, person) : (person, selected)
-            amounts[person.persistentModelID] = rounded ?
-                borrower.roundedSumOwed(to: lender) : borrower.sumOwed(to: lender)
+            let balances = borrower.sumsOwedByCurrency(to: lender, rounded: rounded)
+            if !balances.isEmpty {
+                result[person.persistentModelID] = balances
+            }
         }
-        return amounts
+        return result
+    }
+
+    func aggregatedTotals(from balances: [PersistentIdentifier: [CurrencyAmount]]) -> [CurrencyAmount] {
+        var totalsByCurrency: [String: Int64] = [:]
+        var placesByCurrency: [String: Int] = [:]
+        for list in balances.values {
+            for item in list {
+                let places = currencyDecimalPlaces(for: item.currencyCode)
+                placesByCurrency[item.currencyCode] = places
+                totalsByCurrency[item.currencyCode, default: 0] += Money.minorUnits(item.amount, places: places)
+            }
+        }
+        let globalCode = resolvedCurrencyCode()
+        return totalsByCurrency
+            .filter { $0.value > 0 }
+            .sorted { lhs, rhs in
+                if lhs.key == globalCode { return true }
+                if rhs.key == globalCode { return false }
+                return lhs.key < rhs.key
+            }
+            .map { code, minor in
+                CurrencyAmount(currencyCode: code, amount: Money.amount(minor, places: placesByCurrency[code] ?? 2))
+            }
     }
 
     @ViewBuilder
-    func iouByPersonView(amounts: [PersistentIdentifier: Double]) -> some View {
+    func iouByPersonView(balances: [PersistentIdentifier: [CurrencyAmount]]) -> some View {
         List(people) { person in
-            let amountOwed = amounts[person.persistentModelID] ?? .zero
+            let personBalances = balances[person.persistentModelID] ?? []
             if let personWhoPaid = self.personWhoPaid, !(personWhoPaid.receiptsPaid?.isEmpty ?? true) {
-                if person.id != personWhoPaid.id && amountOwed != .zero {
+                if person.id != personWhoPaid.id && !personBalances.isEmpty {
                     Section {
                         // IMPORTANT: Do NOT refactor anything here! SwiftUI will reuse views in an unexpected
                         // manner, and cause totals to appear incorrectly (calculation is CORRECT).
@@ -148,13 +177,16 @@ struct IOUView: View {
                                 HStack(alignment: .center, spacing: 4.0) {
                                     Text(receipt.name)
                                     Spacer()
-                                    Text(format(receipt.roundedSumOwed(to: personWhoPaid, for: person)))
+                                    Text(format(receipt.roundedSumOwed(to: personWhoPaid, for: person),
+                                                currencyCode: receipt.currencyCode))
                                         .font(.subheadline)
                                         .monospaced()
                                 }
                             }
                         }
-                        RoundingRow(difference: person.roundingDifference(to: personWhoPaid))
+                        ForEach(person.roundingDifferencesByCurrency(to: personWhoPaid)) { diff in
+                            RoundingRow(difference: diff.amount, currencyCode: diff.currencyCode)
+                        }
                     } header: {
                         HStack(alignment: .center, spacing: 16.0) {
                             PersonAvatar(person: person, size: 30.0)
@@ -168,7 +200,9 @@ struct IOUView: View {
                                 .font(.body)
                             Spacer()
                             Button {
-                                UIPasteboard.general.string = format(amountOwed)
+                                UIPasteboard.general.string = personBalances
+                                    .map { format($0.amount, currencyCode: $0.currencyCode) }
+                                    .joined(separator: ", ")
                             } label: {
                                 Image(systemName: "doc.on.doc")
                                     .resizable()
@@ -176,7 +210,7 @@ struct IOUView: View {
                                     .frame(width: copyIconSize, height: copyIconSize)
                             }
                             .accessibilityLabel(Text("Shared.CopyAmount"))
-                            ShareLink(item: hey(person, youOweMe: amountOwed)) {
+                            ShareLink(item: hey(person, balances: personBalances)) {
                                 Image(systemName: "square.and.arrow.up")
                                     .resizable()
                                     .scaledToFit()
@@ -186,13 +220,17 @@ struct IOUView: View {
                         }
                         .listRowInsets(EdgeInsets(top: 16.0, leading: 0.0, bottom: 8.0, trailing: 0.0))
                     } footer: {
-                        HStack(alignment: .center, spacing: 8.0) {
+                        HStack(alignment: .top, spacing: 8.0) {
                             Text("IOU.TotalBorrowed")
                                 .font(.body)
                             Spacer()
-                            Text(format(amountOwed))
-                                .font(.subheadline)
-                                .monospaced()
+                            VStack(alignment: .trailing, spacing: 2.0) {
+                                ForEach(personBalances) { item in
+                                    Text(format(item.amount, currencyCode: item.currencyCode))
+                                        .font(.subheadline)
+                                        .monospaced()
+                                }
+                            }
                         }
                         .bold()
                         .foregroundStyle(.primary)
@@ -216,12 +254,12 @@ struct IOUView: View {
                                 PersonAvatar(person: borrower, size: 24.0)
                                 Text(borrower.name)
                                 Spacer()
-                                Text(format(amount))
+                                Text(format(amount, currencyCode: receipt.currencyCode))
                                     .font(.subheadline)
                                     .monospaced()
                             }
                         }
-                        RoundingRow(difference: receipt.roundingDifference())
+                        RoundingRow(difference: receipt.roundingDifference(), currencyCode: receipt.currencyCode)
                     } header: {
                         HStack(alignment: .center, spacing: 8.0) {
                             Text(receipt.name)
@@ -238,7 +276,7 @@ struct IOUView: View {
                             Text("IOU.TotalBorrowed")
                                 .font(.body)
                             Spacer()
-                            Text(format(totalOwed))
+                            Text(format(totalOwed, currencyCode: receipt.currencyCode))
                                 .font(.subheadline)
                                 .monospaced()
                         }
@@ -251,25 +289,27 @@ struct IOUView: View {
     }
 
     @ViewBuilder
-    func iouByLenderView(amounts: [PersistentIdentifier: Double]) -> some View {
-        // "By Lender" mode: selected person is the borrower, show what they owe to each lender
+    func iouByLenderView(balances: [PersistentIdentifier: [CurrencyAmount]]) -> some View {
         List(people) { lender in
-            let amountOwed = amounts[lender.persistentModelID] ?? .zero
+            let lenderBalances = balances[lender.persistentModelID] ?? []
             if let selectedBorrower = self.personWhoPaid, !(lender.receiptsPaid?.isEmpty ?? true) {
-                if lender.id != selectedBorrower.id && amountOwed != .zero {
+                if lender.id != selectedBorrower.id && !lenderBalances.isEmpty {
                     Section {
                         ForEach(selectedBorrower.receiptsParticipated ?? []) { receipt in
                             if receipt.personWhoPaid == lender {
                                 HStack(alignment: .center, spacing: 4.0) {
                                     Text(receipt.name)
                                     Spacer()
-                                    Text(format(receipt.roundedSumOwed(to: lender, for: selectedBorrower)))
+                                    Text(format(receipt.roundedSumOwed(to: lender, for: selectedBorrower),
+                                                currencyCode: receipt.currencyCode))
                                         .font(.subheadline)
                                         .monospaced()
                                 }
                             }
                         }
-                        RoundingRow(difference: selectedBorrower.roundingDifference(to: lender))
+                        ForEach(selectedBorrower.roundingDifferencesByCurrency(to: lender)) { diff in
+                            RoundingRow(difference: diff.amount, currencyCode: diff.currencyCode)
+                        }
                     } header: {
                         HStack(alignment: .center, spacing: 16.0) {
                             PersonAvatar(person: lender, size: 30.0)
@@ -285,13 +325,17 @@ struct IOUView: View {
                         }
                         .listRowInsets(EdgeInsets(top: 16.0, leading: 0.0, bottom: 8.0, trailing: 0.0))
                     } footer: {
-                        HStack(alignment: .center, spacing: 8.0) {
+                        HStack(alignment: .top, spacing: 8.0) {
                             Text("IOU.TotalOwed")
                                 .font(.body)
                             Spacer()
-                            Text(format(amountOwed))
-                                .font(.subheadline)
-                                .monospaced()
+                            VStack(alignment: .trailing, spacing: 2.0) {
+                                ForEach(lenderBalances) { item in
+                                    Text(format(item.amount, currencyCode: item.currencyCode))
+                                        .font(.subheadline)
+                                        .monospaced()
+                                }
+                            }
                         }
                         .bold()
                         .foregroundStyle(.primary)

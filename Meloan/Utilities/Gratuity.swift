@@ -21,13 +21,10 @@ enum Gratuity {
         id.hasPrefix(idPrefix)
     }
 
-    /// `percentage` (e.g. 15 for 15%) of `base`, rounded to the displayed decimal places.
-    static func amount(percentage: Double, of base: Double) -> Double {
-        roundedToCurrency(max(0.0, base) * percentage / 100.0)
+    static func amount(percentage: Double, of base: Double, currencyCode: String? = nil) -> Double {
+        roundedToCurrency(max(0.0, base) * percentage / 100.0, currencyCode: currencyCode)
     }
 
-    /// Round-up steps of 1, 5 and 10, scaled up for currencies whose units are too
-    /// small for rounding to 1, 5 or 10 to make sense (¥10 or 10₫ is not a tip).
     static func roundUpSteps(currencyCode: String) -> [Double] {
         let scale: Double
         switch currencyCode {
@@ -39,27 +36,22 @@ enum Gratuity {
         return [1, 5, 10].map { $0 * scale }
     }
 
-    /// One option per step that rounds `total` up to a different amount. Steps that the
-    /// total is already a multiple of are skipped, since they would add no tip.
-    /// The tip is the exact gap to the target rather than a rounded one, since the automatic
-    /// tax is stored unrounded: a total of 68.526 gets 1.474, so the receipt totals exactly 70.
     static func roundUpOptions(total: Double, currencyCode: String) -> [RoundUpOption] {
-        let displayedTotal = roundedToCurrency(total)
+        let displayedTotal = roundedToCurrency(total, currencyCode: currencyCode)
         guard displayedTotal > 0 else { return [] }
         var options: [RoundUpOption] = []
         for step in roundUpSteps(currencyCode: currencyCode) {
-            // The epsilon keeps an exact multiple (stored as 49.999…) from rounding up a whole step.
             let target = ((displayedTotal / step) - 1e-9).rounded(.up) * step
             let tip = target - total
-            if roundedToCurrency(tip) > 0 && !options.contains(where: { $0.target == target }) {
+            if roundedToCurrency(tip, currencyCode: currencyCode) > 0 && !options.contains(where: { $0.target == target }) {
                 options.append(RoundUpOption(target: target, tip: tip))
             }
         }
         return options
     }
 
-    static func roundedToCurrency(_ value: Double) -> Double {
-        let factor = pow(10.0, Double(currencyDecimalPlaces()))
+    static func roundedToCurrency(_ value: Double, currencyCode: String? = nil) -> Double {
+        let factor = pow(10.0, Double(currencyDecimalPlaces(for: currencyCode)))
         return (value * factor).rounded() / factor
     }
 }
