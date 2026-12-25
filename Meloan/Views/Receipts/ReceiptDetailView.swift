@@ -259,7 +259,8 @@ struct ReceiptDetailView: View {
     @ViewBuilder
     func settlementRowLabel(for item: ReceiptItem, participantIDs: Set<String>) -> some View {
         HStack(alignment: .center, spacing: 8.0) {
-            ReceiptItemRow(name: item.name, price: item.price, currencyCode: receipt.currencyCode)
+            ReceiptItemRow(name: item.name, price: item.price,
+                           quantity: item.effectiveQuantity, currencyCode: receipt.currencyCode)
                 .strikethrough(item.paid)
                 .multilineTextAlignment(.leading)
             if item.person == nil {

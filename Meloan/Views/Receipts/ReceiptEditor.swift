@@ -139,7 +139,7 @@ struct ReceiptEditor: View {
                     Button {
                         draft.receiptItems.append(
                             ReceiptDraft.Item(id: UUID().uuidString, name: "", price: 0.0,
-                                              person: nil, dateAdded: Date.now))
+                                              amount: 1, person: nil, dateAdded: Date.now))
                     } label: {
                         Image(systemName: "plus.circle")
                     }
@@ -436,9 +436,11 @@ struct ReceiptEditor: View {
             if let existingItem = existingItems.first(where: { $0.id == draftItem.id }) {
                 existingItem.name = draftItem.name
                 existingItem.price = draftItem.price
+                existingItem.amount = max(draftItem.amount, 1)
                 existingItem.person = draftItem.person
             } else {
-                let newItem = ReceiptItem(name: draftItem.name, price: draftItem.price, amount: 1)
+                let newItem = ReceiptItem(name: draftItem.name, price: draftItem.price,
+                                          amount: max(draftItem.amount, 1))
                 newItem.id = draftItem.id
                 newItem.person = draftItem.person
                 receipt.addReceiptItems(from: [newItem])

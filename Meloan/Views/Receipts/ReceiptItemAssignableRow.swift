@@ -33,6 +33,43 @@ struct ReceiptItemAssignableRow: View {
             .accessibilityValue(Text(item.person?.name ?? NSLocalizedString("Shared.Shared", comment: "")))
             TextField(LocalizedStringKey(placeholderText), text: $item.name)
                 .textInputAutocapitalization(.words)
+            Menu {
+                Button {
+                    item.amount = min(999, max(item.amount, 1) + 1)
+                } label: {
+                    Label("Receipt.Item.Quantity.Increase", systemImage: "plus")
+                }
+                Button {
+                    item.amount = max(1, item.amount - 1)
+                } label: {
+                    Label("Receipt.Item.Quantity.Decrease", systemImage: "minus")
+                }
+                .disabled(item.amount <= 1)
+                Divider()
+                ForEach(1...10, id: \.self) { qty in
+                    Button {
+                        item.amount = qty
+                    } label: {
+                        HStack {
+                            Text(verbatim: "×\(qty)")
+                            if item.amount == qty {
+                                Image(systemName: "checkmark")
+                            }
+                        }
+                    }
+                }
+            } label: {
+                Text(verbatim: "×\(max(item.amount, 1))")
+                    .font(.caption.monospacedDigit())
+                    .fontWeight(item.amount > 1 ? .semibold : .regular)
+                    .foregroundStyle(item.amount > 1 ? Color.accentColor : Color.secondary)
+                    .padding(.horizontal, 6.0)
+                    .padding(.vertical, 3.0)
+                    .background(Color.secondary.opacity(0.12), in: Capsule())
+            }
+            .fixedSize()
+            .accessibilityLabel(Text("Receipt.Item.Quantity"))
+            .accessibilityValue(Text(verbatim: "\(max(item.amount, 1))"))
             Divider()
             TextField("Receipt.Price", value: $item.price, format: priceFormatStyle(currencyCode: currencyCode))
                 .multilineTextAlignment(.trailing)

@@ -8,6 +8,7 @@ class ReceiptDraft {
         var id: String
         var name: String
         var price: Double
+        var amount: Int
         var person: Person?
         var dateAdded: Date
     }
@@ -48,7 +49,7 @@ class ReceiptDraft {
         self.peopleWhoParticipated = receipt.peopleWhoParticipated
         self.receiptItems = receipt.items().map { item in
             Item(id: item.id, name: item.name, price: item.price,
-                 person: item.person, dateAdded: item.dateAdded)
+                 amount: item.effectiveQuantity, person: item.person, dateAdded: item.dateAdded)
         }
         // Discounts saved before they had IDs all share the store's default ID after migration,
         // so give the extra copies a fresh draft ID; saving replaces just those once.

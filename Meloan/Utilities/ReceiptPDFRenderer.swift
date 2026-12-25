@@ -131,7 +131,8 @@ struct ReceiptPDFRenderer {
     func drawReceiptItem(_ context: UIGraphicsPDFRendererContext, item: ReceiptItem,
                          minX: inout Double, minY: inout Double) {
         let priceSize = drawPriceText(item.price, x: minX, y: minY)
-        let itemNameSize = drawLeadingText(item.name, x: minX, y: minY, maxWidth: 567.6 - priceSize.width)
+        let itemNameSize = drawLeadingText(item.displayNameWithQuantity, x: minX, y: minY,
+                                           maxWidth: 567.6 - priceSize.width)
         if item.paid {
             drawHorizontalLine(x: minX, y: minY + itemNameSize.height / 2, length: itemNameSize.width)
             drawHorizontalLine(x: 587.6 - priceSize.width, y: minY + priceSize.height / 2,

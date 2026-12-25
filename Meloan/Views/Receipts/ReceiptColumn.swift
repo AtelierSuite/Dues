@@ -40,6 +40,7 @@ struct ReceiptColumn: View {
                     Group {
                         ForEach(receipt.items()) { item in
                             ReceiptItemCompactRow(name: item.name, price: item.price,
+                                                  quantity: item.effectiveQuantity,
                                                   isPaid: item.paid, person: item.person,
                                                   currencyCode: receipt.currencyCode)
                         }

@@ -3,6 +3,14 @@ import SwiftData
 
 extension ReceiptItem {
 
+    var effectiveQuantity: Int {
+        max(amount, 1)
+    }
+
+    var displayNameWithQuantity: String {
+        effectiveQuantity > 1 ? "\(name) ×\(effectiveQuantity)" : name
+    }
+
     func setPurchaser(to person: Person?) {
         self.person = person
     }

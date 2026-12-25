@@ -49,7 +49,8 @@ struct ReceiptExportView: View {
                     .bold()
                 ForEach(items) { item in
                     VStack(alignment: .leading, spacing: 8.0) {
-                        ReceiptItemRow(name: item.name, price: item.price, priceFont: .system(size: 16.0),
+                        ReceiptItemRow(name: item.name, price: item.price,
+                                       quantity: item.effectiveQuantity, priceFont: .system(size: 16.0),
                                        currencyCode: receipt.currencyCode)
                             .strikethrough(item.paid)
                         HStack(alignment: .center, spacing: 8.0) {

@@ -53,7 +53,7 @@ struct ReceiptItemsWidgetView: View {
                             Button(intent: TogglePaidIntent(id: item.id)) {
                                 ReceiptItemWidgetRow(isShared: item.person == nil,
                                                      photoData: item.person?.photo,
-                                                     name: item.name,
+                                                     name: item.displayNameWithQuantity,
                                                      price: item.price,
                                                      currencyCode: receipt.currencyCode)
                                     .strikethrough(item.paid)
@@ -99,7 +99,7 @@ struct ReceiptItemsWidgetView: View {
                                         Button(intent: TogglePaidIntent(id: item.id)) {
                                             ReceiptItemWidgetRow(isShared: item.person == nil,
                                                                  photoData: item.person?.photo,
-                                                                 name: item.name,
+                                                                 name: item.displayNameWithQuantity,
                                                                  price: item.price,
                                                                  currencyCode: receipt.currencyCode)
                                             .strikethrough(item.paid)

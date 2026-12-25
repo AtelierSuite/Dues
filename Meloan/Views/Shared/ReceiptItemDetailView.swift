@@ -13,6 +13,12 @@ struct ReceiptItemDetailView: View {
                     Text(format(receiptItem.price, currencyCode: receiptItem.receipts?.first?.currencyCode))
                         .foregroundStyle(.secondary)
                 }
+                HStack(alignment: .center, spacing: 16.0) {
+                    Label("Receipt.Item.Quantity", systemImage: "number")
+                    Spacer()
+                    Text(verbatim: "\(receiptItem.effectiveQuantity)")
+                        .foregroundStyle(.secondary)
+                }
                 if let personWhoOrdered = receiptItem.person {
                     HStack(alignment: .center, spacing: 16.0) {
                         Label("Receipt.Item.Orderer", systemImage: "person.crop.circle")
