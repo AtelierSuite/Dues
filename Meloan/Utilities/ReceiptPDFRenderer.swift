@@ -23,13 +23,23 @@ struct ReceiptPDFRenderer {
             // Draw logo
             drawImage(UIImage(named: "PDF.Watermark")!, x: 597.6 - 10.0 - titleSize.height, y: 10.0,
                       width: titleSize.height, height: titleSize.height)
-            minY += titleSize.height + 10.0
+            minY += titleSize.height + 6.0
+            let dateSize = drawLeadingSecondaryText(
+                receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted),
+                x: margin, y: minY
+            )
+            minY += dateSize.height + 10.0
             // Draw payer info
             if let personWhoPaid = receipt.personWhoPaid {
                 let payerLabel = NSLocalizedString("Receipt.Payer", comment: "") + ": "
                 let payerText = payerLabel + personWhoPaid.name
                 let payerSize = drawLeadingText(payerText, x: margin, y: minY, maxWidth: 567.6)
                 minY += payerSize.height + 10.0
+            }
+            if !receipt.notes.isEmpty {
+                let notesLabel = NSLocalizedString("Receipt.Notes", comment: "") + ": "
+                let notesSize = drawLeadingSecondaryText(notesLabel + receipt.notes, x: margin, y: minY)
+                minY += notesSize.height + 10.0
             }
             drawDivider(x: margin, y: minY)
             minY += 1.0 + 20.0

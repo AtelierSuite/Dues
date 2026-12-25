@@ -104,7 +104,10 @@ struct SearchResultsView: View {
         _receipts = Query(filter: #Predicate<Receipt> {
             $0.name.localizedStandardContains(term) ||
             $0.name.localizedStandardContains(halfwidthTerm) ||
-            $0.name.localizedStandardContains(fullwidthTerm)
+            $0.name.localizedStandardContains(fullwidthTerm) ||
+            $0.notes.localizedStandardContains(term) ||
+            $0.notes.localizedStandardContains(halfwidthTerm) ||
+            $0.notes.localizedStandardContains(fullwidthTerm)
         }, sort: \Receipt.name)
         _receiptItems = Query(filter: #Predicate<ReceiptItem> {
             $0.name.localizedStandardContains(term) ||
@@ -128,7 +131,12 @@ struct SearchResultsView: View {
                         NavigationLink(value: ViewPath.receiptDetail(receipt: receipt)) {
                             Label {
                                 HStack {
-                                    Text(receipt.name)
+                                    VStack(alignment: .leading, spacing: 2.0) {
+                                        Text(receipt.name)
+                                        Text(receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted))
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                     Spacer()
                                     Text(format(receipt.sum()))
                                         .foregroundStyle(.secondary)

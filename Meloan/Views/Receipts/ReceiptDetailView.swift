@@ -60,8 +60,8 @@ struct ReceiptDetailView: View {
         let participants = receipt.participants()
         let participantIDs = Set(participants.map { $0.id })
         let totals = receipt.totals()
-        if let personWhoPaid = receipt.personWhoPaid {
-            Section {
+        Section {
+            if let personWhoPaid = receipt.personWhoPaid {
                 NavigationLink(value: ViewPath.personDetail(person: personWhoPaid)) {
                     HStack(alignment: .center, spacing: 16.0) {
                         Label("Receipt.Payer", systemImage: "creditcard")
@@ -69,6 +69,21 @@ struct ReceiptDetailView: View {
                         PersonRow(person: personWhoPaid)
                             .foregroundStyle(.secondary)
                     }
+                }
+            }
+            HStack(alignment: .center, spacing: 16.0) {
+                Label("Receipt.Date", systemImage: "calendar")
+                Spacer()
+                Text(receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted))
+                    .foregroundStyle(.secondary)
+            }
+            if !receipt.notes.isEmpty {
+                VStack(alignment: .leading, spacing: 6.0) {
+                    Label("Receipt.Notes", systemImage: "note.text")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text(receipt.notes)
+                        .font(.body)
                 }
             }
         }

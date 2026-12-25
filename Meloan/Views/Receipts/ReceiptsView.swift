@@ -337,6 +337,7 @@ struct ReceiptsView: View {
         let name = (parsed.merchantName?.isEmpty == false) ? parsed.merchantName! :
             NSLocalizedString("Receipt.Scan.DefaultName", comment: "")
         let receipt = Receipt(name: name)
+        receipt.transactionDate = parsed.transactionDate
         let items = parsed.items.map { item in
             ReceiptItem(name: item.name, price: item.price, amount: max(item.quantity, 1))
         }

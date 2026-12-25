@@ -16,6 +16,7 @@ struct ParsedAdjustment: Equatable {
 /// The structured result of parsing a scanned receipt's text.
 struct ParsedReceipt: Equatable {
     var merchantName: String?
+    var transactionDate: Date?
     var items: [ParsedReceiptItem]
     var taxes: [ParsedAdjustment]
     var discounts: [ParsedAdjustment]

@@ -85,6 +85,18 @@ extension Person {
                     item.peopleWhoPaid?.append(canonical)
                 }
             }
+            for item in Array(duplicate.receiptItemsShared ?? []) {
+                item.sharedWith?.removeAll { $0 === duplicate }
+                if !(item.sharedWith?.contains { $0 === canonical } ?? false) {
+                    item.sharedWith?.append(canonical)
+                }
+            }
+            for record in Array(duplicate.settlementsSent ?? []) {
+                record.fromPerson = canonical
+            }
+            for record in Array(duplicate.settlementsReceived ?? []) {
+                record.toPerson = canonical
+            }
             modelContext.delete(duplicate)
         }
         try? modelContext.save()

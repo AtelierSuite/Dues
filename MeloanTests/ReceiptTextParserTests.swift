@@ -113,4 +113,18 @@ struct ReceiptTextParserTests {
     func normalizesAmounts(raw: String, expected: Double) {
         #expect(isClose(ReceiptTextParser.normalizeAmount(raw), expected))
     }
+
+    @Test func detectsReceiptDates() {
+        let iso = ReceiptTextParser.parse(lines: ["Cafe", "2026-05-14", "Latte 5.00"])
+        let components = Calendar.current.dateComponents([.year, .month, .day], from: iso.transactionDate!)
+        #expect(components.year == 2026)
+        #expect(components.month == 5)
+        #expect(components.day == 14)
+
+        let jp = ReceiptTextParser.parse(lines: ["居酒屋", "2026年11月3日", "ビール 600"])
+        let jpComponents = Calendar.current.dateComponents([.year, .month, .day], from: jp.transactionDate!)
+        #expect(jpComponents.year == 2026)
+        #expect(jpComponents.month == 11)
+        #expect(jpComponents.day == 3)
+    }
 }

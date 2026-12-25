@@ -26,13 +26,21 @@ struct ReceiptExportView: View {
         let totals = receipt.totals()
         VStack(alignment: .leading, spacing: 16.0) {
             HStack(alignment: .center, spacing: 16.0) {
-                Text(receipt.name)
-                    .font(.system(size: 36.0))
-                    .bold()
+                VStack(alignment: .leading, spacing: 4.0) {
+                    Text(receipt.name)
+                        .font(.system(size: 36.0))
+                        .bold()
+                    Text(receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted))
+                        .foregroundStyle(.secondary)
+                }
                 Spacer()
                 Image("PDF.Watermark")
                     .resizable()
                     .frame(width: 40.0, height: 40.0)
+            }
+            if !receipt.notes.isEmpty {
+                Text(receipt.notes)
+                    .foregroundStyle(.secondary)
             }
             if !items.isEmpty {
                 Divider()

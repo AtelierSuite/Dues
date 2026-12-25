@@ -3,6 +3,10 @@ import SwiftData
 
 extension Receipt {
 
+    var effectiveDate: Date {
+        transactionDate ?? dateAdded
+    }
+
     func items(sorted: Bool = true) -> [ReceiptItem] {
         if let receiptItems = receiptItems {
             if sorted {

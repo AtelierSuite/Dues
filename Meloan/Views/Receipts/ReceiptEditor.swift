@@ -34,6 +34,7 @@ struct ReceiptEditor: View {
             Section {
                 TextField("Receipt.Name", text: $draft.name)
                     .textInputAutocapitalization(.words)
+                DatePicker("Receipt.Date", selection: $draft.transactionDate, displayedComponents: .date)
             }
             Section {
                 Button {
@@ -166,6 +167,13 @@ struct ReceiptEditor: View {
                     }
                 }
             }
+            Section {
+                TextField("Receipt.Notes.Placeholder", text: $draft.notes, axis: .vertical)
+                    .lineLimit(3...6)
+            } header: {
+                ListSectionHeader(text: "Receipt.Notes")
+                    .font(.body)
+            }
         }
         .navigationTitle(draft.name)
         .navigationBarTitleDisplayMode(.inline)
@@ -204,6 +212,12 @@ struct ReceiptEditor: View {
         }
         .onChange(of: draft.name) { oldValue, newValue in
             registerUndo(\.name, from: oldValue, to: newValue)
+        }
+        .onChange(of: draft.transactionDate) { oldValue, newValue in
+            registerUndo(\.transactionDate, from: oldValue, to: newValue)
+        }
+        .onChange(of: draft.notes) { oldValue, newValue in
+            registerUndo(\.notes, from: oldValue, to: newValue)
         }
         .onChange(of: draft.personWhoPaid) { oldValue, newValue in
             registerUndo(\.personWhoPaid, from: oldValue, to: newValue)
@@ -302,6 +316,8 @@ struct ReceiptEditor: View {
         // Apply draft data to the model
         let previousPayerID = receipt.personWhoPaid?.id
         receipt.name = draft.name
+        receipt.transactionDate = draft.transactionDate
+        receipt.notes = draft.notes.trimmingCharacters(in: .whitespacesAndNewlines)
         receipt.personWhoPaid = draft.personWhoPaid
         receipt.peopleWhoParticipated = draft.peopleWhoParticipated
 

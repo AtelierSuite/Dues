@@ -7,9 +7,15 @@ extension Receipt {
     func shareText() -> String {
         var lines: [String] = []
         lines.append(name)
+        lines.append(effectiveDate.formatted(date: .abbreviated, time: .omitted))
         lines.append(String(repeating: "-", count: 30))
         if let personWhoPaid = personWhoPaid {
             lines.append("\(NSLocalizedString("Receipt.Payer", comment: "")): \(personWhoPaid.name)")
+        }
+        if !notes.isEmpty {
+            lines.append("\(NSLocalizedString("Receipt.Notes", comment: "")): \(notes)")
+        }
+        if personWhoPaid != nil || !notes.isEmpty {
             lines.append("")
         }
         let items = self.items()

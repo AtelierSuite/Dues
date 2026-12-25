@@ -69,7 +69,7 @@ struct ReceiptEntity: AppEntity {
         } else {
             self.shares = []
         }
-        self.dateAdded = receipt.dateAdded
+        self.dateAdded = receipt.effectiveDate
         self.items = receipt.items().map { ReceiptItemEntity(from: $0) }
     }
 }

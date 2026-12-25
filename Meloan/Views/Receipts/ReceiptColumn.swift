@@ -26,9 +26,14 @@ struct ReceiptColumn: View {
         let discountItems = receipt.discountItems()
         let taxItems = receipt.taxItems()
         VStack(alignment: .center, spacing: 0.0) {
-            Text(receipt.name)
-                .bold()
-                .padding()
+            VStack(alignment: .center, spacing: 4.0) {
+                Text(receipt.name)
+                    .bold()
+                Text(receipt.effectiveDate.formatted(date: .abbreviated, time: .omitted))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding()
             Divider()
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 8.0) {

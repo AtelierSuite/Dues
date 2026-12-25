@@ -27,6 +27,8 @@ class ReceiptDraft {
     }
 
     var name: String
+    var transactionDate: Date
+    var notes: String
     var receiptItems: [Item]
     var discountItems: [Discount]
     var taxItems: [Tax]
@@ -36,6 +38,8 @@ class ReceiptDraft {
 
     init(from receipt: Receipt) {
         self.name = receipt.name
+        self.transactionDate = receipt.effectiveDate
+        self.notes = receipt.notes
         self.personWhoPaid = receipt.personWhoPaid
         self.peopleWhoParticipated = receipt.peopleWhoParticipated
         self.receiptItems = receipt.items().map { item in
