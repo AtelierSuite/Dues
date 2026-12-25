@@ -97,7 +97,7 @@ struct ReceiptItemSplitEditor: View {
                                         .keyboardType(.decimalPad)
                                         .font(.subheadline)
                                         .monospaced()
-                                        .frame(width: 72.0)
+                                        .frame(width: 52.0)
                                     if let unit = unitSuffix {
                                         Text(unit)
                                             .font(.caption)
@@ -108,7 +108,8 @@ struct ReceiptItemSplitEditor: View {
                                             .font(.caption)
                                             .monospaced()
                                             .foregroundStyle(.secondary)
-                                            .frame(minWidth: 56.0, alignment: .trailing)
+                                            .lineLimit(1)
+                                            .fixedSize(horizontal: true, vertical: false)
                                     }
                                 }
                             }

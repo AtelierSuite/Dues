@@ -8,7 +8,7 @@ struct ReceiptItemAssignableRow: View {
     var placeholderText: String
     var currencyCode: String?
     @State private var isSplitEditorPresented: Bool = false
-    @ScaledMetric(relativeTo: .subheadline) var priceFieldWidth: CGFloat = 120.0
+    @ScaledMetric(relativeTo: .subheadline) var priceFieldWidth: CGFloat = 84.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6.0) {
