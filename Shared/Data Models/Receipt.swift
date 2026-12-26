@@ -231,6 +231,11 @@ extension Receipt {
         }
     }
 
+    func clearLenderItemsPaid() {
+        guard let personWhoPaid else { return }
+        setSettled(paid: false, for: personWhoPaid)
+    }
+
     func reassign(_ item: ReceiptItem, to person: Person?, markSelfPaid: Bool) {
         guard item.person?.id != person?.id || (person == nil && item.hasCustomSplit) else { return }
         item.person = person

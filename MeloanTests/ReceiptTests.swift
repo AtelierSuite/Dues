@@ -154,6 +154,19 @@ struct ReceiptSettlementTests {
         #expect(dinner.wine.peopleWhoPaid?.isEmpty ?? true)
     }
 
+    @Test func clearLenderItemsPaidMakesTheOldPayerOweTheirShareAgain() throws {
+        let dinner = try DinnerFixture()
+        dinner.receipt.setLenderItemsPaid()
+        dinner.wine.addPersonWhoPaid(from: [dinner.bob])
+        dinner.receipt.clearLenderItemsPaid()
+        dinner.receipt.personWhoPaid = dinner.alice
+        dinner.receipt.setLenderItemsPaid()
+        // Me: (20 pasta + 10 wine share) x 1.05
+        #expect(isClose(dinner.receipt.sumOwed(to: dinner.alice, for: dinner.mePerson), 31.5))
+        #expect(dinner.receipt.sumOwed(to: dinner.alice, for: dinner.bob) == 0.0)
+        #expect(dinner.steak.paid)
+    }
+
     // MARK: - toggleSettled(_:)
 
     @Test func toggleSettledFlipsAnOwnedItem() throws {

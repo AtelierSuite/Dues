@@ -400,6 +400,9 @@ struct ReceiptEditor: View {
             modelContext.insert(receipt)
         }
         let payerChanged = receipt.personWhoPaid?.id != draft.personWhoPaid?.id
+        if markSelfPaid && payerChanged {
+            receipt.clearLenderItemsPaid()
+        }
         receipt.name = draft.name
         receipt.transactionDate = draft.transactionDate
         receipt.notes = draft.notes.trimmingCharacters(in: .whitespacesAndNewlines)
