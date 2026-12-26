@@ -80,4 +80,20 @@ class ReceiptDraft {
     func participants() -> [Person] {
         (peopleWhoParticipated ?? []).sortedMeFirst()
     }
+
+    func removeNonParticipants() {
+        let participantIDs = Set((peopleWhoParticipated ?? []).map(\.id))
+        if let personWhoPaid, !participantIDs.contains(personWhoPaid.id) {
+            self.personWhoPaid = nil
+        }
+        receiptItems = receiptItems.map { item in
+            var item = item
+            if let person = item.person, !participantIDs.contains(person.id) {
+                item.person = nil
+            }
+            item.sharedWith.removeAll { !participantIDs.contains($0.id) }
+            item.splitValues = item.splitValues.filter { participantIDs.contains($0.key) }
+            return item
+        }
+    }
 }

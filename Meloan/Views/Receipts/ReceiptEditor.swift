@@ -320,10 +320,8 @@ struct ReceiptEditor: View {
         }
         .onChange(of: draft.peopleWhoParticipated) { oldValue, newValue in
             registerUndo(\.peopleWhoParticipated, from: oldValue, to: newValue)
-            if !draft.isApplyingUndoRedo, let personWhoPaid = draft.personWhoPaid {
-                if !draft.participants().contains(where: { $0.id == personWhoPaid.id }) {
-                    draft.personWhoPaid = nil
-                }
+            if !draft.isApplyingUndoRedo {
+                draft.removeNonParticipants()
             }
         }
         .onChange(of: draft.receiptItems) { oldValue, newValue in

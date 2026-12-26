@@ -135,14 +135,6 @@ struct ReceiptItemAssignableRow: View {
                 }
             }
         }
-        .onChange(of: peopleWhoParticipated, initial: false) { _, _ in
-            let participantIDs = Set(peopleWhoParticipated.map(\.id))
-            if let personWhoOrdered = item.person, !participantIDs.contains(personWhoOrdered.id) {
-                item.person = nil
-            }
-            item.sharedWith.removeAll { !participantIDs.contains($0.id) }
-            item.splitValues = item.splitValues.filter { participantIDs.contains($0.key) }
-        }
     }
 
     private var customSplitBadgeText: String {
