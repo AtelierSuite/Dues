@@ -16,6 +16,8 @@ struct ReceiptEditor: View {
     @State private var saveErrorMessage: String = ""
     @State private var selectedReceiptPhotoItem: PhotosPickerItem?
     @State private var isReceiptImagePresented: Bool = false
+    @State private var canUndo: Bool = false
+    @State private var canRedo: Bool = false
     @State var draft: ReceiptDraft
     var receipt: Receipt
     var isNewReceipt: Bool = false
@@ -262,16 +264,18 @@ struct ReceiptEditor: View {
             ToolbarItemGroup(placement: .topBarLeading) {
                 Button {
                     undoManager?.undo()
+                    refreshUndoState()
                 } label: {
                     Image(systemName: "arrow.uturn.backward")
                 }
-                .disabled(!(undoManager?.canUndo ?? false))
+                .disabled(!canUndo)
                 Button {
                     undoManager?.redo()
+                    refreshUndoState()
                 } label: {
                     Image(systemName: "arrow.uturn.forward")
                 }
-                .disabled(!(undoManager?.canRedo ?? false))
+                .disabled(!canRedo)
             }
             ToolbarItem(placement: .confirmationAction) {
                 saveButton
@@ -361,8 +365,16 @@ struct ReceiptEditor: View {
     /// itself came from an undo/redo (which would corrupt the undo stack).
     func registerUndo<T: Equatable>(_ keyPath: ReferenceWritableKeyPath<ReceiptDraft, T>,
                                     from oldValue: T, to newValue: T) {
-        guard oldValue != newValue, !draft.isApplyingUndoRedo else { return }
-        draft.registerUndo(keyPath, restoring: oldValue, in: undoManager)
+        if oldValue != newValue, !draft.isApplyingUndoRedo {
+            draft.registerUndo(keyPath, restoring: oldValue, in: undoManager)
+        }
+        refreshUndoState()
+    }
+
+    // UndoManager isn't observable, so its state is copied for the toolbar buttons.
+    func refreshUndoState() {
+        canUndo = undoManager?.canUndo ?? false
+        canRedo = undoManager?.canRedo ?? false
     }
 
     var cancelButton: some View {

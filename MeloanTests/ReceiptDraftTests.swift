@@ -31,6 +31,7 @@ struct ReceiptDraftTests {
         let undoManager = UndoManager()
         draft.name = "Lunch"
         draft.registerUndo(\.name, restoring: "Dinner", in: undoManager)
+        #expect(undoManager.canUndo)
         #expect(!undoManager.canRedo)
 
         undoManager.undo()
