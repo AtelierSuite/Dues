@@ -7729,6 +7729,16 @@
         }
       }
     },
+    "That person has no share of this item.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その人にはこの項目の負担分がありません。"
+          }
+        }
+      }
+    },
     "That person isn't on this receipt.": {
       "localizations": {
         "ja": {

@@ -232,10 +232,18 @@ struct ReceiptSetSettledTests {
 
     @Test func setSettledForSomeoneElseLeavesAnOwnedItemAlone() throws {
         let dinner = try DinnerFixture()
-        dinner.receipt.setSettled(dinner.steak, paid: true, for: dinner.bob)
+        #expect(!dinner.receipt.setSettled(dinner.steak, paid: true, for: dinner.bob))
         #expect(!dinner.steak.paid)
-        dinner.receipt.setSettled(dinner.steak, paid: true, for: dinner.alice)
+        #expect(dinner.receipt.setSettled(dinner.steak, paid: true, for: dinner.alice))
         #expect(dinner.steak.paid)
+    }
+
+    @Test func setSettledReportsWhenThePersonIsNotASharer() throws {
+        let dinner = try DinnerFixture()
+        dinner.wine.sharedWith = [dinner.mePerson, dinner.alice]
+        #expect(!dinner.receipt.setSettled(dinner.wine, paid: true, for: dinner.bob))
+        #expect(!dinner.wine.personHasPaid(dinner.bob))
+        #expect(dinner.receipt.setSettled(dinner.wine, paid: true, for: dinner.alice))
     }
 
     @Test func setSettledSettlesASharedItemForEveryone() throws {

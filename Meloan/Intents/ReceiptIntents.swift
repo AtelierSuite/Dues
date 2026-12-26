@@ -155,7 +155,7 @@ struct MarkReceiptItemPaidIntent: AppIntent {
         if let person, item.person == nil, !receipt.contains(participant: person) {
             throw IntentError.personNotOnReceipt
         }
-        receipt.setSettled(item, paid: paid, for: person)
+        guard receipt.setSettled(item, paid: paid, for: person) else { throw IntentError.personNotOnItem }
         try IntentStore.save()
 
         let dialog: IntentDialog = paid ?

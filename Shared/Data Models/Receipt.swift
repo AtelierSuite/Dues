@@ -278,31 +278,22 @@ extension Receipt {
             return
         }
         let sharerList = item.sharers(from: participants())
-        let sharerIDs = Set(sharerList.map { $0.id })
-        let paidIDs = Set((item.peopleWhoPaid ?? []).map { $0.id })
-        let allPaid = !sharerIDs.isEmpty && sharerIDs.isSubset(of: paidIDs)
-        if allPaid {
-            item.peopleWhoPaid?.removeAll()
-            if let personWhoPaid = personWhoPaid, sharerIDs.contains(personWhoPaid.id) {
-                item.addPersonWhoPaid(from: [personWhoPaid])
-            }
-        } else {
-            item.addPersonWhoPaid(from: sharerList)
-        }
-        item.refreshSharedPaidState(participantIDs: sharerIDs)
+        let allPaid = !sharerList.isEmpty && sharerList.allSatisfy { item.personHasPaid($0) }
+        setSettled(item, paid: !allPaid)
     }
 
-    func setSettled(_ item: ReceiptItem, paid: Bool, for person: Person? = nil) {
+    /// Returns whether the item has a share to settle for the person.
+    @discardableResult
+    func setSettled(_ item: ReceiptItem, paid: Bool, for person: Person? = nil) -> Bool {
         if item.person != nil {
-            if person == nil || person?.id == item.person?.id {
-                item.paid = paid
-            }
-            return
+            guard person == nil || person?.id == item.person?.id else { return false }
+            item.paid = paid
+            return true
         }
         let sharerList = item.sharers(from: participants())
         let sharerIDs = Set(sharerList.map { $0.id })
         if let person {
-            guard sharerIDs.contains(person.id) else { return }
+            guard sharerIDs.contains(person.id) else { return false }
             if paid {
                 item.addPersonWhoPaid(from: [person])
             } else {
@@ -317,6 +308,7 @@ extension Receipt {
             }
         }
         item.refreshSharedPaidState(participantIDs: sharerIDs)
+        return true
     }
 
     func setSettled(paid: Bool, for person: Person? = nil) {
@@ -339,14 +331,7 @@ extension Receipt {
             item.paid.toggle()
             return
         }
-        let sharerIDs = Set(item.sharers(from: participants()).map { $0.id })
-        guard sharerIDs.contains(person.id) else { return }
-        if item.personHasPaid(person) {
-            item.removePersonWhoPaid(withID: person.id)
-        } else {
-            item.addPersonWhoPaid(from: [person])
-        }
-        item.refreshSharedPaidState(participantIDs: sharerIDs)
+        setSettled(item, paid: !item.personHasPaid(person), for: person)
     }
 }
 

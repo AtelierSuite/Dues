@@ -76,6 +76,7 @@ enum IntentError: Error, CustomLocalizedStringResourceConvertible {
     case itemNotFound
     case itemNotOnReceipt
     case personNotOnReceipt
+    case personNotOnItem
     case emptyName
     case negativePrice
     case noTipToAdd
@@ -89,6 +90,7 @@ enum IntentError: Error, CustomLocalizedStringResourceConvertible {
         case .itemNotFound: "That item couldn't be found."
         case .itemNotOnReceipt: "That item isn't on a receipt."
         case .personNotOnReceipt: "That person isn't on this receipt."
+        case .personNotOnItem: "That person has no share of this item."
         case .emptyName: "The name can't be empty."
         case .negativePrice: "The price can't be negative."
         case .noTipToAdd: "There's no tip to add. The total may already be at that amount."
