@@ -42,4 +42,19 @@ struct ReceiptDraftTests {
         undoManager.undo()
         #expect(draft.name == "Dinner")
     }
+
+    @Test func reassigningAPaidItemStartsItUnpaidUnlessItGoesToThePayer() throws {
+        let dinner = try DinnerFixture()
+        dinner.steak.paid = true
+        dinner.receipt.reassign(dinner.steak, to: dinner.bob, markSelfPaid: true)
+        #expect(dinner.steak.person?.id == dinner.bob.id)
+        #expect(!dinner.steak.paid)
+
+        dinner.receipt.reassign(dinner.steak, to: dinner.mePerson, markSelfPaid: true)
+        #expect(dinner.steak.paid)
+
+        dinner.receipt.reassign(dinner.steak, to: nil, markSelfPaid: true)
+        #expect(!dinner.steak.paid)
+        #expect(dinner.steak.peopleWhoPaid?.map(\.id) == [dinner.mePerson.id])
+    }
 }

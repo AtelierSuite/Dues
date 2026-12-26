@@ -431,7 +431,9 @@ struct ReceiptEditor: View {
                 existingItem.name = draftItem.name
                 existingItem.price = draftItem.price
                 existingItem.amount = max(draftItem.amount, 1)
-                existingItem.person = draftItem.person
+                if existingItem.person?.id != draftItem.person?.id {
+                    receipt.reassign(existingItem, to: draftItem.person, markSelfPaid: markSelfPaid)
+                }
                 targetItem = existingItem
             } else {
                 let newItem = ReceiptItem(name: draftItem.name, price: draftItem.price,
