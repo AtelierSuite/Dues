@@ -27,25 +27,7 @@ struct ReceiptItemsWidgetView: View {
             if let receipt = entry.receipt {
                 switch family {
                 case .systemLarge:
-                    HStack(alignment: .center, spacing: 8.0) {
-                        Text(receipt.name)
-                            .font(.system(size: 17.0))
-                            .bold()
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                        Spacer()
-                        Text(receipt.isPaid() ? LocalizedStringKey("Widget.Paid.Yes") :
-                                LocalizedStringKey("Widget.Paid.No"))
-                        .textCase(.uppercase)
-                        .foregroundStyle(.white)
-                        .font(.system(size: 15.0))
-                        .bold()
-                        .padding([.leading, .trailing], 4.0)
-                        .padding([.top, .bottom], 2.0)
-                        .background(receipt.isPaid() ? Color.green : Color.red)
-                        .clipShape(RoundedRectangle(cornerRadius: 8.0))
-                    }
-                    Divider()
+                    ReceiptWidgetHeader(receipt: receipt)
                     VStack(alignment: .leading, spacing: 8.0) {
                         ForEach((receipt.receiptItems ?? [])
                             .sorted(by: { $0.dateAdded < $1.dateAdded })
@@ -79,16 +61,7 @@ struct ReceiptItemsWidgetView: View {
                                     .bold()
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                 Spacer()
-                                Text(receipt.isPaid() ? LocalizedStringKey("Widget.Paid.Yes") :
-                                        LocalizedStringKey("Widget.Paid.No"))
-                                .textCase(.uppercase)
-                                .foregroundStyle(.white)
-                                .font(.system(size: 15.0))
-                                .bold()
-                                .padding([.leading, .trailing], 4.0)
-                                .padding([.top, .bottom], 2.0)
-                                .background(receipt.isPaid() ? Color.green : Color.red)
-                                .clipShape(RoundedRectangle(cornerRadius: 8.0))
+                                PaidBadge(isPaid: receipt.isPaid())
                             }
                             .compositingGroup()
                             .frame(width: metrics.size.width / 3)
@@ -133,13 +106,7 @@ struct ReceiptItemWidgetRow: View {
                         Image("Profile.Shared.Circle")
                             .resizable()
                     } else {
-                        if let photoData = photoData, let image = UIImage(data: photoData) {
-                            Image(uiImage: image)
-                                .resizable()
-                        } else {
-                            Image("Profile.Generic.Circle")
-                                .resizable()
-                        }
+                        WidgetAvatar(photoData: photoData)
                     }
                 }
                 .frame(width: 16.0, height: 16.0)

@@ -52,25 +52,7 @@ struct ReceiptProgressWidgetView: View {
                     .minimumScaleFactor(0.6)
                     .bold()
                 default:
-                    HStack(alignment: .center, spacing: 8.0) {
-                        Text(receipt.name)
-                            .font(.system(size: 17.0))
-                            .bold()
-                            .lineLimit(1)
-                            .truncationMode(.middle)
-                        Spacer()
-                        Text(receipt.isPaid() ? LocalizedStringKey("Widget.Paid.Yes") :
-                                LocalizedStringKey("Widget.Paid.No"))
-                        .textCase(.uppercase)
-                        .foregroundStyle(.white)
-                        .font(.system(size: 15.0))
-                        .bold()
-                        .padding([.leading, .trailing], 4.0)
-                        .padding([.top, .bottom], 2.0)
-                        .background(receipt.isPaid() ? Color.green : Color.red)
-                        .clipShape(RoundedRectangle(cornerRadius: 8.0))
-                    }
-                    Divider()
+                    ReceiptWidgetHeader(receipt: receipt)
                     Spacer(minLength: 0)
                     VStack(alignment: .center, spacing: 8.0) {
                         VStack(alignment: .center, spacing: 4.0) {
