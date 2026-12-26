@@ -15,7 +15,6 @@ struct ReceiptsView: View {
     @Query(sort: \Receipt.dateAdded, order: .reverse, animation: .snappy.speed(2)) var receipts: [Receipt]
     @Query(sort: \Person.name) var people: [Person]
 
-    // State variables
     @State var receiptBeingEdited: Receipt?
     @State var isNewReceipt: Bool = false
 
@@ -29,7 +28,6 @@ struct ReceiptsView: View {
     @State var isCameraDeniedPresented: Bool = false
     @State var pendingScannedImageData: Data?
 
-    // Filter & sort variables
     @AppStorage(wrappedValue: false, "HidePaidReceipts", store: defaults) var hidePaid: Bool
     @AppStorage(wrappedValue: "", "FilterPayerID", store: defaults) var filterPayerID: String
     @AppStorage(wrappedValue: true, "FilterShowIPaid", store: defaults) var filterShowIPaid: Bool
@@ -276,11 +274,9 @@ struct ReceiptsView: View {
     }
 
     func shouldShowReceipt(_ receipt: Receipt) -> Bool {
-        // Specific payer filter
         if let filterPayer = filterPayer, filterPayer != receipt.personWhoPaid {
             return false
         }
-        // "I paid" / "Others paid" filter
         let mePersonID = "ME"
         let iPaid = receipt.personWhoPaid?.id == mePersonID
         if !filterShowIPaid && iPaid {
@@ -362,13 +358,11 @@ struct ReceiptsView: View {
         isProcessingScan = true
         Task {
             let data = try? await item.loadTransferable(type: Data.self)
-            await MainActor.run {
-                isProcessingScan = false
-                if let data, let image = UIImage(data: data) {
-                    processScan([image])
-                } else {
-                    isScanFailedPresented = true
-                }
+            isProcessingScan = false
+            if let data, let image = UIImage(data: data) {
+                processScan([image])
+            } else {
+                isScanFailedPresented = true
             }
         }
     }
@@ -380,14 +374,12 @@ struct ReceiptsView: View {
             let rows = await ReceiptOCRService.recognizeRows(in: images)
             let parsed = ReceiptTextParser.parse(lines: rows)
             let imageData = Receipt.compressScannedImages(images)
-            await MainActor.run {
-                isProcessingScan = false
-                if parsed.isEmpty {
-                    pendingScannedImageData = imageData
-                    isNoItemsFoundPresented = true
-                } else {
-                    openEditor(forScanned: parsed, imageData: imageData)
-                }
+            isProcessingScan = false
+            if parsed.isEmpty {
+                pendingScannedImageData = imageData
+                isNoItemsFoundPresented = true
+            } else {
+                openEditor(forScanned: parsed, imageData: imageData)
             }
         }
     }

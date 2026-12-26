@@ -22,7 +22,7 @@ struct PersonDeduplicationTests {
         store.context.insert(alice)
 
         let receipt1 = Receipt(name: "Lunch")
-        receipt1.setPersonWhoPaid(to: newerMe)
+        receipt1.personWhoPaid = newerMe
         receipt1.addPeopleWhoParticipated(from: [olderMe, newerMe, alice])
         let item1 = ReceiptItem(name: "Ramen", price: 15.0, amount: 1)
         item1.setPurchaser(to: newerMe)
@@ -32,7 +32,7 @@ struct PersonDeduplicationTests {
         store.context.insert(receipt1)
 
         let receipt2 = Receipt(name: "Coffee")
-        receipt2.setPersonWhoPaid(to: alice)
+        receipt2.personWhoPaid = alice
         receipt2.addPeopleWhoParticipated(from: [newerMe, alice])
         store.context.insert(receipt2)
         try store.context.save()

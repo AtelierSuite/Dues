@@ -29,8 +29,6 @@ struct TogglePaidIntent: AppIntent {
                 receiptItem.paid.toggle()
             }
             try? sharedModelContainer.mainContext.save()
-            // Set flag so main app knows to reload data
-            defaults.set(true, forKey: "WidgetDidUpdate")
             WidgetCenter.shared.reloadAllTimelines()
         }
         return .result()

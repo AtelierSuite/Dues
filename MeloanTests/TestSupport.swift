@@ -45,7 +45,7 @@ struct DinnerFixture {
 
         receipt = Receipt(name: "Dinner")
         store.context.insert(receipt)
-        receipt.setPersonWhoPaid(to: mePerson)
+        receipt.personWhoPaid = mePerson
         receipt.addPeopleWhoParticipated(from: [mePerson, alice, bob])
 
         steak = ReceiptItem(name: "Steak", price: 30.0, amount: 1)

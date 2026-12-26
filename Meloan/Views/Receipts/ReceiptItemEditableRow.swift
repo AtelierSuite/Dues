@@ -9,21 +9,12 @@ struct ReceiptItemEditableRow: View {
     var isDisabled: Bool
     @ScaledMetric(relativeTo: .subheadline) var priceFieldWidth: CGFloat = 120.0
 
-    init(item: Binding<ReceiptDraft.Discount>, placeholderText: String, currencyCode: String? = nil) {
+    init(item: Binding<ReceiptDraft.Adjustment>, placeholderText: String, currencyCode: String? = nil) {
         self._name = item.name
         self._price = item.price
         self.placeholderText = placeholderText
         self.currencyCode = currencyCode
-        self.isDisabled = false
-    }
-
-    init(item: Binding<ReceiptDraft.Tax>, placeholderText: String, currencyCode: String? = nil) {
-        self._name = item.name
-        self._price = item.price
-        self.placeholderText = placeholderText
-        self.currencyCode = currencyCode
-        self.isDisabled = item.wrappedValue.id.starts(with: "AUTOTAX-")
-            || item.wrappedValue.id.starts(with: "AUTOTEN-")
+        self.isDisabled = AutoCharges.isAutomatic(taxItemID: item.wrappedValue.id)
     }
 
     var body: some View {

@@ -24,7 +24,6 @@ struct ReceiptItemEntity: AppEntity {
     @Property(title: "Receipt")
     var receiptName: String
 
-    var receiptID: String?
     var currencyCode: String?
 
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Receipt Item")
@@ -43,7 +42,6 @@ struct ReceiptItemEntity: AppEntity {
         self.isPaid = item.paid
         self.personName = item.person?.name
         self.receiptName = receipt?.name ?? ""
-        self.receiptID = receipt?.id
         self.currencyCode = receipt?.currencyCode
     }
 }

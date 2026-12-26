@@ -52,12 +52,6 @@ struct ReceiptSettlementTests {
 
     // MARK: - Shared items
 
-    @Test func sharedItemCostIsSplitEvenlyBetweenParticipants() throws {
-        let dinner = try DinnerFixture()
-        // Bob only shares the wine: (30 / 3) x 1.05
-        #expect(isClose(dinner.receipt.sumOwed(to: dinner.mePerson, for: dinner.bob), 10.5))
-    }
-
     @Test func sharedItemCostExcludesItemsThePersonHasPaid() throws {
         let dinner = try DinnerFixture()
         dinner.wine.addPersonWhoPaid(from: [dinner.alice])
@@ -144,7 +138,7 @@ struct ReceiptSettlementTests {
         let snack = ReceiptItem(name: "Snack", price: 5.0, amount: 1)
         store.context.insert(mePerson)
         store.context.insert(receipt)
-        receipt.setPersonWhoPaid(to: mePerson)
+        receipt.personWhoPaid = mePerson
         receipt.addPeopleWhoParticipated(from: [mePerson])
         receipt.addReceiptItems(from: [snack])
         receipt.setLenderItemsPaid()
@@ -154,7 +148,7 @@ struct ReceiptSettlementTests {
 
     @Test func setLenderItemsPaidWithoutPayerDoesNothing() throws {
         let dinner = try DinnerFixture()
-        dinner.receipt.setPersonWhoPaid(to: nil)
+        dinner.receipt.personWhoPaid = nil
         dinner.receipt.setLenderItemsPaid()
         #expect(!dinner.pasta.paid)
         #expect(dinner.wine.peopleWhoPaid?.isEmpty ?? true)
@@ -309,7 +303,7 @@ struct ReceiptSetSettledTests {
 
         let usdReceipt = Receipt(name: "NY Dinner")
         usdReceipt.currencyCode = "USD"
-        usdReceipt.setPersonWhoPaid(to: mePerson)
+        usdReceipt.personWhoPaid = mePerson
         usdReceipt.addPeopleWhoParticipated(from: [mePerson, alice])
         let burger = ReceiptItem(name: "Burger", price: 20.0, amount: 1)
         burger.setPurchaser(to: alice)
@@ -318,7 +312,7 @@ struct ReceiptSetSettledTests {
 
         let jpyReceipt = Receipt(name: "Tokyo Ramen")
         jpyReceipt.currencyCode = "JPY"
-        jpyReceipt.setPersonWhoPaid(to: mePerson)
+        jpyReceipt.personWhoPaid = mePerson
         jpyReceipt.addPeopleWhoParticipated(from: [mePerson, alice])
         let ramen = ReceiptItem(name: "Ramen", price: 1500.0, amount: 1)
         ramen.setPurchaser(to: alice)

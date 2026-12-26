@@ -43,19 +43,6 @@ struct ReceiptEntity: AppEntity {
                               subtitle: "\(dateAdded.formatted(date: .abbreviated, time: .omitted)) · \(format(total, currencyCode: currencyCode))")
     }
 
-    init(id: String, name: String) {
-        self.id = id
-        self.name = name
-        self.total = .zero
-        self.unpaidAmount = .zero
-        self.isPaid = false
-        self.payerName = nil
-        self.participantNames = []
-        self.shares = []
-        self.dateAdded = .now
-        self.items = []
-    }
-
     init(from receipt: Receipt) {
         self.id = receipt.id
         self.name = receipt.name

@@ -5,7 +5,7 @@ import SwiftUI
 struct ReceiptTipMenu: View {
 
     @AppStorage(wrappedValue: "", "CurrencySymbol", store: defaults) var currencySymbol: String
-    @Binding var taxItems: [ReceiptDraft.Tax]
+    @Binding var taxItems: [ReceiptDraft.Adjustment]
     var subtotal: Double
     var totalBeforeTip: Double
     var receiptCurrencyCode: String?
@@ -71,9 +71,9 @@ struct ReceiptTipMenu: View {
         if let index = newTaxItems.firstIndex(where: { Gratuity.isTip(id: $0.id) }) {
             newTaxItems[index].price = amount
         } else {
-            newTaxItems.append(ReceiptDraft.Tax(id: Gratuity.idPrefix + UUID().uuidString,
-                                                name: NSLocalizedString("Receipt.Tip", comment: ""),
-                                                price: amount, dateAdded: Date.now))
+            newTaxItems.append(ReceiptDraft.Adjustment(id: Gratuity.idPrefix + UUID().uuidString,
+                                                       name: NSLocalizedString("Receipt.Tip", comment: ""),
+                                                       price: amount, dateAdded: Date.now))
         }
         taxItems = newTaxItems
     }

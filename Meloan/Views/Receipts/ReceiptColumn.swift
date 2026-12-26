@@ -7,14 +7,6 @@ struct ReceiptColumn: View {
     @EnvironmentObject var navigationManager: NavigationManager
     @State var receipt: Receipt
 
-    var receiptCornerRadius: CGFloat {
-        if #available(iOS 26.0, *) {
-            return 20.0
-        } else {
-            return 10.0
-        }
-    }
-
     // Derived from the receipt ID so the stamp texture stays put across redraws.
     var stampNoiseOffset: CGSize {
         let seed = receipt.id.unicodeScalars.reduce(UInt64(5381)) { ($0 &* 33) &+ UInt64($1.value) }
@@ -104,6 +96,6 @@ struct ReceiptColumn: View {
         }
         .background(Color(uiColor: UIColor.secondarySystemGroupedBackground))
         .frame(width: 288.0)
-        .clipShape(RoundedRectangle(cornerRadius: receiptCornerRadius))
+        .clipShape(RoundedRectangle(cornerRadius: 20.0))
     }
 }

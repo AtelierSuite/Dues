@@ -312,23 +312,6 @@
         }
       }
     },
-    "Widget.Total.Paid" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paid: %1"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支払済: %1"
-          }
-        }
-      }
-    },
     "Widget.Total.Paid.Large" : {
       "extractionState" : "manual",
       "localizations" : {

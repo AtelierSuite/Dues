@@ -10,11 +10,6 @@ struct ReceiptEditor: View {
     @Environment(\.undoManager) var undoManager
     @Environment(\.dismiss) var dismiss
     @AppStorage(wrappedValue: true, "MarkSelfPaid", store: defaults) var markSelfPaid: Bool
-    @AppStorage(wrappedValue: 0.0, "TaxRate", store: defaults) var taxRate: Double
-    @AppStorage(wrappedValue: "", "TaxRateCountry", store: defaults) var taxRateCountry: String
-    @AppStorage(wrappedValue: "", "TaxRateType", store: defaults) var taxRateType: String
-    @AppStorage(wrappedValue: false, "AddTenPercent", store: defaults) var addTenPercent: Bool
-    @AppStorage(wrappedValue: false, "TaxAboveServiceCharge", store: defaults) var taxAboveServiceCharge: Bool
     @State var isPersonPickerPresented: Bool = false
     @State var isSaveConfirmed: Bool = false
     @State private var isSaveErrorPresented: Bool = false
@@ -24,6 +19,7 @@ struct ReceiptEditor: View {
     @State var draft: ReceiptDraft
     var receipt: Receipt
     var isNewReceipt: Bool = false
+    let autoChargeSettings = AutoCharges.Settings.current
 
     init(receipt: Receipt, isNewReceipt: Bool = false) {
         self.receipt = receipt
@@ -161,14 +157,14 @@ struct ReceiptEditor: View {
                     Spacer()
                     Button {
                         draft.discountItems.append(
-                            ReceiptDraft.Discount(id: UUID().uuidString, name: "", price: 0.0,
-                                                  dateAdded: Date.now))
+                            ReceiptDraft.Adjustment(id: UUID().uuidString, name: "", price: 0.0,
+                                                    dateAdded: Date.now))
                     } label: {
                         Image(systemName: "plus.circle")
                     }
                 }
             }
-            if draft.taxItems.isEmpty && taxRateCountry != "" {
+            if draft.taxItems.isEmpty && autoChargeSettings.taxRateCountry != "" {
                 Section {
                     Text("Receipt.Tax.AutomaticallyCalculatedHint")
                         .font(.subheadline)
@@ -200,17 +196,18 @@ struct ReceiptEditor: View {
                         tipMenu
                         Button {
                             draft.taxItems.append(
-                                ReceiptDraft.Tax(id: UUID().uuidString, name: "", price: 0.0,
-                                                 dateAdded: Date.now))
+                                ReceiptDraft.Adjustment(id: UUID().uuidString, name: "", price: 0.0,
+                                                        dateAdded: Date.now))
                         } label: {
                             Image(systemName: "plus.circle")
                         }
                     }
                 } footer: {
-                    if draftHasManualTax && autoChargesConfigured {
+                    if draftHasManualTax && autoChargeSettings.isConfigured {
                         Text("Receipt.Tax.ManualOverridesAutoHint")
                             .font(.subheadline)
-                    } else if taxRateCountry != "" && draft.taxItems.allSatisfy({ Gratuity.isTip(id: $0.id) }) {
+                    } else if autoChargeSettings.taxRateCountry != "" &&
+                                draft.taxItems.allSatisfy({ Gratuity.isTip(id: $0.id) }) {
                         // Only a tip so far: the automatic tax is still added on save.
                         Text("Receipt.Tax.AutomaticallyCalculatedHint")
                             .font(.subheadline)
@@ -261,9 +258,7 @@ struct ReceiptEditor: View {
             ToolbarItemGroup(placement: .topBarLeading) {
                 cancelButton
             }
-            if #available(iOS 26.0, *) {
-                ToolbarSpacer(.fixed, placement: .topBarLeading)
-            }
+            ToolbarSpacer(.fixed, placement: .topBarLeading)
             ToolbarItemGroup(placement: .topBarLeading) {
                 Button {
                     undoManager?.undo()
@@ -353,11 +348,12 @@ struct ReceiptEditor: View {
     /// the user's own tax lines, or else the automatic charges `saveEditing()` will add.
     var totalBeforeTip: Double {
         let manualTax = draft.taxItems
-            .filter { isManualTax(id: $0.id) }
+            .filter { AutoCharges.isManual(taxItemID: $0.id) }
             .reduce(0.0) { $0 + $1.price }
         var total = draft.sumOfItems() - draft.sumOfDiscounts() + manualTax
         if !draftHasManualTax {
-            let autoCharges = autoCharges(sumOfItems: draft.sumOfItems(), hasManualTax: false)
+            let autoCharges = AutoCharges(settings: autoChargeSettings, sumOfItems: draft.sumOfItems(),
+                                          hasManualTax: false)
             total += (autoCharges.serviceCharge ?? 0.0) + (autoCharges.tax ?? 0.0)
         }
         return total
@@ -375,27 +371,15 @@ struct ReceiptEditor: View {
         }
     }
 
-    @ViewBuilder var cancelButton: some View {
-        if #available(iOS 26.0, *) {
-            Button(role: .cancel) {
-                cancelEditing()
-            }
-        } else {
-            Button("Shared.Cancel") {
-                cancelEditing()
-            }
+    var cancelButton: some View {
+        Button(role: .cancel) {
+            cancelEditing()
         }
     }
 
-    @ViewBuilder var saveButton: some View {
-        if #available(iOS 26.0, *) {
-            Button(role: .confirm) {
-                saveEditing()
-            }
-        } else {
-            Button("Shared.Save") {
-                saveEditing()
-            }
+    var saveButton: some View {
+        Button(role: .confirm) {
+            saveEditing()
         }
     }
 
@@ -415,8 +399,7 @@ struct ReceiptEditor: View {
         if isNewReceipt && receipt.modelContext == nil {
             modelContext.insert(receipt)
         }
-        // Apply draft data to the model
-        let previousPayerID = receipt.personWhoPaid?.id
+        let payerChanged = receipt.personWhoPaid?.id != draft.personWhoPaid?.id
         receipt.name = draft.name
         receipt.transactionDate = draft.transactionDate
         receipt.notes = draft.notes.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -425,7 +408,6 @@ struct ReceiptEditor: View {
         receipt.personWhoPaid = draft.personWhoPaid
         receipt.peopleWhoParticipated = draft.peopleWhoParticipated
 
-        // Sync receipt items
         let existingItems = receipt.items(sorted: false)
         let draftItemIDs = Set(draft.receiptItems.map { $0.id })
         for existingItem in existingItems where !draftItemIDs.contains(existingItem.id) {
@@ -466,7 +448,6 @@ struct ReceiptEditor: View {
             }
         }
 
-        // Sync discount items
         var existingDiscounts: [String: DiscountItem] = [:]
         for existingDiscount in receipt.discountItems(sorted: false) {
             if existingDiscounts[existingDiscount.id] == nil {
@@ -494,7 +475,6 @@ struct ReceiptEditor: View {
             }
         }
 
-        // Sync tax items
         let existingTaxes = receipt.taxItems(sorted: false)
         let draftTaxIDs = Set(draft.taxItems.map { $0.id })
         for existingTax in existingTaxes where !draftTaxIDs.contains(existingTax.id) {
@@ -515,7 +495,6 @@ struct ReceiptEditor: View {
         // Honor the MarkSelfPaid setting on first creation or whenever the payer
         // changes, but skip it when the payer is unchanged so manual paid/unpaid
         // toggles made on an existing receipt are never silently overwritten.
-        let payerChanged = previousPayerID != receipt.personWhoPaid?.id
         if markSelfPaid && (isNewReceipt || payerChanged) {
             receipt.setLenderItemsPaid()
         }
@@ -544,30 +523,6 @@ struct ReceiptEditor: View {
     /// When true, `saveEditing()` suppresses the automatic tax and service charge to
     /// avoid double-charging — surfaced to the user via a section footer.
     var draftHasManualTax: Bool {
-        draft.taxItems.contains { isManualTax(id: $0.id) }
-    }
-
-    /// Whether a tax line was entered by the user. Automatic charges and tips don't count:
-    /// a tip is not tax, so it never turns the automatic charges off.
-    func isManualTax(id: String) -> Bool {
-        AutoCharges.isManual(taxItemID: id)
-    }
-
-    /// The automatic service charge and tax for items summing to `sumOfItems`, per the
-    /// user's settings. Shared by `saveEditing()` and the tip round-up preview so both
-    /// agree on the total.
-    func autoCharges(sumOfItems: Double, hasManualTax: Bool) -> AutoCharges {
-        AutoCharges(settings: autoChargeSettings, sumOfItems: sumOfItems, hasManualTax: hasManualTax)
-    }
-
-    var autoChargeSettings: AutoCharges.Settings {
-        AutoCharges.Settings(addServiceCharge: addTenPercent, taxRateCountry: taxRateCountry,
-                             taxRate: taxRate, taxRateType: taxRateType,
-                             taxAboveServiceCharge: taxAboveServiceCharge)
-    }
-
-    /// Whether the user has any automatic tax/service-charge setting enabled.
-    var autoChargesConfigured: Bool {
-        autoChargeSettings.isConfigured
+        draft.taxItems.contains { AutoCharges.isManual(taxItemID: $0.id) }
     }
 }

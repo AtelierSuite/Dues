@@ -147,3 +147,13 @@ extension Person {
         return canonical
     }
 }
+
+extension [Person] {
+
+    /// "Me" first, then everyone else by name.
+    func sortedMeFirst() -> [Person] {
+        let others = filter { $0.id != "ME" }
+            .sorted { $0.name != $1.name ? $0.name < $1.name : $0.id < $1.id }
+        return (first { $0.id == "ME" }.map { [$0] } ?? []) + others
+    }
+}

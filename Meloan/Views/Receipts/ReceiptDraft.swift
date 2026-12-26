@@ -20,14 +20,7 @@ class ReceiptDraft {
         }
     }
 
-    struct Discount: Identifiable, Equatable {
-        var id: String
-        var name: String
-        var price: Double
-        var dateAdded: Date
-    }
-
-    struct Tax: Identifiable, Equatable {
+    struct Adjustment: Identifiable, Equatable {
         var id: String
         var name: String
         var price: Double
@@ -40,8 +33,8 @@ class ReceiptDraft {
     var currencyCode: String?
     var receiptImageData: Data?
     var receiptItems: [Item]
-    var discountItems: [Discount]
-    var taxItems: [Tax]
+    var discountItems: [Adjustment]
+    var taxItems: [Adjustment]
     var personWhoPaid: Person?
     var peopleWhoParticipated: [Person]?
     var isApplyingUndoRedo: Bool = false
@@ -67,12 +60,12 @@ class ReceiptDraft {
         var discountIDs = Set<String>()
         self.discountItems = receipt.discountItems().map { item in
             let id = discountIDs.insert(item.id).inserted ? item.id : UUID().uuidString
-            return Discount(id: id, name: item.name, price: item.price,
-                            dateAdded: item.dateAdded)
+            return Adjustment(id: id, name: item.name, price: item.price,
+                              dateAdded: item.dateAdded)
         }
         self.taxItems = receipt.taxItems().map { item in
-            Tax(id: item.id, name: item.name, price: item.price,
-                dateAdded: item.dateAdded)
+            Adjustment(id: item.id, name: item.name, price: item.price,
+                       dateAdded: item.dateAdded)
         }
     }
 
@@ -85,15 +78,6 @@ class ReceiptDraft {
     }
 
     func participants() -> [Person] {
-        guard let peopleWhoParticipated = peopleWhoParticipated else { return [] }
-        var result: [Person] = []
-        if let mePerson = peopleWhoParticipated.first(where: { $0.id == "ME" }) {
-            result.append(mePerson)
-        }
-        let remaining = peopleWhoParticipated
-            .filter { $0.id != "ME" }
-            .sorted { $0.name < $1.name }
-        result.append(contentsOf: remaining)
-        return result
+        (peopleWhoParticipated ?? []).sortedMeFirst()
     }
 }

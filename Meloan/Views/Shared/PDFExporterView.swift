@@ -1,6 +1,5 @@
 import Komponents
 import PDFKit
-import QuickLook
 import SwiftUI
 
 struct PDFExporterView: View {

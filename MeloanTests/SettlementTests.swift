@@ -18,7 +18,7 @@ struct SettlementTests {
 
         // Me paid $40 for Alice, $10 for Bob
         let dinner = Receipt(name: "Dinner")
-        dinner.setPersonWhoPaid(to: mePerson)
+        dinner.personWhoPaid = mePerson
         dinner.addPeopleWhoParticipated(from: [mePerson, alice, bob])
         let aliceMeal = ReceiptItem(name: "Steak", price: 40.0, amount: 1)
         aliceMeal.setPurchaser(to: alice)
@@ -29,7 +29,7 @@ struct SettlementTests {
 
         // Alice paid $15 for Me
         let coffee = Receipt(name: "Coffee")
-        coffee.setPersonWhoPaid(to: alice)
+        coffee.personWhoPaid = alice
         coffee.addPeopleWhoParticipated(from: [mePerson, alice])
         let myCoffee = ReceiptItem(name: "Latte", price: 15.0, amount: 1)
         myCoffee.setPurchaser(to: mePerson)
@@ -68,7 +68,7 @@ struct SettlementTests {
         store.context.insert(alice)
 
         let r1 = Receipt(name: "Lunch")
-        r1.setPersonWhoPaid(to: mePerson)
+        r1.personWhoPaid = mePerson
         r1.addPeopleWhoParticipated(from: [mePerson, alice])
         let i1 = ReceiptItem(name: "Ramen", price: 20.0, amount: 1)
         i1.setPurchaser(to: alice)
@@ -76,7 +76,7 @@ struct SettlementTests {
         store.context.insert(r1)
 
         let r2 = Receipt(name: "Drinks")
-        r2.setPersonWhoPaid(to: alice)
+        r2.personWhoPaid = alice
         r2.addPeopleWhoParticipated(from: [mePerson, alice])
         let i2 = ReceiptItem(name: "Beer", price: 20.0, amount: 1)
         i2.setPurchaser(to: mePerson)

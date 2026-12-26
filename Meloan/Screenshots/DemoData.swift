@@ -104,7 +104,7 @@ enum DemoData {
             taxItem.dateAdded = start.addingTimeInterval(Double(index))
             return taxItem
         })
-        receipt.setPersonWhoPaid(to: payer)
+        receipt.personWhoPaid = payer
         receipt.addPeopleWhoParticipated(from: participants)
         receipt.setLenderItemsPaid()
         return receipt

@@ -122,10 +122,6 @@ extension Receipt {
         return Money.amount(minorUnits(of: (discountItems ?? []).map { $0.price }, places: places), places: places)
     }
 
-    func taxRate() -> Double {
-        return totals().taxRate
-    }
-
     func sumOwed(to lender: Person, for borrower: Person) -> Double {
         let places = decimalPlaces
         return Money.amount(minorUnitsOwed(to: lender, for: borrower, places: places), places: places)
@@ -188,18 +184,7 @@ extension Receipt {
     }
 
     func participants() -> [Person] {
-        if let peopleWhoParticipated = peopleWhoParticipated {
-            var participants: [Person] = []
-            if let mePerson = peopleWhoParticipated.first(where: { $0.id == "ME" }) {
-                participants.append(mePerson)
-            }
-            let remainingPeopleSorted = peopleWhoParticipated
-                .filter({ $0.id != "ME" })
-                .sorted(by: { $0.name != $1.name ? $0.name < $1.name : $0.id < $1.id })
-            participants.append(contentsOf: remainingPeopleSorted)
-            return participants
-        }
-        return []
+        return (peopleWhoParticipated ?? []).sortedMeFirst()
     }
 
     func borrowers() -> [Person] {
@@ -226,10 +211,6 @@ extension Receipt {
         self.taxItems?.append(contentsOf: taxItems)
     }
 
-    func setPersonWhoPaid(to personWhoPaid: Person?) {
-        self.personWhoPaid = personWhoPaid
-    }
-
     func addPeopleWhoParticipated(from peopleWhoParticipated: [Person]) {
         self.peopleWhoParticipated?.append(contentsOf: peopleWhoParticipated)
     }
@@ -243,7 +224,7 @@ extension Receipt {
         for item in receiptItems ?? [] where item.person == nil {
             let itemSharers = item.sharers(from: allParticipants)
             let sharerIDs = Set(itemSharers.map { $0.id })
-            if sharerIDs.contains(personWhoPaid.id), !item.personHasPaid(personWhoPaid) {
+            if sharerIDs.contains(personWhoPaid.id) {
                 item.addPersonWhoPaid(from: [personWhoPaid])
             }
             item.refreshSharedPaidState(participantIDs: sharerIDs)

@@ -133,16 +133,6 @@
         }
       }
     },
-    "%d%%": {
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": ""
-          }
-        }
-      }
-    },
     "A short name for the bill, such as the restaurant or occasion.": {
       "localizations": {
         "ja": {
@@ -1904,23 +1894,6 @@
         }
       }
     },
-    "IOU.SelectReceipt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Receipt"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "レシート"
-          }
-        }
-      }
-    },
     "IOU.SettleUp": {
       "extractionState": "manual",
       "localizations": {
@@ -2662,91 +2635,6 @@
         }
       }
     },
-    "More.Customization": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Customization"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "カスタマイズ"
-          }
-        }
-      }
-    },
-    "More.Customization.AppIcon": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App Icon"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アイコン"
-          }
-        }
-      }
-    },
-    "More.Customization.AppIcon.Dollar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dollar (Default)"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ドル（デフォルト）"
-          }
-        }
-      }
-    },
-    "More.Customization.AppIcon.JapaneseYen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Japanese Yen"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "日本円"
-          }
-        }
-      }
-    },
-    "More.Customization.AppIcon.VietnameseDong": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vietnamese Dong"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ベトナムドン"
-          }
-        }
-      }
-    },
     "More.Data": {
       "extractionState": "manual",
       "localizations": {
@@ -3303,23 +3191,6 @@
         }
       }
     },
-    "More.Receipts.AutomaticTaxRate.Description": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatically calculate tax based on the price of the items."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "外税は商品の値段をもとに自動的に計算されます。"
-          }
-        }
-      }
-    },
     "More.Receipts.Footer": {
       "extractionState": "manual",
       "localizations": {
@@ -3354,23 +3225,6 @@
         }
       }
     },
-    "More.Receipts.MarkSelfPaid.Description": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatically mark items purchased/ordered by the payer paid."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支払人の商品は自動的に支払済とされます。"
-          }
-        }
-      }
-    },
     "More.Receipts.ServiceCharge": {
       "extractionState": "manual",
       "localizations": {
@@ -3388,23 +3242,6 @@
         }
       }
     },
-    "More.Receipts.ServiceCharge.Description": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatically add a 10% service charge."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "10%のサービス料は自動的に追加されます。"
-          }
-        }
-      }
-    },
     "More.Receipts.TaxAboveServiceCharge": {
       "extractionState": "manual",
       "localizations": {
@@ -3418,23 +3255,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "サービス料の上に税金を計算"
-          }
-        }
-      }
-    },
-    "More.Receipts.TaxAboveServiceCharge.Description": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calculate tax on the service charge instead of the item total."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "商品合計ではなくサービス料に基づいて税金を計算します。"
           }
         }
       }
@@ -3889,40 +3709,6 @@
         }
       }
     },
-    "Receipt.Assign.Description": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assign each receipt item to the person who purchased/ordered the item."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "各商品を購入または注文した人に割り当ててください。"
-          }
-        }
-      }
-    },
-    "Receipt.Assign.Title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assign Receipt Items"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "商品または項目を割り当て"
-          }
-        }
-      }
-    },
     "Receipt.Create.Manual": {
       "extractionState": "manual",
       "localizations": {
@@ -3953,23 +3739,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "新規レシート"
-          }
-        }
-      }
-    },
-    "Receipt.Create.New": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New Receipt"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新しいレシート"
           }
         }
       }
@@ -4446,40 +4215,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "支払済とするについて"
-          }
-        }
-      }
-    },
-    "Receipt.MarkPaidIntent.Text": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marks a receipt item paid."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "商品を支払済とします。"
-          }
-        }
-      }
-    },
-    "Receipt.MarkPaidIntent.Title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mark Item Paid"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支払済とする"
           }
         }
       }
@@ -5852,23 +5587,6 @@
         }
       }
     },
-    "Scan.ReviewHint": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check the scanned items below, then assign people and save."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下のスキャン結果を確認し、担当者を割り当てて保存してください。"
-          }
-        }
-      }
-    },
     "Search People": {
       "localizations": {
         "ja": {
@@ -5994,23 +5712,6 @@
         }
       }
     },
-    "Shared.AutoSaving": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Changes will be automatically saved."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "編集した内容は自動的に保存されています。"
-          }
-        }
-      }
-    },
     "Shared.Cancel": {
       "extractionState": "manual",
       "localizations": {
@@ -6075,22 +5776,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "削除"
-          }
-        }
-      }
-    },
-    "Shared.Done": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完了"
           }
         }
       }
@@ -7097,23 +6782,6 @@
         }
       }
     },
-    "State.US-AK": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alaska"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アラスカ"
-          }
-        }
-      }
-    },
     "State.US-AL": {
       "extractionState": "manual",
       "localizations": {
@@ -7144,23 +6812,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "アーカンソー"
-          }
-        }
-      }
-    },
-    "State.US-AS": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "American Samoa"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アメリカ領サモア"
           }
         }
       }
@@ -7250,23 +6901,6 @@
         }
       }
     },
-    "State.US-DE": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delaware"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "デラウェア"
-          }
-        }
-      }
-    },
     "State.US-FL": {
       "extractionState": "manual",
       "localizations": {
@@ -7284,23 +6918,6 @@
         }
       }
     },
-    "State.US-FM": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Federated States Of Micronesia"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ミクロネシア連邦"
-          }
-        }
-      }
-    },
     "State.US-GA": {
       "extractionState": "manual",
       "localizations": {
@@ -7314,23 +6931,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ジョージア"
-          }
-        }
-      }
-    },
-    "State.US-GU": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guam"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "グアム"
           }
         }
       }
@@ -7522,23 +7122,6 @@
         }
       }
     },
-    "State.US-MH": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marshall Islands"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "マーシャル諸島"
-          }
-        }
-      }
-    },
     "State.US-MI": {
       "extractionState": "manual",
       "localizations": {
@@ -7590,23 +7173,6 @@
         }
       }
     },
-    "State.US-MP": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Northern Mariana Islands"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "北マリアナ諸島"
-          }
-        }
-      }
-    },
     "State.US-MS": {
       "extractionState": "manual",
       "localizations": {
@@ -7620,23 +7186,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ミシシッピ"
-          }
-        }
-      }
-    },
-    "State.US-MT": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Montana"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "モンタナ"
           }
         }
       }
@@ -7688,23 +7237,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ネブラスカ"
-          }
-        }
-      }
-    },
-    "State.US-NH": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New Hampshire"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ニューハンプシャー"
           }
         }
       }
@@ -7811,23 +7343,6 @@
         }
       }
     },
-    "State.US-OR": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oregon"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "オレゴン"
-          }
-        }
-      }
-    },
     "State.US-PA": {
       "extractionState": "manual",
       "localizations": {
@@ -7858,23 +7373,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "プエルトリコ"
-          }
-        }
-      }
-    },
-    "State.US-PW": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Palau"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "パラオ"
           }
         }
       }
@@ -7994,23 +7492,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "バージニア"
-          }
-        }
-      }
-    },
-    "State.US-VI": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Virgin Islands"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ヴァージン諸島"
           }
         }
       }

@@ -2,7 +2,6 @@ import SwiftUI
 
 struct PeopleDetailView: View {
 
-    @Environment(\.dismiss) var dismiss
     @State var person: Person
 
     var body: some View {

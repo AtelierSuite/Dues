@@ -1,16 +1,5 @@
 import SwiftUI
 
-extension View {
-    @ViewBuilder
-    func liquidGlassCapsule() -> some View {
-        if #available(iOS 26.0, *) {
-            self.glassEffect(.regular, in: Capsule())
-        } else {
-            self.background(.regularMaterial, in: Capsule())
-        }
-    }
-}
-
 struct ToastCapsule: View {
 
     let toast: ToastManager.Toast
@@ -37,7 +26,7 @@ struct ToastCapsule: View {
         }
         .padding(.horizontal, 20.0)
         .padding(.vertical, 13.0)
-        .liquidGlassCapsule()
+        .glassEffect(.regular, in: Capsule())
         .shadow(color: .black.opacity(0.18), radius: 12.0, y: 4.0)
         .padding(.horizontal, 16.0)
         .accessibilityElement(children: .combine)

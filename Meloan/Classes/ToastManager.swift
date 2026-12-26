@@ -15,7 +15,6 @@ final class ToastManager: ObservableObject {
 
     func show(message: String,
               actionTitle: String = NSLocalizedString("Toast.Undo", comment: ""),
-              duration: Double = 4.5,
               action: (() -> Void)? = nil) {
         dismissTask?.cancel()
         self.action = action
@@ -23,7 +22,7 @@ final class ToastManager: ObservableObject {
             current = Toast(message: message, actionTitle: action != nil ? actionTitle : nil)
         }
         dismissTask = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(duration))
+            try? await Task.sleep(for: .seconds(4.5))
             guard !Task.isCancelled else { return }
             self?.dismiss()
         }

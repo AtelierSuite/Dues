@@ -227,7 +227,6 @@ func maskedScreen(raw: NSImage) -> NSImage {
     return image
 }
 
-/// Draws the device `width` wide and centered, with its top `top` down from the top of the canvas.
 /// Where the device starts, down from the top of the canvas, matching Tables.
 let deviceTop: CGFloat = 311
 

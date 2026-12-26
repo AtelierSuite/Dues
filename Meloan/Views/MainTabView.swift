@@ -7,7 +7,6 @@ import TipKit
 
 struct MainTabView: View {
 
-    @Environment(\.scenePhase) var scenePhase
     @Environment(\.modelContext) var modelContext
     @Environment(\.requestReview) var requestReview
     @EnvironmentObject var tabManager: TabManager
@@ -70,11 +69,6 @@ struct MainTabView: View {
             }
             tabManager.previouslySelectedTab = newValue
         })
-        .onChange(of: scenePhase) { _, newValue in
-            if newValue == .active {
-                checkForWidgetUpdates()
-            }
-        }
         .onReceive(NotificationCenter.default.publisher(
             for: NSPersistentCloudKitContainer.eventChangedNotification
         )) { notification in
@@ -106,15 +100,6 @@ struct MainTabView: View {
             mePerson.photo = UIImage(named: "Profile.Me.Circle")!.pngData()
             modelContext.insert(mePerson)
             try? modelContext.save()
-        }
-    }
-
-    /// The widget flips WidgetDidUpdate after an interactive toggle; the app
-    /// only clears the flag — @Query views observe the store directly, so no
-    /// manual fetch is needed.
-    func checkForWidgetUpdates() {
-        if defaults.bool(forKey: "WidgetDidUpdate") {
-            defaults.set(false, forKey: "WidgetDidUpdate")
         }
     }
 }

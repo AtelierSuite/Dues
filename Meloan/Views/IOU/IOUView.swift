@@ -201,7 +201,7 @@ struct IOUView: View {
 
     @ViewBuilder
     func summaryBanner(totals: [CurrencyAmount], unroundedTotals: [CurrencyAmount]) -> some View {
-        if personWhoPaid != nil && !totals.isEmpty {
+        if !totals.isEmpty {
             let unroundedMap = Dictionary(uniqueKeysWithValues: unroundedTotals.map { ($0.currencyCode, $0.amount) })
             VStack(alignment: .trailing, spacing: 4.0) {
                 HStack(alignment: .top, spacing: 8.0) {

@@ -72,11 +72,7 @@ struct PersonQuery: EntityStringQuery, Sendable {
     func all(where isIncluded: (Person) -> Bool = { _ in true }) -> [PersonEntity] {
         do {
             let people = try sharedModelContainer.mainContext.fetch(FetchDescriptor<Person>())
-            let mePeople: [Person] = people.filter { $0.id == "ME" }
-            let others: [Person] = people
-                .filter { $0.id != "ME" }
-                .sorted { $0.name != $1.name ? $0.name < $1.name : $0.id < $1.id }
-            return PersonEntity.make(from: (mePeople + others).filter(isIncluded))
+            return PersonEntity.make(from: people.sortedMeFirst().filter(isIncluded))
         } catch {
             debugPrint(error.localizedDescription)
             return []

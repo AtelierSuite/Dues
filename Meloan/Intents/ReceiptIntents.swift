@@ -35,7 +35,7 @@ struct CreateReceiptIntent: AppIntent {
         let receipt = Receipt(name: trimmedName)
         IntentStore.context.insert(receipt)
         let payer = try payer.map { try IntentStore.person($0) } ?? IntentStore.mePerson()
-        receipt.setPersonWhoPaid(to: payer)
+        receipt.personWhoPaid = payer
         var people = try IntentStore.people(participants ?? [])
         if let payer, !people.contains(where: { $0.id == payer.id }) {
             people.insert(payer, at: 0)
