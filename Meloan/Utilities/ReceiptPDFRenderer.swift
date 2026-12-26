@@ -14,13 +14,10 @@ struct ReceiptPDFRenderer {
                                              format: format)
         let pdfData = renderer.pdfData { context in
             context.beginPage()
-            // Dynamic variables
             var margin: Double = 10.0
             var minY: Double = 10.0
-            // Draw title
             let titleSize = drawTitle(receipt.name,
                                       x: margin, y: minY)
-            // Draw logo
             drawImage(UIImage(named: "PDF.Watermark")!, x: 597.6 - 10.0 - titleSize.height, y: 10.0,
                       width: titleSize.height, height: titleSize.height)
             minY += titleSize.height + 6.0
@@ -29,7 +26,6 @@ struct ReceiptPDFRenderer {
                 x: margin, y: minY
             )
             minY += dateSize.height + 10.0
-            // Draw payer info
             if let personWhoPaid = receipt.personWhoPaid {
                 let payerLabel = NSLocalizedString("Receipt.Payer", comment: "") + ": "
                 let payerText = payerLabel + personWhoPaid.name
@@ -43,8 +39,8 @@ struct ReceiptPDFRenderer {
             }
             drawDivider(x: margin, y: minY)
             minY += 1.0 + 20.0
-            // Draw receipt items
             if !receipt.items().isEmpty {
+                startNewPageIfNextItemWillOverflowPage(context, estimatedHeight: 96.0, minY: &minY)
                 let purchasedItemsSubtitleSize = drawSubtitle(NSLocalizedString("Receipt.PurchasedItems", comment: ""),
                                                               x: margin, y: minY)
                 minY += purchasedItemsSubtitleSize.height + 10.0
@@ -56,34 +52,33 @@ struct ReceiptPDFRenderer {
                 drawDivider(x: margin, y: minY)
                 minY += 20.0
             }
-            // Draw discount items
             if !receipt.discountItems().isEmpty {
+                startNewPageIfNextItemWillOverflowPage(context, estimatedHeight: 80.0, minY: &minY)
                 let discountItemsSubtitleSize = drawSubtitle(NSLocalizedString("Receipt.Discounts", comment: ""),
                                                              x: margin, y: minY)
                 minY += discountItemsSubtitleSize.height + 10.0
                 for item in receipt.discountItems() {
                     startNewPageIfNextItemWillOverflowPage(context, estimatedHeight: 36.0, minY: &minY)
-                    drawDiscountItem(context, item: item, minX: &margin, minY: &minY)
+                    drawPricedRow(item.name, price: item.price, minX: margin, minY: &minY)
                 }
                 minY += 10.0
                 drawDivider(x: margin, y: minY)
                 minY += 1.0 + 20.0
             }
-            // Draw tax items
             if !receipt.taxItems().isEmpty {
+                startNewPageIfNextItemWillOverflowPage(context, estimatedHeight: 80.0, minY: &minY)
                 let taxItemsSubtitleSize = drawSubtitle(NSLocalizedString("Receipt.Taxes", comment: ""),
                                                         x: margin, y: minY)
                 minY += taxItemsSubtitleSize.height + 10.0
                 for item in receipt.taxItems() {
                     startNewPageIfNextItemWillOverflowPage(context, estimatedHeight: 36.0, minY: &minY)
-                    drawTaxItem(context, item: item, minX: &margin, minY: &minY)
+                    drawPricedRow(item.name, price: item.price, minX: margin, minY: &minY)
                 }
                 minY += 10.0
                 drawDivider(x: margin, y: minY)
                 minY += 20.0
             }
-            // Draw sum before and after tax
-            startNewPageIfNextItemWillOverflowPage(context, estimatedHeight: 36.0, minY: &minY)
+            startNewPageIfNextItemWillOverflowPage(context, estimatedHeight: 60.0, minY: &minY)
             let totalBeforeTaxPriceSize = drawPriceText(receipt.sumOfItems(), x: margin, y: minY)
             let totalBeforeTaxSize = drawLeadingText(NSLocalizedString("Receipt.Total.BeforeTax", comment: ""),
                                                      x: margin, y: minY,
@@ -98,10 +93,9 @@ struct ReceiptPDFRenderer {
                                                     maxWidth: 567.6 - totalAfterTaxPriceSize.width)
             minY += max(totalAfterTaxSize.height, totalAfterTaxPriceSize.height) + 20.0
             drawDivider(x: margin, y: minY)
-            // Draw IOU summary
             if let personWhoPaid = receipt.personWhoPaid, !receipt.borrowers().isEmpty {
                 minY += 20.0
-                startNewPageIfNextItemWillOverflowPage(context, estimatedHeight: 52.0, minY: &minY)
+                startNewPageIfNextItemWillOverflowPage(context, estimatedHeight: 80.0, minY: &minY)
                 let iouSubtitleSize = drawSubtitle(NSLocalizedString("Receipt.IOUSummary", comment: ""),
                                                     x: margin, y: minY)
                 minY += iouSubtitleSize.height + 10.0
@@ -157,17 +151,9 @@ struct ReceiptPDFRenderer {
         }
     }
 
-    func drawDiscountItem(_ context: UIGraphicsPDFRendererContext, item: DiscountItem,
-                          minX: inout Double, minY: inout Double) {
-        let priceSize = drawPriceText(item.price, x: minX, y: minY)
-        let itemNameSize = drawLeadingText(item.name, x: minX, y: minY, maxWidth: 567.6 - priceSize.width)
-        minY += max(itemNameSize.height, priceSize.height) + 10.0
-    }
-
-    func drawTaxItem(_ context: UIGraphicsPDFRendererContext, item: TaxItem,
-                     minX: inout Double, minY: inout Double) {
-        let priceSize = drawPriceText(item.price, x: minX, y: minY)
-        let itemNameSize = drawLeadingText(item.name, x: minX, y: minY, maxWidth: 567.6 - priceSize.width)
+    func drawPricedRow(_ name: String, price: Double, minX: Double, minY: inout Double) {
+        let priceSize = drawPriceText(price, x: minX, y: minY)
+        let itemNameSize = drawLeadingText(name, x: minX, y: minY, maxWidth: 567.6 - priceSize.width)
         minY += max(itemNameSize.height, priceSize.height) + 10.0
     }
 
@@ -229,7 +215,6 @@ struct ReceiptPDFRenderer {
     }
 
     func drawDivider(x: Double, y: Double, height: Double = 1.0) {
-        // Draw divider
         let divider = UIBezierPath()
         divider.lineWidth = height
         divider.move(to: CGPoint(x: x, y: y))
@@ -239,7 +224,6 @@ struct ReceiptPDFRenderer {
     }
 
     func drawHorizontalLine(x: Double, y: Double, length: Double, height: Double = 1.0) {
-        // Draw divider
         let divider = UIBezierPath()
         divider.lineWidth = height
         divider.move(to: CGPoint(x: x, y: y))
