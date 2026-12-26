@@ -91,6 +91,29 @@ struct ReceiptTextParserTests {
         ])
     }
 
+    @Test(arguments: [
+        "合計(税込) ¥1,080",
+        "小計(税抜) ¥1,000",
+        "Total (incl. GST) 25.00",
+        "Total incl. 10% GST 25.00",
+        "Subtotal excl. tax 23.00",
+        "Total before tax 23.00",
+        "Summe inkl. MwSt 25,00"
+    ])
+    func totalsThatMentionTaxAreNotCharges(line: String) {
+        #expect(ReceiptTextParser.parse(lines: ["Shop", line]).isEmpty)
+    }
+
+    @Test(arguments: [
+        ("Total tax 2.00", 2.0),
+        ("Total GST 2.00", 2.0),
+        ("消費税合計 ¥80", 80.0),
+        ("Service charge 10% (excl. GST) 2.50", 2.5)
+    ])
+    func taxTotalsAreStillCharges(line: String, expected: Double) {
+        #expect(ReceiptTextParser.parse(lines: ["Shop", line]).taxes.map(\.price) == [expected])
+    }
+
     @Test func parsesParenthesisedDiscountsAndTrailingQuantities() {
         let parsed = ReceiptTextParser.parse(lines: [
             "Coke x3 4.50",

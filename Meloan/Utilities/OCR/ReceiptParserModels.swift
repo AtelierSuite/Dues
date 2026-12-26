@@ -61,6 +61,14 @@ extension ReceiptTextParser {
             "surcharge", "taxa", "taxa de servico", "servico", "servicio", "propina",
             "trinkgeld", "pourboire", "fooi"
         ]
+        static let taxQualifier = [
+            "incl", "inc", "including", "included", "inclusive", "excl", "exc", "excluding", "excluded", "exclusive",
+            "before", "after", "with", "without", "inkl", "inklusive", "exkl", "exklusive", "zzgl", "ohne",
+            "compris", "comprise", "comprises", "inclus", "incluse", "incluses", "hors", "avant",
+            "incluido", "incluida", "incluidos", "incluso", "inclusa", "sin", "senza", "escluso", "esclusa",
+            "税込", "税抜", "税別", "税引", "内税", "含税", "未税", "税前", "税后",
+            "含稅", "未稅", "稅前", "稅後", "포함", "별도", "termasuk", "bao gom"
+        ]
         static let discount = [
             "discount", "coupon", "promo", "promotion", "rebate", "savings", "saved", "voucher",
             "member", "loyalty", "rabatt", "remise", "reduction", "sconto", "descuento", "korting",

@@ -137,15 +137,11 @@ enum ReceiptTextParser {
         let parts = token.split(separator: separator, omittingEmptySubsequences: false).map(String.init)
         if parts.count == 2 {
             let fraction = parts[1]
-            if fraction.count == 2 {
-                // Decimal separator (e.g. 12,50 or 12.50).
-                return parts[0] + "." + parts[1]
-            }
             if fraction.count == 3 {
                 // Thousands grouping (e.g. 25,000 / 25.000 — whole-number currencies).
                 return parts[0] + parts[1]
             }
-            // 1 or >3 fraction digits → treat as decimal.
+            // Any other number of fraction digits → decimal (e.g. 12,50 or 12.5).
             return parts[0] + "." + parts[1]
         }
         // Multiple separators of one kind → all thousands groupings.
@@ -178,6 +174,11 @@ enum ReceiptTextParser {
         }
         if amount < 0 || containsAny(haystack, in: Keywords.discount) {
             return .discount
+        }
+        // "Total (incl. GST)" is a total, while "Total GST" is still a tax line.
+        if containsAny(haystack, in: Keywords.taxQualifier) {
+            if containsAny(haystack, in: Keywords.subtotal) { return .subtotal }
+            if containsAny(haystack, in: Keywords.total) { return .total }
         }
         if containsAny(haystack, in: Keywords.tax) {
             return .tax
