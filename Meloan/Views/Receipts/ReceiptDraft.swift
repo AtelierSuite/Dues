@@ -96,4 +96,16 @@ class ReceiptDraft {
             return item
         }
     }
+
+    /// Registers an undo that restores `keyPath` to `value`; undoing it registers the matching redo.
+    @MainActor
+    func registerUndo<T>(_ keyPath: ReferenceWritableKeyPath<ReceiptDraft, T>, restoring value: T,
+                         in undoManager: UndoManager?) {
+        undoManager?.registerUndo(withTarget: self) { [weak undoManager] draft in
+            draft.registerUndo(keyPath, restoring: draft[keyPath: keyPath], in: undoManager)
+            draft.isApplyingUndoRedo = true
+            draft[keyPath: keyPath] = value
+            DispatchQueue.main.async { draft.isApplyingUndoRedo = false }
+        }
+    }
 }

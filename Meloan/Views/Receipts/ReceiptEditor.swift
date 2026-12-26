@@ -362,11 +362,7 @@ struct ReceiptEditor: View {
     func registerUndo<T: Equatable>(_ keyPath: ReferenceWritableKeyPath<ReceiptDraft, T>,
                                     from oldValue: T, to newValue: T) {
         guard oldValue != newValue, !draft.isApplyingUndoRedo else { return }
-        undoManager?.registerUndo(withTarget: draft) { draft in
-            draft.isApplyingUndoRedo = true
-            draft[keyPath: keyPath] = oldValue
-            DispatchQueue.main.async { draft.isApplyingUndoRedo = false }
-        }
+        draft.registerUndo(keyPath, restoring: oldValue, in: undoManager)
     }
 
     var cancelButton: some View {

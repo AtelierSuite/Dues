@@ -24,4 +24,21 @@ struct ReceiptDraftTests {
         #expect(wine.sharedWith.map(\.id) == [dinner.bob.id])
         #expect(wine.splitValues == [dinner.bob.id: 1])
     }
+
+    @Test func undoneChangesCanBeRedoneAndUndoneAgain() throws {
+        let dinner = try DinnerFixture()
+        let draft = ReceiptDraft(from: dinner.receipt)
+        let undoManager = UndoManager()
+        draft.name = "Lunch"
+        draft.registerUndo(\.name, restoring: "Dinner", in: undoManager)
+        #expect(!undoManager.canRedo)
+
+        undoManager.undo()
+        #expect(draft.name == "Dinner")
+        #expect(undoManager.canRedo)
+        undoManager.redo()
+        #expect(draft.name == "Lunch")
+        undoManager.undo()
+        #expect(draft.name == "Dinner")
+    }
 }
