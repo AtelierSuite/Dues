@@ -1,14 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// A screen staged for the App Store screenshots, from the `-ScreenshotScreen` launch argument
-/// that `Assets/App Store/capture.sh` passes. Any of them fills the app with demo data.
-///
-/// Only honored in debug builds on the Simulator, since staging replaces the data in the store.
 enum ScreenshotScreen: String {
-    /// Seeds the store on disk rather than in memory, so that the widgets can show the demo
-    /// receipts once they are placed on the Home Screen by hand.
-    case widgets
     case receipts
     case receipt
     case pdf
@@ -25,14 +18,18 @@ enum ScreenshotScreen: String {
         #endif
     }()
 
-    /// The container the app runs on. Every screen but the widgets is held in memory only.
+    @MainActor
     var modelContainer: ModelContainer? {
-        self == .widgets ? nil : DemoData.inMemoryContainer
+        #if DEBUG && targetEnvironment(simulator)
+        DemoData.inMemoryContainer
+        #else
+        nil
+        #endif
     }
 
     var tab: TabType {
         switch self {
-        case .widgets, .receipts, .receipt, .pdf: .receipts
+        case .receipts, .receipt, .pdf: .receipts
         case .iou: .iou
         case .searchPeople, .searchItems: .search
         case .more: .more
@@ -40,27 +37,34 @@ enum ScreenshotScreen: String {
     }
 
     var searchTerm: String {
+        #if DEBUG && targetEnvironment(simulator)
         switch self {
         case .searchPeople: DemoData.peopleSearchTerm
         case .searchItems: DemoData.itemsSearchTerm
         default: ""
         }
+        #else
+        ""
+        #endif
     }
 
     /// The receipt pushed onto the Receipts tab.
     var receiptID: String? {
+        #if DEBUG && targetEnvironment(simulator)
         switch self {
         case .receipt: DemoData.teamDinnerID
         case .pdf: DemoData.dinnerWithAliceID
         default: nil
         }
+        #else
+        nil
+        #endif
     }
 
-    /// Replaces the data with the demo data, then opens the screen.
     @MainActor
     func stage(modelContext: ModelContext, tabManager: TabManager, navigationManager: NavigationManager) async {
-        DemoData.replaceAll(in: modelContext)
-        DuesApp.reloadWidget()
+        #if DEBUG && targetEnvironment(simulator)
+        DemoData.seed(in: modelContext)
         if tabManager.selectedTab != tab {
             tabManager.selectedTab = tab
         }
@@ -72,5 +76,6 @@ enum ScreenshotScreen: String {
         if let receipt = try? modelContext.fetch(descriptor).first {
             navigationManager.push(.receiptDetail(receipt: receipt), for: tab)
         }
+        #endif
     }
 }
