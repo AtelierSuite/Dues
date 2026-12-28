@@ -15,17 +15,23 @@ case ${1:-prepare} in
   build|prepare)
     deadline=$((SECONDS + 600))
     while [[ ${SLOT_CHECKED:-0} != 1 ]]; do
-        builders=$(pgrep -x xcodebuild | wc -l | tr -d ' ' || true)
         load=$(uptime | awk -F 'load averages?: ' '{print $2}' | awk '{print $1}')
-        if (( ${builders:-0} < 2 && ${load:-0} <= 30 )); then break; fi
+        pressure=$(sysctl -n kern.memorystatus_vm_pressure_level)
+        xcode=$(ps -Aww -o ucomm=,args= | awk '$1=="xcodebuild" && !(/test-without-building/ && /AgentDeviceRunner/) {n++} END {print n+0}')
+        others=$(ps -Aww -o ucomm=,args= | awk '$1=="cargo" || $1=="gradle" || ($1=="swiftc" && / -O(fast|size)?( |$)/) || ($1=="java" && /org.gradle.launcher.GradleMain/) {n++} END {print n+0}')
+        limit=2
+        if (( pressure > 1 )); then limit=1; fi
+        if (( xcode + others < limit && load <= 30 )); then break; fi
         if (( SECONDS >= deadline )); then
-            echo "Waited 10 minutes for a build slot" >&2
+            print -u2 "Waited 10 minutes for a build slot. Xcode $xcode, other tools $others, pressure $pressure, load $load."
             break
         fi
         sleep 2
     done
+    jobs=${SCREENSHOT_JOBS:-4}
+    [[ $jobs == [1-4] ]] || { print -u2 "Use 1–4 build jobs"; exit 2; }
     xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Debug \
-      -destination "generic/platform=iOS Simulator" -derivedDataPath "$DD" -jobs 2 \
+      -destination "generic/platform=iOS Simulator" -derivedDataPath "$DD" -jobs "$jobs" \
       -skipPackageUpdates ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO \
       'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEBUG ATELIER_SCREENSHOTS' build -quiet
     ;;

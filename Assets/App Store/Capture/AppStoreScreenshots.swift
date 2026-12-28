@@ -34,8 +34,12 @@ final class AppStoreScreenshots: XCTestCase {
         [
             "01-receipts": Stage("Dinner with Yuuka", "ユウカと夕食", ["-ScreenshotScreen", "receipts"]),
             "02-receipt": Stage("Game Club Dinner", "ゲーム開発部の夕食会", ["-ScreenshotScreen", "receipt"]),
+            "03-pdf": Stage("Preview", "プレビュー", ["-ScreenshotScreen", "pdf"]),
             "04-iou": Stage("Net", "相殺", ["-ScreenshotScreen", "iou"]),
-            "05-search": Stage("Steak", "ステーキ", ["-ScreenshotScreen", "search-items"])
+            "05-search": Stage("Steak", "ステーキ", ["-ScreenshotScreen", "search-items"]),
+            "06-people": Stage("Yuuka", "ユウカ", ["-ScreenshotScreen", "search-people"]),
+            "07-item": Stage("Split Method", "分け方", ["-ScreenshotScreen", "receipt", "-ScreenshotSplit", "YES"]),
+            "08-more": Stage("Settings", "設定", ["-ScreenshotScreen", "more"])
         ]
     }
 
@@ -73,9 +77,9 @@ final class AppStoreScreenshots: XCTestCase {
         let plan = try XCTUnwrap(environment["SCREENSHOT_IDS"]).split(separator: ",").map(String.init)
         let only = Set((environment["ONLY"] ?? "").split(separator: ",").map(String.init))
         XCTAssertEqual(Set(plan), Set(stages.keys))
-        XCTAssertTrue((3...10).contains(plan.count))
+        XCTAssertTrue(plan.count == 8)
         XCTAssertTrue(only.isSubset(of: Set(plan)))
-        guard only.isSubset(of: Set(plan)), Set(plan) == Set(stages.keys), (3...10).contains(plan.count) else { return }
+        guard only.isSubset(of: Set(plan)), Set(plan) == Set(stages.keys), plan.count == 8 else { return }
         var first = true
         for name in plan where only.isEmpty || only.contains(name) {
             print("Staging \(device)/\(language)/\(name)")
