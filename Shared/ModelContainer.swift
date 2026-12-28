@@ -41,6 +41,12 @@ func newContainer() -> ModelContainer {
     let schema = Schema(versionedSchema: CurrentSchema.self)
     // Only the app mirrors the store to CloudKit. Extensions open the same app-group store locally,
     // and the app exports their changes from persistent history the next time it syncs.
+    #if DEBUG && targetEnvironment(simulator)
+    if UserDefaults.standard.bool(forKey: "ScreenshotMode") {
+        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        return try! ModelContainer(for: schema, configurations: [configuration])
+    }
+    #endif
     let syncsToCloud = isCloudSyncEnabled() && !isRunningInExtension
     let cloudConfiguration = ModelConfiguration(schema: schema,
                                                 isStoredInMemoryOnly: false,

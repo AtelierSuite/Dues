@@ -19,10 +19,6 @@ struct DuesApp: App {
         _navigationManager = StateObject(wrappedValue: navigationManager)
         AppDependencyManager.shared.add(dependency: tabManager)
         AppDependencyManager.shared.add(dependency: navigationManager)
-        // The store on disk is seeded for the widgets, so it is kept off iCloud.
-        if ScreenshotScreen.current == .widgets {
-            defaults.set(false, forKey: "EnableCloudSync")
-        }
         EntityIndexer.start()
     }
 

@@ -23,6 +23,11 @@ struct ReceiptDetailView: View {
                 try? await Task.sleep(for: .seconds(1))
                 isSharing = true
             }
+            #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+            if ScreenshotScreen.current == .receipt, UserDefaults.standard.bool(forKey: "ScreenshotSplit") {
+                itemForSplitEditor = receipt.items().first
+            }
+            #endif
         }
         .confettiCannon(counter: $confettiCounter, num: 60, rainHeight: 1000.0, radius: 500.0)
         .sheet(isPresented: $isSharing, content: {
